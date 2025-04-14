@@ -1,4 +1,15 @@
 services:
+
+  backend:
+    build: .
+    ports:
+      - 3000:3000
+    depends_on:
+      - mongodb
+    environment:
+      - MONGO_URL=mongodb://blabla:password@mongodb:27017/?authSource=admin
+
+
   mongodb:
     image: mongo
     ports:
