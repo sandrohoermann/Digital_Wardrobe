@@ -8,7 +8,7 @@
 
     /* Output settings */
     "outDir": "./dist", // Output directory for compiled files
-    "rootDir": "./", // Root directory for source files
+    "rootDir": "./src", // Root directory for source files
 
     /* Module resolution */
     "moduleResolution": "node", // Use Node.js module resolution
