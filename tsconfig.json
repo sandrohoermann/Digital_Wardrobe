@@ -1,11 +1,7 @@
-// This is a TypeScript configuration file that specifies the compiler options for the project.{
-{  
-"compilerOptions": {
-      "target": "ES6",
-      "module": "CommonJS",
-      "outDir": "./dist",
-      "rootDir": "./src",
-      "strict": true,
-      "esModuleInterop": true
-    }
-  }
+{
+  "files": [],
+  "references": [
+    { "path": "./src/frontend/tsconfig.app.json" },
+    { "path": "./src/backend/tsconfig.node.json" }
+  ]
+}
