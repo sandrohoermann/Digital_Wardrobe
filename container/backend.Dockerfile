@@ -4,13 +4,19 @@ FROM node:20-alpine AS builder
 # Set the working directory
 WORKDIR /app
 
-# Copy package.json, tsconfig.json, and source files
+# Copy package.json and package-lock.json
 COPY src/backend/package*.json ./
-COPY tsconfig.json ./
-COPY src/backend ./src
 
-# Install dependencies and build the project
+# Install dependencies
 RUN npm install
+
+# Copy the TypeScript configuration
+COPY src/backend/tsconfig.node.json ./tsconfig.json
+
+# Copy the source code
+COPY src/backend/ ./
+
+# Run the TypeScript build
 RUN npm run build
 
 # Expose the application port

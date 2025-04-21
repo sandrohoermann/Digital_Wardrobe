@@ -3,15 +3,16 @@
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
     "target": "ES2022",
     "lib": ["ES2023"],
-    "module": "ESNext",
+    "module": "CommonJS", // Use CommonJS for Node.js compatibility
     "skipLibCheck": true,
 
-    /* Bundler mode */
-    "moduleResolution": "bundler",
-    "allowImportingTsExtensions": true,
-    "isolatedModules": true,
-    "moduleDetection": "force",
-    "noEmit": true,
+    /* Output settings */
+    "outDir": "./dist", // Output directory for compiled files
+    "rootDir": "./", // Root directory for source files
+
+    /* Module resolution */
+    "moduleResolution": "node", // Use Node.js module resolution
+    "esModuleInterop": true, // Enable ES module interop for CommonJS modules
 
     /* Linting */
     "strict": true,
@@ -20,5 +21,6 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true
   },
-  "include": ["vite.config.ts"]
+  "include": ["**/*"], // Include all backend source files
+  "exclude": ["node_modules"] // Exclude dependencies
 }
