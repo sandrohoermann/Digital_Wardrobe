@@ -1,7 +1,9 @@
 services:
 
   backend:
-    build: .
+    build: 
+      context: ../
+      dockerfile: container/backend.Dockerfile
     ports:
       - 3000:3000
     depends_on:
