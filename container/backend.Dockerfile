@@ -5,16 +5,16 @@ FROM node:20-alpine AS builder
 WORKDIR /app
 
 # Copy package.json and package-lock.json
-COPY src/backend/package*.json ./
+COPY backend/package*.json ./
 
 # Install dependencies
 RUN npm install
 
 # Copy the TypeScript configuration
-COPY src/backend/tsconfig.node.json ./tsconfig.json
+COPY backend/tsconfig.node.json ./tsconfig.json
 
 # Copy the source code
-COPY src/backend/ ./
+COPY backend ./
 
 # Run the TypeScript build
 RUN npm run build
