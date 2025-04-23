@@ -2,6 +2,11 @@ import { useState } from 'react'
 import reactLogo from '../assets/react.svg'
 import viteLogo from '../assets/vite.svg'
 import './App.css'
+import {
+    BrowserRouter as Router,
+    Routes,
+    Route,
+} from "react-router-dom";
 
 function App() {
   const [count, setCount] = useState(0)
@@ -9,6 +14,19 @@ function App() {
   return (
     <>
       <div>
+          <a href="AddItem.tsx" >
+              aaaaaaaaaaaaaaaaaa
+          </a>
+          <Router>
+              <Routes>
+          <Route path="/AddItem"  />
+          <Route
+              path="/AddItem"
+          />
+      </Routes>
+    </Router>
+
+
         <a href="https://vite.dev" target="_blank">
           <img src={viteLogo} className="logo" alt="Vite logo" />
         </a>
