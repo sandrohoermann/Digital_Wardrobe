@@ -1,17 +1,23 @@
-import express, { Request, Response } from "express";
+import express from 'express';
+import mongoose from 'mongoose';
 
-// Create a new express application instance
 const app = express();
-
-// Set the network port
 const port = 3000;
 
-// Define the root path with a greeting message
-app.get("/", (_req: Request, res: Response) => {
+app.get('/', (_req, res) => {
   res.send('Hello, Digital Wardrobe!');
 });
 
-// Start the Express server
 app.listen(port, () => {
-    console.log(`The server is running at http://localhost:${port}`);
+  console.log(`Server is running on http://localhost:${port}`);
 });
+
+const mongoUrl = process.env.MONGO_URL || 'mongodb://blabla:password@mongodb:27017/?authSource=admin';
+
+mongoose.connect(mongoUrl)
+  .then(() => {
+    console.log('Connected to MongoDB');
+  })
+  .catch((err) => {
+    console.error('Error connecting to MongoDB:', err);
+  });
