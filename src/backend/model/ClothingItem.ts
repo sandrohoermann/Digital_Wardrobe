@@ -11,8 +11,8 @@ export type ClothingCategory =
 
 export interface ClothingItemDocument extends Document {
   ident: string;
-  png: string;
-  status: string;
+  png_path: string;
+  inWardrobe: boolean;
   category: ClothingCategory;
   numwear: number;
   size: string;
@@ -22,8 +22,8 @@ export interface ClothingItemDocument extends Document {
 
 const ClothingItemSchema = new Schema({
   ident: { type: String, required: true, unique: true },
-  png: { type: String, required: true },
-  status: { type: String, default: 'clean' },
+  png_path: { type: String, required: true },
+  inWardrobe: { type: Boolean, default: true },
   category: {
     type: String,
     enum: ['top', 'bottom', 'one-piece', 'shoes', 'headwear', 'tights', 'accessories'],
