@@ -1,33 +1,30 @@
+/**
+ * outfit.ts - Defines the Outfit model for MongoDB using Mongoose.
+ * 
+ * Key Features:
+ * - Dynamically generates clothing category fields (all as Arrays).
+ * - Ensures all categories exist in documents (empty Array if unused).
+ *
+ */
+
 import mongoose, { Schema, Document, Types } from 'mongoose';
 import { clothingCategories, ClothingCategory } from '../clothingCategories';
 
-// an outfit can contain multiple clothingItems of these categories e.g. t-shirt and jacket as two tops
-const MultiItemCategories = ['accessories', 'top'] as const;
 
 /**
- * Type Guard function to check if a category is a MultiItem category
- * @param category - The category to check
- * @returns Type predicate indicating if the category is a MultiItemCategoriesType
+ * Creates structure for OutfitDocument fields by going over each category.
+ * Every clothing category can contain multiple Object.Ids, meaning that you can
+ * create an outfit with multiple tops or multiple accessories.
+ * 
+ * Categories are always there for consistency, even if they are empty, they are not optional.
  */
-const isMultiItem = (category: string): category is MultiItemCategoriesType => {
-    return (MultiItemCategories as readonly string[]).includes(category);
+type CategoryFieldsForOutfit = {
+    [key in ClothingCategory]: Types.ObjectId[]
 };
 
-type MultiItemCategoriesType = typeof MultiItemCategories[number];
 
-
-/**
- * Maps clothing categories to either:
- * An array of ObjectIds (for multi-item categories) or
- * a single ObjectId (for single-item categories)
- */
-type OutfitReferenceMap = {
-    [key in ClothingCategory]?: key extends MultiItemCategoriesType
-    ? Types.ObjectId[]
-    : Types.ObjectId;
-};
-
-export interface OutfitDocument extends Document, OutfitReferenceMap {
+// Represents an Outfit document in MongoDB
+export interface OutfitDocument extends Document, CategoryFieldsForOutfit {
     ident: string;
     name: string;
     fav: boolean;
@@ -35,7 +32,7 @@ export interface OutfitDocument extends Document, OutfitReferenceMap {
 };
 
 
-// Define fields that all outfits will have
+// Define base fields for outfits
 const outfitSchemaFields: Record<string, any> = {
     ident: { type: String, required: true, unique: true },
     name: { type: String, required: true },
@@ -45,13 +42,7 @@ const outfitSchemaFields: Record<string, any> = {
 
 // Add field for each clothingCategory in outfitSchemaFields
 clothingCategories.forEach((category) => {
-    if(isMultiItem(category)){
-        // For multi-item categories, define as an array of references
-        outfitSchemaFields[category] = [{ type: Schema.Types.ObjectId, ref: 'ClothingItem' }];
-    } else {
-        // For single-item categories, define as a single reference
-        outfitSchemaFields[category] = { type: Schema.Types.ObjectId, ref: 'ClothingItem' };
-    }
+        outfitSchemaFields[category] = [{ type: Schema.Types.ObjectId, ref: 'ClothingItem' , default: []}];
 });
 
 // Create Mongoose schema using the dynamically built fields
