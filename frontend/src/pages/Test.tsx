@@ -2,23 +2,15 @@ import viteLogo from "../../assets/vite.svg";
 import reactLogo from "../../assets/react.svg";
 import {useState} from "react";
 
-const Contact = () => {
+const Test = () => {
     const [count, setCount] = useState(0)
 
     return (
+        <>
 
-
-
-
-
-
-    <>
-
-        <h1>Contact Me</h1>
+        <h1>Test Page</h1>
         <div>
-            <a href="AddItem.tsx" >
-                aaaaaaaaaaaaaaaaaa
-            </a>
+
 
 
             <a href="https://vite.dev" target="_blank">
@@ -46,6 +38,6 @@ const Contact = () => {
 )
 };
 
-export default Contact;
+export default Test;
 
 
