@@ -1,4 +1,4 @@
-import { Outlet, Link } from "react-router-dom";
+import {Outlet, Link} from "react-router-dom";
 
 const Layout = () => {
     return (
@@ -7,18 +7,18 @@ const Layout = () => {
                 <ul>
                     <li>
                         <Link to="/">Home</Link>
-        </li>
-        <li>
-        <Link to="/AddItem">AddItem</Link>
-        </li>
-        <li>
-        <Link to="/Test">Test</Link>
-            </li>
-            </ul>
+                    </li>
+                    <li>
+                        <Link to="/AddItem">AddItem</Link>
+                    </li>
+                    <li>
+                        <Link to="/Test">Test</Link>
+                    </li>
+                </ul>
             </nav>
 
-            <Outlet />
-            </>
+            <Outlet/>
+        </>
     )
 };
 
