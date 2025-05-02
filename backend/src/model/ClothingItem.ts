@@ -1,8 +1,8 @@
-import mongoose, { Schema, Document } from 'mongoose';
+import mongoose, { Document, Schema, ObjectId } from 'mongoose';
 import { clothingCategories, ClothingCategory } from '../clothingCategories';
 
 export interface ClothingItemDocument extends Document {
-  ident: string;
+  _id: ObjectId;
   png_path: string;
   inWardrobe: boolean;
   category: ClothingCategory;
@@ -13,7 +13,6 @@ export interface ClothingItemDocument extends Document {
 }
 
 const clothingItemSchema = new Schema({
-  ident: { type: String, required: true, unique: true },
   png_path: { type: String, required: true },
   inWardrobe: { type: Boolean, default: true },
   category: {
