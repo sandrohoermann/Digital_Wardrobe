@@ -1,5 +1,5 @@
 /**
- * outfit.ts - Defines the Outfit model for MongoDB using Mongoose.
+ * Defines the Outfit model for MongoDB using Mongoose.
  * 
  * Key Features:
  * - Dynamically generates clothing category fields (all as Arrays).
@@ -28,7 +28,7 @@ export interface OutfitDocument extends Document, CategoryFieldsForOutfit {
     ident: string;
     name: string;
     fav: boolean;
-    outfitCategory: string;
+    outfitCategory: Types.ObjectId[];
 };
 
 
@@ -37,7 +37,7 @@ const outfitSchemaFields: Record<string, any> = {
     ident: { type: String, required: true, unique: true },
     name: { type: String, required: true },
     fav: { type: Boolean, default: false },
-    outfitCategory: { type: String },
+    outfitCategory: { type: Schema.Types.ObjectId, ref: 'OutfitCategory'},
 };
 
 // Add field for each clothingCategory in outfitSchemaFields
