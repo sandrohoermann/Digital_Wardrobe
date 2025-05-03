@@ -38,10 +38,10 @@ wss.on('connection', (ws) => {
   ws.on('message', (message) => {
     if (message.toString() === 'sendNewId') {
       console.log('Received request for new ID');
-      const uid = uuidv4(); // UUID generieren
+      const uid = uuidv4();
       ws.send(uid);    
     } else if  (message.toString() === 'checkInClothingItem') {
-      console.log('Received request for clothing items');
+      console.log(`Received request for clothing items: ${message}`);
       getClothingItem()
         .then((clothingItem) => {
           if (clothingItem) {
