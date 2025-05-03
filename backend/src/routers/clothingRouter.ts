@@ -7,10 +7,10 @@ import express, { Request, Response } from "express";
 
 import ClothingItem from "../model/ClothingItem";
 
-const fileRouter = express.Router();
+const clothingRouter = express.Router();
 
 //endpoint for getting all clothing items
-fileRouter.get("/getclothingItems", async (_: Request, res: Response) => {
+clothingRouter.get("/getClothingItems", async (_: Request, res: Response) => {
     try {
         const clothingItems = await ClothingItem.find({});
         res.status(200).json(clothingItems);
@@ -20,4 +20,4 @@ fileRouter.get("/getclothingItems", async (_: Request, res: Response) => {
     }
 });
 
-export default fileRouter;
+export default clothingRouter;
