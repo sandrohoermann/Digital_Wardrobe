@@ -1,3 +1,6 @@
+/**
+ * Defines the ClothingItem model for MongoDB using mongoose.
+ */
 import mongoose, { Schema, Document } from 'mongoose';
 import { clothingCategories, ClothingCategory } from '../clothingCategories';
 
