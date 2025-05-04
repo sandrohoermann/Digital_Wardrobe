@@ -1,4 +1,7 @@
-import mongoose, { Document, Schema, ObjectId } from 'mongoose';
+/**
+ * Defines the ClothingItem model for MongoDB using mongoose.
+ */
+import mongoose, { Schema, Document } from 'mongoose';
 import { clothingCategories, ClothingCategory } from '../clothingCategories';
 
 export interface ClothingItemDocument extends Document {
