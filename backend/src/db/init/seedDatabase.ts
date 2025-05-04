@@ -7,7 +7,7 @@ const mongoUrl = process.env.MONGO_URL || 'mongodb://blabla:password@localhost:2
 const seedData = [
   {
     ident: 'tank_top_001',
-    png_path: 'images/tank_top_001.png',
+    png_path: '../db/images/tank_top_001.png',
     inWardrobe: true,
     category: 'top',
     numwear: 2,
@@ -17,7 +17,7 @@ const seedData = [
   },
   {
     ident: 'jeans_001',
-    png_path: 'images/jeans_001.png',
+    png_path: '../db/images/jeans_001.png',
     inWardrobe: true,
     category: 'bottom',
     numwear: 0,
@@ -27,7 +27,7 @@ const seedData = [
   },
   {
     ident: 'shirt_001',
-    png_path: 'images/shirt_001.png',
+    png_path: '../db/images/shirt_001.png',
     inWardrobe: false,
     category: 'top',
     numwear: 1,
@@ -37,7 +37,7 @@ const seedData = [
   },
   {
     ident: 'kitten_heels_001',
-    png_path: 'images/kitten_heels_001.png',
+    png_path: '../db/images/kitten_heels_001.png',
     inWardrobe: true,
     category: 'shoes',
     numwear: 0,
