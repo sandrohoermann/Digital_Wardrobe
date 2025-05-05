@@ -1,11 +1,12 @@
 // @ts-ignore
-const userRouter = require("./routers/usersRouter")
-const authRouter = require("./routers/authRouter")
+import userRouter from "./routers/usersRouter";
+import authRouter from "./routers/authRouter";
+import express from 'express';
 
-const router = require('express').Router();
+const router = express.Router();
 
-router.use("/users", userRouter)
-router.use("/auth", authRouter)
+router.use("/users", userRouter);
+router.use("/auth", authRouter);
 
 
-module.exports = router
+export default router;

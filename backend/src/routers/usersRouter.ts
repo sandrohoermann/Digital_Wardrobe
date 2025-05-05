@@ -1,11 +1,9 @@
-const express = require("express")
+import express from 'express';
 const userRouter = express.Router();
 
-userRouter.get('/', function(req: any, res: { send: (arg0: string) => void; }) {
-    console.log(req)
+userRouter.get('/', function(_req: any, res: { send: (arg0: string) => void; }) {
     res.send("Hello from users router")
 });
 
-userRouter.get()
 
-module.exports = userRouter
+export default userRouter;

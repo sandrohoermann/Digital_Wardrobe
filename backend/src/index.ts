@@ -1,6 +1,6 @@
 import express from 'express';
 import mongoose from 'mongoose';
-const router = require("./Routes")
+import router from './Routes';
 
 const app = express();
 //const router = express.Router();
@@ -12,7 +12,7 @@ const mongoUrl = process.env.MONGO_URL || 'mongodb://blabla:password@localhost:2
 mongoose.connect(mongoUrl)
     .then(() => console.log("Database connected!")).
 catch(error => {
-  console.error(error)
+  console.log("MongoDB Verbindung fehlgeschlagen:", error);
 });
 
 
@@ -24,5 +24,5 @@ app.get('/', (_req, res) => {
 
 
 app.listen(port, () => {
-  console.log(`Server is running on http://localhost:${port}`);
+  console.log('Server is running on http://localhost:${port}');
 });
