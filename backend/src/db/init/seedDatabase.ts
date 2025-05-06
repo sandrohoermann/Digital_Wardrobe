@@ -1,5 +1,6 @@
 import mongoose from 'mongoose';
 import ClothingItem from '../../model/ClothingItem';
+import logger from '../../logger';
 
 
 const mongoUrl = process.env.MONGO_URL || 'mongodb://blabla:password@localhost:27017/?authSource=admin';
@@ -54,7 +55,7 @@ const seedData = [
 const seedDatabase = async () => {
   try {
     await mongoose.connect(mongoUrl);
-    console.log('Connected to MongoDB');
+    logger.info('Connected to MongoDB');
 
     for (const item of seedData) {
       // Check if test item already exists in MongoDB
@@ -63,16 +64,16 @@ const seedDatabase = async () => {
       if (!existingItem) {
       // Create test items and save to MongoDB: Test item will appear in 'test' database in 'clothingitems' collection 
         await ClothingItem.create(item);
-        console.log(`Inserted into MongoDB: ${item.ident}`);
+        logger.info(`Inserted into MongoDB: ${item.ident}`);
       } else {
-        console.log(`Skipped (item already exists): ${item.ident}`);
+        logger.info(`Skipped (item already exists): ${item.ident}`);
       }
     }
 
-    console.log('Database seeding complete and connection closed.');
+    logger.info('Database seeding complete and connection closed.');
     await mongoose.disconnect();
   } catch (err) {
-    console.error('Seeding failed:', err);
+    logger.error(err,'Seeding failed:');
   }
 };
 
