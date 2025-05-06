@@ -1,11 +1,12 @@
 /**
  * Defines the ClothingItem model for MongoDB using mongoose.
  */
-import mongoose, { Schema, Document } from 'mongoose';
-import { clothingCategories, ClothingCategory } from '../clothingCategories';
+import mongoose, { Schema, Document, ObjectId } from 'mongoose';
+import { clothingCategories, ClothingCategory } from '../constants/clothingCategories';
 
 export interface ClothingItemDocument extends Document {
   _id: ObjectId;
+  ident: string;
   png_path: string;
   inWardrobe: boolean;
   category: ClothingCategory;
@@ -16,6 +17,7 @@ export interface ClothingItemDocument extends Document {
 }
 
 const clothingItemSchema = new Schema({
+  ident: {type: String, required: true},
   png_path: { type: String, required: true },
   inWardrobe: { type: Boolean, default: true },
   category: {

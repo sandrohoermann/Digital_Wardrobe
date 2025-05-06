@@ -8,7 +8,7 @@
  */
 
 import mongoose, { Schema, Document, Types } from 'mongoose';
-import { clothingCategories, ClothingCategory } from '../clothingCategories';
+import { clothingCategories, ClothingCategory } from '../constants/clothingCategories';
 
 
 /**
@@ -37,12 +37,12 @@ const outfitSchemaFields: Record<string, any> = {
     ident: { type: String, required: true, unique: true },
     name: { type: String, required: true },
     fav: { type: Boolean, default: false },
-    outfitCategory: { type: Schema.Types.ObjectId, ref: 'OutfitCategory'},
+    outfitCategory: { type: Schema.Types.ObjectId, ref: 'OutfitCategory' },
 };
 
 // Add field for each clothingCategory in outfitSchemaFields
 clothingCategories.forEach((category) => {
-        outfitSchemaFields[category] = [{ type: Schema.Types.ObjectId, ref: 'ClothingItem' , default: []}];
+    outfitSchemaFields[category] = [{ type: Schema.Types.ObjectId, ref: 'ClothingItem', default: [] }];
 });
 
 // Create Mongoose schema using the dynamically built fields
