@@ -1,7 +1,7 @@
 import express from 'express';
 import mongoose from 'mongoose';
 import router from './Routes';
-import logger from './logger';
+import logger from '../logger/logger';
 
 const app = express();
 const port = 3000;
@@ -21,5 +21,5 @@ mongoose.connect(mongoUrl)
     logger.info('Connected to MongoDB');
   })
   .catch((err) => {
-    logger.error(err,'Error connecting to MongoDB:');
+    logger.error(err, 'Error connecting to MongoDB:');
   });
