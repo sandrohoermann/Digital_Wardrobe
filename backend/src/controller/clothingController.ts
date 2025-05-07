@@ -33,7 +33,7 @@ export const createClothingItem = async (req: Request, res: Response) => {
           res.status(201).json({ message: "New clothing item created", item: newItem });
 
     } catch(error) {
-        console.error("Error uploading clothing item:", error);
+        logger.error(error, "Error uploading clothing item:");
         res.status(500).json({error: "Internal server error"});
     }
 };

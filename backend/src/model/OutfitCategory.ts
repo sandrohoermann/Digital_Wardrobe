@@ -3,7 +3,7 @@
  */
 import mongoose, { Schema, Document} from 'mongoose';
 
-export interface OutfitCategoryDocument extends Document{
+export interface IOutfitCategoryDocument extends Document{
     name: string,
     dateCreated: Date,
     description?: string,
@@ -15,4 +15,4 @@ const outfitCategorySchema = new Schema({
     description: {type: String},
 });
 
-export default mongoose.model<OutfitCategoryDocument>('OutfitCategory', outfitCategorySchema);
+export default mongoose.model<IOutfitCategoryDocument>('OutfitCategory', outfitCategorySchema);

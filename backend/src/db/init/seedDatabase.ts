@@ -71,9 +71,9 @@ const seedDatabase = async () => {
       if (!existingItem) {
         // Create test items and save to MongoDB: Test item will appear in 'test' database in 'clothingitems' collection 
         await ClothingItem.create(item);
-        console.log(`Inserted into MongoDB: ${item.title}`);
+        logger.info(`Inserted into MongoDB: ${item.title}`);
       } else {
-        console.log(`Skipped (item already exists): ${item.title}`);
+        logger.info(`Skipped (item already exists): ${item.title}`);
       }
     }
 
