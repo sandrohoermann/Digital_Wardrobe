@@ -4,9 +4,8 @@
 import mongoose, { Schema, Document, ObjectId } from 'mongoose';
 import { clothingCategories, ClothingCategory } from '../constants/clothingCategories';
 
-export interface ClothingItemDocument extends Document {
-  _id: ObjectId;
-  ident: string;
+export interface IClothingItem extends Document {
+  _id: mongoose.Types.ObjectId;  // will now be automatically assigned to each Object in MongoDB and no longer requires user input
   png_path: string;
   inWardrobe: boolean;
   category: ClothingCategory;
@@ -31,4 +30,4 @@ const clothingItemSchema = new Schema({
   fav: { type: Boolean, default: false },
 });
 
-export default mongoose.model<ClothingItemDocument>('ClothingItem', clothingItemSchema);
+export default mongoose.model<IClothingItem>('ClothingItem', clothingItemSchema);
