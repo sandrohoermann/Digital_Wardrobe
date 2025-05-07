@@ -15,7 +15,7 @@ import { WebSocketServer } from 'ws';
 import { v4 as uuidv4 } from 'uuid'; // To generate unique identifiers
 import mongoose from 'mongoose';
 import ClothingItem from '../model/ClothingItem';
-import logger from '../../logger/logger';
+import logger from '../logger/logger';
 
 
 const mongoUrl = process.env.MONGO_URL || 'mongodb://blabla:password@mongodb:27017/?authSource=admin';

@@ -1,7 +1,7 @@
 import express from 'express';
 import mongoose from 'mongoose';
 import router from './Routes';
-import logger from '../logger/logger';
+import logger from './logger/logger';
 
 const app = express();
 const port = 3000;

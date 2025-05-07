@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import ClothingItem from "../model/ClothingItem";
-import logger from "../../logger/logger";
+import logger from "../logger/logger";
 
 
 // Get all ClothingItems and send them as a JSON response

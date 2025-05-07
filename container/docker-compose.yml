@@ -10,6 +10,7 @@ services:
       - mongodb
     environment:
       - MONGO_URL=mongodb://blabla:password@mongodb:27017/?authSource=admin
+      - TZ=Europe/Berlin
     volumes:
       - ../backend/backend-docker.log:/app/backend-docker.log
 

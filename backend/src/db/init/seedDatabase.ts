@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 import ClothingItem from '../../model/ClothingItem';
-import logger from '../../../logger/logger';
+import logger from '../../logger/logger';
 
 
 const mongoUrl = process.env.MONGO_URL || 'mongodb://blabla:password@localhost:27017/?authSource=admin';
