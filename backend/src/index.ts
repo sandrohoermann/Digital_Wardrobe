@@ -12,7 +12,9 @@ app.listen(port, () => {
   logger.info(`Server is running on http://localhost:${port}`);
 });
 
+app.use(express.json());
 
+app.use("/", router);
 
 const mongoUrl = process.env.MONGO_URL || 'mongodb://blabla:password@mongodb:27017/?authSource=admin';
 
