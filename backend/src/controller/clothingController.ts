@@ -27,7 +27,7 @@ export const deleteClothingItem = async ( req: Request, res: Response) => {
         }
 
         //Item was deleted
-        res.status(200).json({message: `Clothing item with id: ${clothingId} and  name: ${deletedItem.ident} deleted successfully`});
+        res.status(200).json({message: `Clothing item with id: ${clothingId} and deleted successfully`});
 
     } catch (error) {
         console.error("Error deleting clothing item:", error);

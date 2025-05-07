@@ -11,7 +11,7 @@
  *   - 'checkInClothingItem' → responds with a clothing item ID from the database.
  **/
 
-import { WebSocketServer } from 'ws';
+/*import { WebSocketServer } from 'ws';
 import { v4 as uuidv4 } from 'uuid'; // To generate unique identifiers
 import mongoose from 'mongoose';
 import ClothingItem from '../model/ClothingItem';
@@ -83,3 +83,5 @@ wss.on('connection', (ws) => {
 });
 
 console.log('WebSocket server running on ws://localhost:8080');
+
+*/
