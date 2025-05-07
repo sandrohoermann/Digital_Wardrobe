@@ -10,14 +10,7 @@ export const createClothingItem = async (req: Request, res: Response) => {
 
         // Check required fields
         if (!title || !pngPath || !category || !size || !color) {
-            return res.status(400).json({ error: "Missing required fields" });
-        }
-
-        // Check if item with same title already exists: discuss in team if we want this functionality
-        const normalizedTitle = title.trim().toLowerCase();
-        const existingItem = await ClothingItem.findOne({ title: normalizedTitle });
-        if (existingItem) {
-            return res.status(409).json({ error: "Clothing item already exists" });
+            res.status(400).json({ error: "Missing required fields" });
         }
 
         // Create new ClothingItem
@@ -26,7 +19,7 @@ export const createClothingItem = async (req: Request, res: Response) => {
             pngPath,
             inWardrobe: inWardrobe ?? true,
             category,
-            numwear: numWear ?? 0,
+            numWear: numWear ?? 0,
             size,
             color,
             fav: fav ?? false,
