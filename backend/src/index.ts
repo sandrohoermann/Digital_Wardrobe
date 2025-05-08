@@ -18,11 +18,20 @@ catch(error => {
 
 app.use("/", router)
 
-app.get('/', (_req, res) => {
-  res.send('Hello, Digital Wardrobe!');
-});
 
 
 app.listen(port, () => {
-  console.log('Server is running on http://localhost:${port}');
+  console.log(`Server is running on http://localhost:${port}`);
 });
+
+app.use("/", router)
+
+const mongoUrl = process.env.MONGO_URL || 'mongodb://blabla:password@mongodb:27017/?authSource=admin';
+
+mongoose.connect(mongoUrl)
+  .then(() => {
+    console.log('Connected to MongoDB');
+  })
+  .catch((err) => {
+    console.error('Error connecting to MongoDB:', err);
+  });

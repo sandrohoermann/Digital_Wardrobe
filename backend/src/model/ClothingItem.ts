@@ -1,16 +1,11 @@
+/**
+ * Defines the ClothingItem model for MongoDB using mongoose.
+ */
 import mongoose, { Schema, Document } from 'mongoose';
+import { clothingCategories, ClothingCategory } from '../clothingCategories';
 
-export type ClothingCategory = 
-  | 'top'
-  | 'bottom'
-  | 'one-piece'
-  | 'shoes'
-  | 'headwear'
-  | 'tights'
-  | 'accessories';
-
-export interface ClothingItemDocument extends Document {
-  ident: string;
+export interface IClothingItem extends Document {
+  _id: mongoose.Types.ObjectId;  // will now be automatically assigned to each Object in MongoDB and no longer requires user input
   png_path: string;
   inWardrobe: boolean;
   category: ClothingCategory;
@@ -20,13 +15,12 @@ export interface ClothingItemDocument extends Document {
   fav: boolean;
 }
 
-const ClothingItemSchema = new Schema({
-  ident: { type: String, required: true, unique: true },
+const clothingItemSchema = new Schema({
   png_path: { type: String, required: true },
   inWardrobe: { type: Boolean, default: true },
   category: {
     type: String,
-    enum: ['top', 'bottom', 'one-piece', 'shoes', 'headwear', 'tights', 'accessories'],
+    enum: clothingCategories,
     required: true,
   },
   numwear: { type: Number, default: 0 },
@@ -35,4 +29,4 @@ const ClothingItemSchema = new Schema({
   fav: { type: Boolean, default: false },
 });
 
-export default mongoose.model<ClothingItemDocument>('ClothingItem', ClothingItemSchema);
+export default mongoose.model<IClothingItem>('ClothingItem', clothingItemSchema);
