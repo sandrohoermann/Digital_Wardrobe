@@ -1,5 +1,6 @@
 import mongoose from 'mongoose';
 import ClothingItem from '../../model/ClothingItem';
+import logger from '../../logger/logger';
 
 
 const mongoUrl = process.env.MONGO_URL || 'mongodb://blabla:password@localhost:27017/?authSource=admin';
@@ -54,7 +55,7 @@ const seedData = [
 const seedDatabase = async () => {
   try {
     await mongoose.connect(mongoUrl);
-    console.log('Connected to MongoDB');
+    logger.info('Connected to MongoDB');
 
     // due to refactoring of property 'ident' to 'title', the 'ident' index needed to be dropped from the MongoDB collection
     await ClothingItem.collection.dropIndex("ident_1").catch(error => {
@@ -68,18 +69,18 @@ const seedDatabase = async () => {
       const existingItem = await ClothingItem.findOne({ title: item.title });
 
       if (!existingItem) {
-      // Create test items and save to MongoDB: Test item will appear in 'test' database in 'clothingitems' collection 
+        // Create test items and save to MongoDB: Test item will appear in 'test' database in 'clothingitems' collection 
         await ClothingItem.create(item);
-        console.log(`Inserted into MongoDB: ${item.title}`);
+        logger.info(`Inserted into MongoDB: ${item.title}`);
       } else {
-        console.log(`Skipped (item already exists): ${item.title}`);
+        logger.info(`Skipped (item already exists): ${item.title}`);
       }
     }
 
-    console.log('Database seeding complete and connection closed.');
+    logger.info('Database seeding complete and connection closed.');
     await mongoose.disconnect();
-  } catch (error) {
-    console.error('Seeding failed:', error);
+  } catch (err) {
+    logger.error(err, 'Seeding failed:');
   }
 };
 
