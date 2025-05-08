@@ -1,6 +1,7 @@
 import express from 'express';
 import mongoose from 'mongoose';
 import router from './Routes';
+import logger from './logger/logger';
 
 const app = express();
 //const router = express.Router();
@@ -19,19 +20,22 @@ catch(error => {
 app.use("/", router)
 
 
+app.use("/", router)
 
 app.listen(port, () => {
-  console.log(`Server is running on http://localhost:${port}`);
+  logger.info(`Server is running on http://localhost:${port}`);
 });
 
-app.use("/", router)
+app.use(express.json());
+
+app.use("/", router);
 
 const mongoUrl = process.env.MONGO_URL || 'mongodb://blabla:password@mongodb:27017/?authSource=admin';
 
 mongoose.connect(mongoUrl)
   .then(() => {
-    console.log('Connected to MongoDB');
+    logger.info('Connected to MongoDB');
   })
   .catch((err) => {
-    console.error('Error connecting to MongoDB:', err);
+    logger.error(err, 'Error connecting to MongoDB:');
   });

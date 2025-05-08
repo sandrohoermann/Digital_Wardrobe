@@ -15,6 +15,7 @@
 import { v4 as uuidv4 } from 'uuid'; // To generate unique identifiers
 import mongoose from 'mongoose';
 import ClothingItem from '../model/ClothingItem';
+import logger from '../logger/logger';
 
 
 const mongoUrl = process.env.MONGO_URL || 'mongodb://blabla:password@mongodb:27017/?authSource=admin';
@@ -22,14 +23,16 @@ const mongoUrl = process.env.MONGO_URL || 'mongodb://blabla:password@mongodb:270
 // Connect to MongoDB
 mongoose.connect(mongoUrl)
   .then(() => {
-    console.log('Connected to MongoDB');
+    logger.info('Connected to MongoDB');
   })
   .catch((err) => {
-    console.error('Error connecting to MongoDB:', err);
+    logger.error(err, 'Error connecting to MongoDB:');
   });
 
 // Create WebSocket-Server listening on Port 8080
 const wss = new WebSocketServer({ port: 8080 });
+
+logger.info('WebSocket server running on ws://localhost:8080');
 
 // Fetch one random clothing item from the database
 async function getClothingItem() {
@@ -38,27 +41,27 @@ async function getClothingItem() {
     return clothingItem;
   }
   catch (error) {
-    console.error('Error fetching clothing item:', error);
+    logger.error(error, 'Error fetching clothing item:');
     throw error;
   }
 }
 
 // Middleware for Websocket server: runs whenever a client connects to the WebSocket server
 wss.on('connection', (ws) => {
-  console.log('Client connected');
+  logger.info('Client connected');
 
   // Handle incoming messages from the client
   ws.on('message', (message) => {
 
     // If the client requests a new UUID
     if (message.toString() === 'sendNewId') {
-      console.log('Received request for new ID');
+      logger.info('Received request for new ID');
       const uid = uuidv4();
       ws.send(uid);    //new ID is being sent back
 
       // If the client wants to check in a ClothingItem
-    } else if  (message.toString() === 'checkInClothingItem') {
-      console.log(`Received request for clothing items: ${message}`);
+    } else if (message.toString() === 'checkInClothingItem') {
+      logger.info(`Received request for clothing items: ${message}`);
 
       // Fetch clothing item and send its ID to the client
       getClothingItem()
@@ -70,7 +73,7 @@ wss.on('connection', (ws) => {
           }
         })
         .catch((error) => {
-          console.error('Error sending clothing item:', error);
+          logger.error(error, 'Error sending clothing item:');
           ws.send('Error fetching clothing item');
         });
     }
@@ -78,7 +81,7 @@ wss.on('connection', (ws) => {
 
   //when the connection is closed
   ws.on('close', () => {
-    console.log('Client disconnected');
+    logger.info('Client disconnected');
   });
 });
 
