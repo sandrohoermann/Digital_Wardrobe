@@ -24,7 +24,7 @@ type CategoryFieldsForOutfit = {
 
 
 // Represents an Outfit document in MongoDB
-export interface IOutfitDocument extends Document, CategoryFieldsForOutfit {
+export interface IOutfit extends Document, CategoryFieldsForOutfit {
     ident: string;
     name: string;
     fav: boolean;
@@ -46,6 +46,6 @@ clothingCategories.forEach((category) => {
 });
 
 // Create Mongoose schema using the dynamically built fields
-const OutfitSchema = new Schema<IOutfitDocument>(outfitSchemaFields);
+const OutfitSchema = new Schema<IOutfit>(outfitSchemaFields);
 
-export default mongoose.model<IOutfitDocument>('Outfit', OutfitSchema); 
+export default mongoose.model<IOutfit>('Outfit', OutfitSchema); 
