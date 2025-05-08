@@ -1,5 +1,5 @@
 /**
- * outfit.ts - Defines the Outfit model for MongoDB using Mongoose.
+ * Defines the Outfit model for MongoDB using Mongoose.
  * 
  * Key Features:
  * - Dynamically generates clothing category fields (all as Arrays).
@@ -8,7 +8,7 @@
  */
 
 import mongoose, { Schema, Document, Types } from 'mongoose';
-import { clothingCategories, ClothingCategory } from '../clothingCategories';
+import { clothingCategories, ClothingCategory } from '../constants/clothingCategories';
 
 
 /**
@@ -24,11 +24,11 @@ type CategoryFieldsForOutfit = {
 
 
 // Represents an Outfit document in MongoDB
-export interface OutfitDocument extends Document, CategoryFieldsForOutfit {
+export interface IOutfitDocument extends Document, CategoryFieldsForOutfit {
     ident: string;
     name: string;
     fav: boolean;
-    outfitCategory: string;
+    outfitCategory: Types.ObjectId[];
 };
 
 
@@ -37,15 +37,15 @@ const outfitSchemaFields: Record<string, any> = {
     ident: { type: String, required: true, unique: true },
     name: { type: String, required: true },
     fav: { type: Boolean, default: false },
-    outfitCategory: { type: String },
+    outfitCategory: { type: Schema.Types.ObjectId, ref: 'OutfitCategory' },
 };
 
 // Add field for each clothingCategory in outfitSchemaFields
 clothingCategories.forEach((category) => {
-        outfitSchemaFields[category] = [{ type: Schema.Types.ObjectId, ref: 'ClothingItem' , default: []}];
+    outfitSchemaFields[category] = [{ type: Schema.Types.ObjectId, ref: 'ClothingItem', default: [] }];
 });
 
 // Create Mongoose schema using the dynamically built fields
-const OutfitSchema = new Schema<OutfitDocument>(outfitSchemaFields);
+const OutfitSchema = new Schema<IOutfitDocument>(outfitSchemaFields);
 
-export default mongoose.model<OutfitDocument>('Outfit', OutfitSchema); 
+export default mongoose.model<IOutfitDocument>('Outfit', OutfitSchema); 
