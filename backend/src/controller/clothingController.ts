@@ -126,7 +126,6 @@ export const getClothingItemById = async (req: Request, res: Response) => {
     }
 };
 
-
 // Delete a ClothingItem by ID
 export const deleteClothingItem = async (req: Request, res: Response) => {
     try {
