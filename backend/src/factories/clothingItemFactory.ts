@@ -21,6 +21,6 @@ export const createClothingItemWithFactory = async (data: Partial<IClothingItem>
     // Create and save new clothingItem document
     const newItem = new ClothingItem(itemData);
     await newItem.save();
-    logger.info("New ClothingItem successfully created")
+    logger.info(`New ClothingItem ${newItem.title} successfully created`)
     return newItem;
 };
