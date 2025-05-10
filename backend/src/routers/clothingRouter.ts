@@ -4,7 +4,7 @@ import express from "express";
 //import path from "path";
 //import { v4 as uuidv4 } from "uuid";
 //import fs from "fs";
-import { createClothingItem, deleteClothingItem, getClothingItems, updateClothingItem } from "../controller/clothingController"
+import { createClothingItem, deleteClothingItem, getClothingItems, updateClothingItem, getClothingItemById } from "../controller/clothingController"
 
 
 const clothingRouter = express.Router();
@@ -17,6 +17,9 @@ clothingRouter.get("/getClothingItems", getClothingItems);
 
 // endpoint for updating a ClothingItem
 clothingRouter.put("/:clothingId", updateClothingItem);
+
+//endpoint for getting a single clothing item by id
+clothingRouter.get("/:clothingId", getClothingItemById);
 
 //endpoint for deleting a ClothingItem
 clothingRouter.delete("/:clothingId", deleteClothingItem);
