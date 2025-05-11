@@ -15,6 +15,21 @@ export const createOutfitCategory = async (req: Request, res: Response) => {
         }
 };
 
+// Get all OutfitCategories 
+export const getOutfitCategories = async (_: Request, res: Response) => {
+    try {
+
+        const outfitCategories = await OutfitCategory.find({});
+        logger.info("Returning all OutfitCategories");
+        res.status(200).json(outfitCategories);
+
+    } catch (error) {
+        logger.error(error, "Error fetching OutfitCategories");
+        res.status(500).json({ error: "Internal server error" });
+        return;
+    }
+};
+
 
 
 // Delete an OutfitCategory by name

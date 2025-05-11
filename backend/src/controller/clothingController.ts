@@ -27,7 +27,7 @@ export const getClothingItems = async (_: Request, res: Response) => {
         res.status(200).json(clothingItems);
 
     } catch (error) {
-        logger.error(error, "Error fetching clothing items:");
+        logger.error(error, "Error fetching ClothingItems");
         res.status(500).json({ error: "Internal server error" });
         return;
     }
