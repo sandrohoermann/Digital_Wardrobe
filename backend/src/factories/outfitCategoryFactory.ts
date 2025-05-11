@@ -5,7 +5,7 @@ export const createOutfitCategoryWithFactory = async (data: Partial<IOutfitCateg
 
     //Add default value for date
     const itemData = {
-        dateCreated: data.dateCreated ?? Date.now,
+        dateCreated: data.dateCreated ?? Date.now(),
         ...data,
     }
 

@@ -2,6 +2,19 @@ import { Request, Response } from "express";
 import logger from "../logger/logger";
 import OutfitCategory from "../model/OutfitCategory";
 import Outfit from "../model/Outfit";
+import { createOutfitCategoryWithFactory } from "../factories/outfitCategoryFactory";
+
+// Create an OutfitCategory 
+export const createOutfitCategory = async (req: Request, res: Response) => {
+    try {
+        const newItem = await createOutfitCategoryWithFactory(req.body);
+        res.status(201).json({message: "New OutfitCategory created", item: newItem});
+    } catch (error) {
+            logger.error(error, "Error creating new category.");
+            res.status(500).json({ error: "Internal server error" });
+        }
+};
+
 
 
 // Delete an OutfitCategory by name
