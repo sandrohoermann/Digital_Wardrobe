@@ -93,11 +93,11 @@ export const getClothingItemById = async (req: Request, res: Response) => {
             return;
         }
 
-        logger.info("Returning ClothingItem")
+        logger.info(`Returning ClothingItem ${wantedItem.title}`);
         res.status(200).json(wantedItem);
 
     } catch (error) {
-        logger.error(error, "Error fetching clothing items:");
+        logger.error(error, "Error fetching clothing items");
         res.status(500).json({ error: "Internal server error" });
     }
 };

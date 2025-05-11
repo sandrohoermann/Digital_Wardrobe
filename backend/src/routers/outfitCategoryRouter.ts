@@ -1,5 +1,5 @@
 import express from "express";
-import { createOutfitCategory, deleteOutfitCategory, getOutfitCategories, updateOutfitCategory } from "../controller/outfitCategoryController";
+import { createOutfitCategory, deleteOutfitCategory, getOutfitCategories, getOutfitCategoryById, updateOutfitCategory } from "../controller/outfitCategoryController";
 
 
 const outfitCategoryRouter = express.Router();
@@ -12,6 +12,9 @@ outfitCategoryRouter.get("/getOutfitCategories", getOutfitCategories);
 
 // endpoint for updating an OutfitCategory
 outfitCategoryRouter.put("/:outfitCategoryId", updateOutfitCategory);
+
+// endpoint for getting a single OutfitCategory by ID
+outfitCategoryRouter.get("/:outfitCategoryId", getOutfitCategoryById);
 
 // endpoint for deleting an OutfitCategory
 outfitCategoryRouter.delete("/:outfitCategoryName", deleteOutfitCategory);

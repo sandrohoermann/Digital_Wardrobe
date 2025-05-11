@@ -83,6 +83,29 @@ export const updateOutfitCategory = async (req: Request, res: Response) => {
     }
 };
 
+// Get a single Outfitcategory by ID
+export const getOutfitCategoryById = async (req: Request, res: Response) => {
+    try {
+        const { outfitCategoryId } = req.params;
+
+        const wantedItem = await OutfitCategory.findById(outfitCategoryId);
+
+        if (!wantedItem) {
+            logger.error(`OutfitCategory with ID ${outfitCategoryId} does not exist`);
+            res.status(404).json({ error: "OutfitCategory not found" });
+            return;
+        }
+
+        logger.info(`Returning OutfitCategory ${wantedItem.name}`)
+        res.status(200).json(wantedItem);
+
+    } catch (error) {
+        logger.error(error, "Error fetching OutfitCategories");
+        res.status(500).json({ error: "Internal server error" });
+    }
+};
+
+
 
 
 // Delete an OutfitCategory by name
