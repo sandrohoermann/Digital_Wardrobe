@@ -4,6 +4,17 @@ import { createOutfitCategory, deleteOutfitCategory, getOutfitCategories, getOut
 
 const outfitCategoryRouter = express.Router();
 
+// endpoint for creating an OutfitCategory
+outfitCategoryRouter.post("/createOutfitCategory", createOutfitCategory);
+
+// endpoint for getting all OutfitCategories
+outfitCategoryRouter.get("/getOutfitCategories", getOutfitCategories);
+
+// endpoint for updating an OutfitCategory
+outfitCategoryRouter.put("/:outfitCategoryId", updateOutfitCategory);
+
+// endpoint for getting a single OutfitCategory by ID
+outfitCategoryRouter.get("/:outfitCategoryId", getOutfitCategoryById);
 
 // endpoint for creating an OutfitCategory
 outfitCategoryRouter.post("/createOutfitCategory", createOutfitCategory);

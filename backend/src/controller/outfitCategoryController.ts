@@ -150,4 +150,4 @@ export const deleteOutfitCategory = async (req: Request, res: Response) => {
         logger.error(error, "Error deleting OutfitCategory:");
         res.status(500).json({error: "Internal server error"});
     }
-}
+};
