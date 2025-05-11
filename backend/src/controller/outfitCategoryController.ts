@@ -1,14 +1,29 @@
 import { Request, Response } from "express";
 import logger from "../logger/logger";
 import OutfitCategory from "../model/OutfitCategory";
+import Outfit from "../model/Outfit";
 
 
 // Delete an OutfitCategory by name
-// endpoint has not been tested yet
 export const deleteOutfitCategory = async (req: Request, res: Response) => {
     try {
 
         const { outfitCategory } = req.params;
+
+        // Check if OutfitCategory is valid
+        if (!outfitCategory || typeof outfitCategory !== 'string') {
+            logger.error(`OutfitCategory with name "${outfitCategory}" is invalid or missing'`);
+            res.status(400).json({error: "Invalid or missing OutfitCategory name"});
+            return;
+        }
+
+        // Check if Outfits in database are still using this OutfitCategory
+        const isCategoryUsed = await Outfit.exists({ outfitCategory: outfitCategory });
+        if (isCategoryUsed) {
+            logger.error(`OutfitCategory with name "${outfitCategory}" is used by Outfit with ID: ${isCategoryUsed._id}`);
+            res.status(400).json({ error: `Cannot delete this category: still used by outfits`});
+            return;
+        }
 
         const deletedCategory = await OutfitCategory.findOneAndDelete({name: outfitCategory});
 
@@ -20,7 +35,10 @@ export const deleteOutfitCategory = async (req: Request, res: Response) => {
         }
 
         // OutfitCategory was deleted
-        res.status(200).json({message: `OutfitCategory with name: ${outfitCategory} successfully deleted`});
+        res.status(200).json({
+            message: `OutfitCategory with name: ${outfitCategory} successfully deleted`,
+            deletedCategory: deletedCategory.name
+        });
 
      } catch(error) {
         logger.error(error, "Error deleting OutfitCategory:");
