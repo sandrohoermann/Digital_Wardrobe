@@ -1,7 +1,9 @@
 /**
- * WebSocket server for testing purposes.
+ * PLEASE READ THIS FIRST!
  * 
- * This server simulates real-time communication with a client (e.g., a Raspberry Pi)
+ * WebSocket client for testing purposes.
+ * 
+ * This vlient simulates real-time communication with the server
  * during development, without needing the actual hardware connected.
  * 
  * Functionality:
@@ -9,82 +11,89 @@
  * - Handles WebSocket messages:
  *   - 'sendNewId' → responds with a generated UUID.
  *   - 'checkInClothingItem' → responds with a clothing item ID from the database.
+ * 
+ * How to use:
+ * 1. Start the client. (navigate to the mock_api folder within the console and run 'ts-node .\websocketMockApi.ts')
+ * 2. Enter '1' to send a new ID to the server.
+ * 3. Enter '2' to send a clothing item ID from the database. 
+ * 4. Enter '3' to close the client.
+ * 5. Enter any other input to send it to the server.
  **/
 
-/*import { WebSocketServer } from 'ws';
-import { v4 as uuidv4 } from 'uuid'; // To generate unique identifiers
+import { WebSocket } from 'ws';
+import * as readline from 'readline';
 import mongoose from 'mongoose';
 import ClothingItem from '../model/ClothingItem';
 import logger from '../logger/logger';
 
+const SERVER_URL = 'ws://localhost:3000/?client=scanner';
+const mongoUrl = process.env.MONGO_URL || 'mongodb://blabla:password@localhost:27017/?authSource=admin';
 
-const mongoUrl = process.env.MONGO_URL || 'mongodb://blabla:password@mongodb:27017/?authSource=admin';
-
-// Connect to MongoDB
+// Connection to MongoDB
 mongoose.connect(mongoUrl)
-  .then(() => {
-    logger.info('Connected to MongoDB');
-  })
-  .catch((err) => {
-    logger.error(err, 'Error connecting to MongoDB:');
-  });
+  .then(() => logger.info('Connected to MongoDB'))
+  .catch((err) => logger.error(err, 'MongoDB connection error:'));
 
-// Create WebSocket-Server listening on Port 8080
-const wss = new WebSocketServer({ port: 8080 });
+// initiate webSocket-client connection
+const ws = new WebSocket(SERVER_URL);
 
-logger.info('WebSocket server running on ws://localhost:8080');
-
-// Fetch one random clothing item from the database
-async function getClothingItem() {
-  try {
-    const clothingItem = await ClothingItem.findOne({});
-    return clothingItem;
-  }
-  catch (error) {
-    logger.error(error, 'Error fetching clothing item:');
-    throw error;
-  }
-}
-
-// Middleware for Websocket server: runs whenever a client connects to the WebSocket server
-wss.on('connection', (ws) => {
-  logger.info('Client connected');
-
-  // Handle incoming messages from the client
-  ws.on('message', (message) => {
-
-    // If the client requests a new UUID
-    if (message.toString() === 'sendNewId') {
-      logger.info('Received request for new ID');
-      const uid = uuidv4();
-      ws.send(uid);    //new ID is being sent back
-
-      // If the client wants to check in a ClothingItem
-    } else if (message.toString() === 'checkInClothingItem') {
-      logger.info(`Received request for clothing items: ${message}`);
-
-      // Fetch clothing item and send its ID to the client
-      getClothingItem()
-        .then((clothingItem) => {
-          if (clothingItem) {
-            ws.send(clothingItem._id.toString());
-          } else {
-            ws.send('No clothing item found');
-          }
-        })
-        .catch((error) => {
-          logger.error(error, 'Error sending clothing item:');
-          ws.send('Error fetching clothing item');
-        });
-    }
-  });
-
-  //when the connection is closed
-  ws.on('close', () => {
-    logger.info('Client disconnected');
-  });
+// implement readline for user input
+const rl = readline.createInterface({
+  input: process.stdin,
+  output: process.stdout,
+  prompt: 'scanner> ',
 });
 
-console.log('WebSocket server running on ws://localhost:8080');
+// connection successful
+ws.on('open', () => {
+  logger.info(`Connected with Websocket Server under ${SERVER_URL}`);
+  rl.prompt();
+});
 
-*/
+// handle user input
+rl.on('line', async (line) => {
+  const input = line.trim();
+
+  if (input === '1') {
+    ws.send('sendNewId');
+
+  } else if (input === '2') {
+    try {
+      const item = await ClothingItem.findOne({});
+      if (item) {
+        logger.info(`send clothingItem-ID: ${item._id}`);
+        ws.send(item._id.toString());
+      } else {
+        logger.warn('No clothing item found in the database');
+      }
+    } catch (error) {
+      logger.error(error, 'Error while trying to find clothing item:');
+    }
+
+  } else if (input === '3') {
+    rl.close();
+    ws.close();
+    process.exit(0);
+
+  } else {
+    // send any other input
+    ws.send(input);
+  }
+
+  rl.prompt();
+});
+
+// incoming messages from server
+ws.on('message', (data) => {
+  logger.info(`Message from server: ${data.toString()}`);
+});
+
+// handle errors
+ws.on('error', (err) => {
+  logger.error(err, 'WebSocket-Error:');
+});
+
+// close connection
+ws.on('close', () => {
+  logger.info('Connection closed');
+});
