@@ -1,10 +1,13 @@
 import express from "express";
-import { getOutfits, getOutfitById, updateOutfit } from "../controller/outfitController";
+import {createOutfit, deleteOutfit, getOutfits, getOutfitById, updateOutfit } from "../controller/outfitController";
+
+
 
 
 const outfitRouter = express.Router();
 
 
+outfitRouter.post("/createOutfit", createOutfit)
 // endpoint for getting all outfits
 outfitRouter.get("/getOutfits", getOutfits);
 
@@ -13,6 +16,8 @@ outfitRouter.get("/:outfitId", getOutfitById);
 
 // endpoint for updating an Outfit
 outfitRouter.put("/:outfitId", updateOutfit);
+
+outfitRouter.delete("/:outfitId", deleteOutfit);
 
 
 export default outfitRouter;
