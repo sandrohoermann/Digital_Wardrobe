@@ -3,7 +3,7 @@ import mongoose from 'mongoose';
 import router from './Routes';
 import logger from './logger/logger';
 import { createServer } from 'http';
-import { WebSocketServer } from 'ws';
+import { setupWebSocket } from './websocket/webSocketServer';
 
 const app = express();
 
@@ -15,7 +15,7 @@ app.use("/", router);
 
 const server = createServer(app);
 
-const wss = new WebSocketServer({ server });
+setupWebSocket(server);
 
 server.listen(port, () => {
   logger.info(`Server is running on http://localhost:${port}`);
