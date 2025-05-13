@@ -1,8 +1,12 @@
 import {Outlet, Link} from "react-router-dom";
+import Navbar from "../components/navbar.tsx";
+import HeaderLogo from "../components/headerLogo/HeaderLogo.tsx";
 
-const Layout = () => {
+const TestLayout = () => {
     return (
         <>
+            <Navbar/>
+            <HeaderLogo/>
             <nav>
                 <ul>
                     <li>
@@ -22,4 +26,4 @@ const Layout = () => {
     )
 };
 
-export default Layout;
+export default TestLayout;
