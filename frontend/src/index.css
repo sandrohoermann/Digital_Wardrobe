@@ -1,7 +1,3 @@
-body {
-    background-color: white;
-}
-
 :root {
     --background-color: white;
     --color-dark: #8f725d;
@@ -23,11 +19,30 @@ body {
     -moz-osx-font-smoothing: grayscale;
 }
 
-a {
-    font-weight: 500;
-    color: var(--text-color-dark);
-    text-decoration: inherit;
+body {
+    margin: 0;
+    font-family: Poppins, sans-serif;
+    height: 100%;
+    background-color: var(--background-color);
 }
+
+h1 {
+    font-size: 3rem;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--hover-color);
+}
+
+main {
+    padding-top: 80px; /* gleiche Höhe wie Navbar */
+}
+
 
 a:hover {
     color: var(--hover-color);
@@ -35,15 +50,11 @@ a:hover {
 
 body {
     margin: 0;
-    display: flex;
-    place-items: center;
+    padding: 0;
     min-width: 320px;
     min-height: 100vh;
-}
-
-h1 {
-    font-size: 3.2em;
-    line-height: 1.1;
+    display: block;
+    background-color: var(--background-color);
 }
 
 button {

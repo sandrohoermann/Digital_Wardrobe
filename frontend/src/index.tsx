@@ -5,13 +5,14 @@ import Home from "./pages/Home";
 import AddItem from "./pages/AddItem";
 import Test from "./pages/Test.tsx";
 import NoPage from "./pages/NoPage";
+import Navbar from "./components/navbar.tsx";
 
 export default function App() {
     return (
         <>
             <BrowserRouter>
                 <Routes>
-                    <Route path="/" element={<Layout/>}>
+                    <Route path="/" element={<Navbar/>}>
                         <Route index element={<Home/>}/>
                         <Route path="AddItem" element={<AddItem/>}/>
                         <Route path="Test" element={<Test/>}/>
