@@ -2,7 +2,7 @@ import {createRoot} from 'react-dom/client';
 import {BrowserRouter, Routes, Route} from "react-router-dom";
 import NoPage from "./pages/NoPage";
 import React from 'react';
-import Layout from "./components/layout.tsx";
+import Layout from "./components/Layout.tsx";
 
 export default function App() {
     return (
