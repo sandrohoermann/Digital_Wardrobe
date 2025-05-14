@@ -1,6 +1,6 @@
 import { Outlet } from "react-router-dom";
-import Navbar from "./navbar.tsx";
-import HeaderLogo from "./headerLogo/HeaderLogo.tsx";
+import Navbar from "frontend/src/components/navbar.tsx";
+import HeaderLogo from "frontend/src/components/headerLogo/headerLogo.tsx";
 
 const Layout = () => {
     return (
