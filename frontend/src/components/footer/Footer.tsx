@@ -19,7 +19,7 @@ const Footer = () => {
                     <h3 className="footer-heading">Links</h3>
                     <ul>
                         <li><Link to="frontend/src/pages/Home.tsx">Home</Link></li>
-                        <li><Link to="/wardrobe">My Wardrobe</Link></li>
+                        <li><Link to="frontend/src/pages/MyWardrobe.tsx">My Wardrobe</Link></li>
                         <li><Link to="/add-clothes">Add Clothes</Link></li>
                         <li><Link to="/create-outfit">Create Outfit</Link></li>
                     </ul>
