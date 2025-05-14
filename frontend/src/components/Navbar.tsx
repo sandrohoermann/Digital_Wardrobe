@@ -6,7 +6,7 @@ import {FaUser, FaHeart, FaSearch} from 'react-icons/fa';
 const Navbar = () => { //sicher, dass JSX
     return (
         <header className="navbar">
-            <Link to="/" className="Logo">
+            <Link to="frontend/src/pages/Home.tsx" className="Logo">
                 Digital Wardrobe
             </Link>
 
