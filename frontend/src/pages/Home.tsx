@@ -1,4 +1,4 @@
-import Navbar from "../components/navbar.tsx";
+import Navbar from "../components/Navbar.tsx";
 import { JSX } from "react/jsx-dev-runtime";
 import HeaderLogo from "../components/headerLogo/HeaderLogo.tsx";
 

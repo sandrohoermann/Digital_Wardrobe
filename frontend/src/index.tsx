@@ -10,7 +10,7 @@ export default function App() {
             <BrowserRouter>
                 <Routes>
                     <Route path="/" element={<Layout/>}>
-                        <Route path="*" element={<NoPage/>}/> //use for undefined sites = 404
+                        <Route path="*" element={<NoPage/>}/> {/*use for undefined sites = 404*/}
                     </Route>
                 </Routes>
             </BrowserRouter>
