@@ -67,6 +67,34 @@ export const createOutfit = async (req: Request, res: Response)=> {
 }
 
 
+
+export const deleteOutfit = async (req: Request<{id:string}>, res: Response) => {
+    //read outfit id parameter from URL
+    const outfitId = req.params.id;
+
+    try {
+        //find outfit document in db and delete it
+        const deleteSuccess = await Outfit.findByIdAndDelete(outfitId);
+
+        if (!deleteSuccess) {
+            //send error messeage if outfit document couldn't be found
+            logger.error("Could not find outfit with ID " + outfitId);
+
+            res.status(404).send("Outfit not found!Aborting deleting process");
+
+            return;
+        }
+        //if everything worked fine send confirmation
+        res.status(200).send("Outfit deleted successfully");
+
+    }catch(err){
+
+        logger.error("Error deleting outfit: ", err);
+
+        return res.status(500).send("Internal server error");
+    }
+}
+
 // Get all outfits, populate their fields and send them as JSON response
 export const getOutfits = async (_: Request, res: Response) => {
     try {
@@ -171,4 +199,5 @@ export const updateOutfit = async (req: Request, res : Response) => {
         res.status(500).json({ error: "Internal server error" });
     }
 };
+
 
