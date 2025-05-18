@@ -5,6 +5,25 @@ import { clothingCategories } from "../constants/clothingCategories";
 import mongoose from "mongoose";
 
 
+// Get all outfits, populate their fields and send them as JSON response
+export const getOutfits = async (_: Request, res: Response) => {
+    try {
+
+        const outfits = await Outfit.find({})
+            .populate('outfitCategory')
+            .populate([...clothingCategories]);
+
+        logger.info("Returning all Outfits");
+        res.status(200).json(outfits);
+        return;
+
+    } catch (error) {
+        logger.error(error, "Error fetching Outfits");
+        res.status(500).json({error: "Internal server error"});
+    }
+};
+
+
 // Get a single Outfit by ID
 export const getOutfitById = async (req: Request, res: Response) => {
    try {

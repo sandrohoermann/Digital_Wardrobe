@@ -1,5 +1,5 @@
 import Navbar from "../components/navbar.tsx";
-import { JSX } from "react/jsx-dev-runtime";
+//import { JSX } from "react/jsx-dev-runtime";
 
 const Home = () => {
     return (
