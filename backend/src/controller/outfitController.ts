@@ -61,3 +61,51 @@ export const getOutfitById = async (req: Request, res: Response) => {
        res.status(500).json({ error: "Internal server error" });
    }
 };
+
+
+// Update an Outfit selected by ID
+export const updateOutfit = async (req: Request, res : Response) => {
+   try {
+
+        const { outfitId } = req.params;
+
+        // Validate Outfit ObjectID format
+        if (!mongoose.isValidObjectId(outfitId)) {
+            logger.error("Invalid ObjectID format used");
+            res.status(400).json({ error: "Invalid Outfit ObjectID format" });
+            return;
+        }
+
+        // Restrict updates to fields of Outfit interface properties and clothingCategories (Prohibit addition of new properties through updates)
+        const allowedUpdates = ["name", "fav", "outfitCategory", ...clothingCategories];
+        const updates = Object.keys(req.body);
+
+        const validOperation = updates.every(field => allowedUpdates.includes(field));
+        if (!validOperation) {
+            logger.error("Only updates to existing properties allowed");
+            res.status(400).json({ error: "Invalid operation: only existing fields allowed for updates" });
+            return;
+        }
+
+        // Update Outfit with changes specified in Request body and return updated Outfit
+        const updatedOutfit = await Outfit.findByIdAndUpdate(outfitId, req.body, {
+            new: true,
+            runValidators: true
+        }).populate('outfitCategory')
+          .populate([...clothingCategories]);     // FLAG: when working on frontend, we should discuss if populating fields is needed or if returning only _id references suffices
+
+        // Outfit with this ID not found in database
+        if (!updatedOutfit) {
+            logger.error(`Outfit with ID ${outfitId} does not exist`)
+            res.status(404).json({ error: "Outfit not found" });
+            return;
+        }
+
+        logger.info(`Outfit with ID ${outfitId} updated with fields: ${updates.join(", ")}`);
+        res.status(200).json({ updatedOutfit });
+
+    } catch (error) {
+        logger.error(error, "Error updating outfit");
+        res.status(500).json({ error: "Internal server error" });
+    }
+};
