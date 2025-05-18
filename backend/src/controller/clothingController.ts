@@ -66,7 +66,7 @@ export const updateClothingItem = async (req: Request, res: Response) => {
 
         // ClothingItem with this ID not found in database
         if (!updatedItem) {
-            logger.error(`ClothingItem with ID ${clothingId} does not exist'`)
+            logger.error(`ClothingItem with ID ${clothingId} does not exist`);
             res.status(404).json({ error: "Clothing item not found" });
             return;
         }
@@ -78,7 +78,7 @@ export const updateClothingItem = async (req: Request, res: Response) => {
         logger.error(error, "Error updating clothing item");
         res.status(500).json({ error: "Internal server error" });
     }
-}
+};
 
 // Get a single ClothingItem by ID
 export const getClothingItemById = async (req: Request, res: Response) => {
