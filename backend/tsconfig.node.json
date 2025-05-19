@@ -6,6 +6,7 @@
     "lib": ["ES2023"],
     "module": "CommonJS", // Use CommonJS for Node.js compatibility
     "skipLibCheck": true,
+    "resolveJsonModule": true,
 
     /* Output settings */
     "outDir": "./dist", // Output directory for compiled files

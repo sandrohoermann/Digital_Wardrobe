@@ -4,6 +4,7 @@ import router from './Routes';
 import logger from './logger/logger';
 import { createServer } from 'http';
 import { setupWebSocket } from './websocket/webSocketServer';
+import swaggerDocs from './utils/swagger';
 
 const app = express();
 
@@ -14,6 +15,8 @@ const API_VERSION = "/api1";
 app.use(express.json());
 
 app.use(API_VERSION, router);
+
+swaggerDocs(app, port);
 
 const server = createServer(app);
 
