@@ -5,9 +5,7 @@ import HeaderLogo from "../components/headerLogo/HeaderLogo.tsx";
 const Home = () => {
     return (
         <>
-            <Navbar />
-            <HeaderLogo/>
-            <h1></h1>
+            <h1>home</h1>
             <a></a>
         </>
     )
