@@ -8,4 +8,4 @@ const AddClothes = () => {
     )
 };
 
-export default AddClothes();
+export default AddClothes;
