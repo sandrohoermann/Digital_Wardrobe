@@ -9,9 +9,11 @@ const app = express();
 
 const port = 3000;
 
+const API_VERSION = "/api1";
+
 app.use(express.json());
 
-app.use("/", router);
+app.use(API_VERSION, router);
 
 const server = createServer(app);
 
