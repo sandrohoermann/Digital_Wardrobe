@@ -1,4 +1,4 @@
-import Layout from "../components/Layout.tsx";
+// import Layout from "../components/Layout.tsx";        //do you still need that lily? (delete comment or whole line)
 
 const MyWardrobe = () => {
     return (

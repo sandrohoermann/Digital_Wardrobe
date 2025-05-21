@@ -1,4 +1,3 @@
-import React from 'react';
 import './footer.css';
 import { Link } from "react-router-dom";
 
@@ -20,15 +19,15 @@ const Footer = () => {
                     <ul>
                         <li><Link to="frontend/src/pages/Home.tsx">Home</Link></li>
                         <li><Link to="frontend/src/pages/MyWardrobe.tsx">My Wardrobe</Link></li>
-                        <li><Link to="/add-clothes">Add Clothes</Link></li>
-                        <li><Link to="/create-outfit">Create Outfit</Link></li>
+                        <li><Link to="frontend/src/pages/AddClothes.tsx">Add Clothes</Link></li>
+                        <li><Link to="frontend/src/pages/CreateOutfit.tsx">Create Outfit</Link></li>
                     </ul>
                 </div>
                 <div className="footer-section">
                     <h3 className="footer-heading">Help</h3>
                     <ul>
-                        <li><Link to="/contact">Contact</Link></li>
-                        <li><Link to="/privacy">Privacy Policies</Link></li>
+                        <li><Link to="frontend/src/pages/Contact.tsx">Contact</Link></li>
+                        <li><Link to="frontend/src/pages/Privacy.tsx">Privacy Policies</Link></li>
                     </ul>
                 </div>
             </div>
