@@ -4,9 +4,8 @@ import Navbar from "../components/navbar.tsx";
 const Home = () => {
     return (
         <>
-            <Navbar />
-            <h1>Home</h1>
-            <a href="/frontend/src/pages/Layout.tsx">Go to some page</a>
+            <h1>home</h1>
+            <a></a>
         </>
     )
 };
