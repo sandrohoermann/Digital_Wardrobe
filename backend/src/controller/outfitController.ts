@@ -68,7 +68,7 @@ export const createOutfit = async (req: Request, res: Response)=> {
 
 
 
-export const deleteOutfit = async (req: Request<{ outfitId: string }, {}, {}, {}> , res: Response): Promise<Response | void> => {
+export const deleteOutfit = async (req: Request<{ outfitId: string }, {}, {}, {}> , res: Response): Promise<void> => {
     //read outfit id parameter from URL
 
     const { outfitId } = req.params;
@@ -85,12 +85,17 @@ export const deleteOutfit = async (req: Request<{ outfitId: string }, {}, {}, {}
         if (!deleteSuccess) {
             //send error message if outfit document couldn't be found
             logger.error("Could not find outfit with ID " + outfitId);
-            res.status(404).send("Outfit not found!Aborting deleting process");
+            res.status(404).json({
+                message:"Outfit not found!Aborting deleting process",
+            },);
             return;
         }
         //if everything worked fine send confirmation
         logger.info("Outfit deleted successfully!");
-        res.status(204).send();
+        res.status(204).json({
+            message:"Outfit deleted successfully!"
+        });
+        return;
 
 
     }catch(err){
