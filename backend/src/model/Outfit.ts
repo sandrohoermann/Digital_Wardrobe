@@ -7,12 +7,12 @@
  *
  */
 
-import mongoose, { Schema, Document, Types } from 'mongoose';
+import mongoose, { Schema, Document, Types, ObjectId } from 'mongoose';
 import { clothingCategories, ClothingCategory } from '../constants/clothingCategories';
 
 
 /**
- * Creates structure for OutfitDocument fields by going over each category.
+ * Creates structure for Outfit fields by going over each category.
  * Every clothing category can contain multiple Object.Ids, meaning that you can
  * create an outfit with multiple tops or multiple accessories.
  * 
@@ -24,8 +24,8 @@ type CategoryFieldsForOutfit = {
 
 
 // Represents an Outfit document in MongoDB
-export interface IOutfitDocument extends Document, CategoryFieldsForOutfit {
-    ident: string;
+export interface IOutfit extends Document, CategoryFieldsForOutfit {
+    _id:ObjectId;
     name: string;
     fav: boolean;
     outfitCategory: Types.ObjectId[];
@@ -46,6 +46,6 @@ clothingCategories.forEach((category) => {
 });
 
 // Create Mongoose schema using the dynamically built fields
-const OutfitSchema = new Schema<IOutfitDocument>(outfitSchemaFields);
+const OutfitSchema = new Schema<IOutfit>(outfitSchemaFields);
 
-export default mongoose.model<IOutfitDocument>('Outfit', OutfitSchema); 
+export default mongoose.model<IOutfit>('Outfit', OutfitSchema);
