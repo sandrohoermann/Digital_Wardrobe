@@ -20,4 +20,4 @@ const clothesBox = () => {
 
     );
 };
-export default clothesBox();
+export default clothesBox;
