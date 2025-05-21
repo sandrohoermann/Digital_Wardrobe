@@ -2,19 +2,29 @@ import express from 'express';
 import mongoose from 'mongoose';
 import router from './Routes';
 import logger from './logger/logger';
+import { createServer } from 'http';
+import { setupWebSocket } from './websocket/webSocketServer';
+import swaggerDocs from './utils/swagger';
 
 const app = express();
 
 const port = 3000;
 
+const API_VERSION = "/api1";
+
 app.use(express.json());
 
-app.use("/", router);
+app.use(API_VERSION, router);
 
-app.listen(port, () => {
+swaggerDocs(app, port);
+
+const server = createServer(app);
+
+setupWebSocket(server);
+
+server.listen(port, () => {
   logger.info(`Server is running on http://localhost:${port}`);
 });
-
 
 const mongoUrl = process.env.MONGO_URL || 'mongodb://blabla:password@mongodb:27017/?authSource=admin';
 

@@ -1,40 +1,20 @@
 import { Request, Response } from "express";
 import ClothingItem from "../model/ClothingItem";
 import logger from "../logger/logger";
+import mongoose from "mongoose";
+import { createClothingItemWithFactory } from "../factories/clothingItemFactory";
 
 
 
 // Create a new ClothingItem and add to MongoDB database
 export const createClothingItem = async (req: Request, res: Response) => {
     try {
+        const newItem = await createClothingItemWithFactory(req.body);
+        res.status(201).json({ message: "New clothing item created", item: newItem });
 
-        const { title, pngPath, inWardrobe, category, numWear, size, color, fav } = req.body;
-
-        // Check required fields
-        if (!title || !pngPath || !category || !size || !color) {
-            res.status(400).json({ error: "Missing required fields" });
-        }
-
-        // Create new ClothingItem
-        const newItem = new ClothingItem({
-            title,
-            pngPath,
-            inWardrobe: inWardrobe ?? true,
-            category,
-            numWear: numWear ?? 0,
-            size,
-            color,
-            fav: fav ?? false,
-          });
-      
-          // Item is being saved to MongoDB
-          await newItem.save();
-
-          res.status(201).json({ message: "New clothing item created", item: newItem });
-
-    } catch(error) {
+    } catch (error) {
         logger.error(error, "Error uploading clothing item:");
-        res.status(500).json({error: "Internal server error"});
+        res.status(500).json({ error: "Internal server error" });
     }
 };
 
@@ -47,9 +27,78 @@ export const getClothingItems = async (_: Request, res: Response) => {
         res.status(200).json(clothingItems);
 
     } catch (error) {
-        logger.error(error, "Error fetching clothing items:");
+        logger.error(error, "Error fetching ClothingItems");
         res.status(500).json({ error: "Internal server error" });
         return;
+    }
+};
+
+
+// Update a ClothingItem selected by ID
+export const updateClothingItem = async (req: Request, res: Response) => {
+    try {
+
+        const { clothingId } = req.params;
+
+        // Validate ClothingItem ObjectID format
+        if (!mongoose.isValidObjectId(clothingId)) {
+            logger.error("Invalid ObjectID format used");
+            res.status(400).json({ error: "Invalid clothing ID format" });
+            return;
+        }
+
+        // Restrict updates to fields of ClothingItem interface properties (Prohibit addition of new properties through updates)
+        const allowedUpdates = ["title", "pngPath", "inWardrobe", "category", "numWear", "size", "color", "fav"];
+        const updates = Object.keys(req.body);
+
+        const validOperation = updates.every(field => allowedUpdates.includes(field));
+        if (!validOperation) {
+            logger.error("Only updates to existing properties allowed");
+            res.status(400).json({ error: "Invalid operation: only existing fields allowed for updates" });
+            return;
+        }
+
+        // Update ClothingItem with changes specified in Request body and return updated ClothingItem
+        const updatedItem = await ClothingItem.findByIdAndUpdate(clothingId, req.body, {
+            new: true,
+            runValidators: true,
+        });
+
+        // ClothingItem with this ID not found in database
+        if (!updatedItem) {
+            logger.error(`ClothingItem with ID ${clothingId} does not exist`);
+            res.status(404).json({ error: "Clothing item not found" });
+            return;
+        }
+
+        logger.info(`ClothingItem with ID ${clothingId} updated with fields: ${updates.join(", ")}`);
+        res.status(200).json({ updatedItem });
+
+    } catch (error) {
+        logger.error(error, "Error updating clothing item");
+        res.status(500).json({ error: "Internal server error" });
+    }
+};
+
+// Get a single ClothingItem by ID
+export const getClothingItemById = async (req: Request, res: Response) => {
+    try {
+        const { clothingId } = req.params;
+
+        const wantedItem = await ClothingItem.findById(clothingId);
+
+        if (!wantedItem) {
+            logger.error(`clothingItem with ID ${clothingId} does not exist`);
+            res.status(404).json({ error: "Clothing item not found" });
+            return;
+        }
+
+        logger.info(`Returning ClothingItem ${wantedItem.title}`);
+        res.status(200).json(wantedItem);
+
+    } catch (error) {
+        logger.error(error, "Error fetching clothing items");
+        res.status(500).json({ error: "Internal server error" });
     }
 };
 
@@ -62,16 +111,16 @@ export const deleteClothingItem = async (req: Request, res: Response) => {
 
         //Item not in database
         if (!deletedItem) {
-            logger.error(`clothingItem with ID ${clothingId} does not exist'`)
+            logger.error(`clothingItem with ID ${clothingId} does not exist`);
             res.status(404).json({ error: "Clothing item not found" });
             return;
         }
 
         //Item was deleted
-        res.status(200).json({message: `Clothing item with id: ${clothingId} and  title: ${deletedItem.title} deleted successfully`});
+        res.status(200).json({ message: `Clothing item with id: ${clothingId} and  title: ${deletedItem.title} deleted successfully` });
 
     } catch (error) {
         logger.error(error, "Error deleting clothing item:");
         res.status(500).json({ error: "Internal server error" });
     }
-}
+};
