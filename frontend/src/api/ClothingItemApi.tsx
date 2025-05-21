@@ -1,5 +1,5 @@
 
-const baseUrl = "http://localhost:3000/api/clothing-items";
+const baseUrl = "http://localhost:3000/clothing-items";
 
 interface ClothingItem {
       _id: string;

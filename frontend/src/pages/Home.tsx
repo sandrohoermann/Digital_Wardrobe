@@ -1,6 +1,7 @@
 
 import "./Home.css";
 import {useEffect, useState} from "react";
+import ClothesBox from "../components/clothesBox/ClothesBox.tsx";
 
 
 //needs to be wre written with if and else
@@ -49,6 +50,7 @@ const Home = () => {
                     <h1>My Wardrobe</h1>
                 </div>
                 <div className="my-wardrobe-content">
+                    <ClothesBox/><ClothesBox/><ClothesBox/>
                     {/* Hier später Inhalt */}</div>
             </div>
         </>

@@ -1,4 +1,4 @@
-const baseUrl = "http://localhost:3000/api/outfit-category";
+const baseUrl = "http://localhost:3000/outfit-category";
 
 export const getCategories = async () => {
     const response = await fetch(`${baseUrl}/getCategories`, {
