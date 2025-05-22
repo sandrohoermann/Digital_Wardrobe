@@ -36,7 +36,7 @@ export interface IOutfit extends Document, CategoryFieldsForOutfit {
 const outfitSchemaFields: Record<string, any> = {
     name: { type: String, required: true, unique: true },
     fav: { type: Boolean, default: false },
-    outfitCategory: { type: Schema.Types.ObjectId, ref: 'OutfitCategory' },
+    outfitCategory: { type: Schema.Types.ObjectId, ref: 'OutfitCategory', required: true },
 };
 
 // Add field for each clothingCategory in outfitSchemaFields
