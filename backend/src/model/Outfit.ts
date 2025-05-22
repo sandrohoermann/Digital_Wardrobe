@@ -34,8 +34,7 @@ export interface IOutfit extends Document, CategoryFieldsForOutfit {
 
 // Define base fields for outfits
 const outfitSchemaFields: Record<string, any> = {
-    ident: { type: String, required: true, unique: true },
-    name: { type: String, required: true },
+    name: { type: String, required: true, unique: true },
     fav: { type: Boolean, default: false },
     outfitCategory: { type: Schema.Types.ObjectId, ref: 'OutfitCategory' },
 };
