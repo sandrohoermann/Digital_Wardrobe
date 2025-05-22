@@ -1,10 +1,13 @@
 
 import "./Home.css";
+import {useEffect, useState} from "react";
+import ClothesBox from "../components/clothesBox/ClothesBox.tsx";
+
 
 //needs to be wre written with if and else
 const Home = () => {
-    //Todo: create outfit box, connect to backend and link recent worn outfits here
-    {/*const [recentOutfits, setRecentOutfits] = useState<any[]>([]); // store recent outfits
+    //Todo: create outfit box and link recent worn outfits here
+    const [recentOutfits, setRecentOutfits] = useState<never[]>([]); // store recent outfits
 
      useEffect(() => {
     // Later, fetch recent outfits from backend here
@@ -13,38 +16,45 @@ const Home = () => {
     //   .then(res => res.json())
     //   .then(data => setRecentOutfits(data));
 
-    // For now, keep it empty or use test data
+    // keep it empty or use test data
     setRecentOutfits([]);
-  }, []);*/}
+  }, []);
+
+    let recentOutfitsContent;
+
+    if (recentOutfits.length > 0) {
+        recentOutfitsContent = (
+            // Hier kannst du deine Outfits-Komponente oder ähnliches einfügen
+            // <Outfits outfits={recentOutfits} />
+            <p>Placeholder für Outfits-Komponente mit {recentOutfits.length} Outfits</p>
+        );
+    } else {
+        recentOutfitsContent = (
+            <div className="recent-worn-not-created-yet">
+                <p>No created outfits yet.</p>
+            </div>
+        );
+    }
 
     return (
         <>
             <div className="recent-worn-outfits">
                 <div className="recent-worn-headline">
-                <h1>Recent worn outfits</h1>
-                    {/*recentOutfits.length > 0 ? (
-                // Placeholder for the Outfits component*/}
+                    <h1>Recent worn outfits</h1>
                 </div>
-                <div className="recent-worn-outfit-components">
-                    {/* <Outfits outfits={recentOutfits} /> */}
-                    <p></p>
-                </div>
-            ) : (
-                <div className="recent-worn-not-created-yet">
-                <p>No created outfits yet.</p>
-                </div>
-            )
+                <div className="recent-worn-outfit-components">{recentOutfitsContent}</div>
             </div>
+
             <div className="my-wardrobe">
                 <div className="my-wardrobe-headline">
                     <h1>My Wardrobe</h1>
                 </div>
                 <div className="my-wardrobe-content">
-                    {/*<ClothesBox/>*/}
-                </div>
+                    <ClothesBox/><ClothesBox/><ClothesBox/>
+                    {/* Hier später Inhalt */}</div>
             </div>
         </>
-    )
+    );
 };
 
 export default Home;
