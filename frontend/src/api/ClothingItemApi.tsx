@@ -1,12 +1,16 @@
 
-const baseUrl = "http://localhost:3000/clothing-items";
+const baseUrl = "http://localhost:3000/api1/clothing-items";
 
 interface ClothingItem {
-      _id: string;
-      name: string;
-      category: string;
-      brand: string;
-      imageUrl?: string;
+   _id: string;            
+  title: string;
+  pngPath: string;
+  inWardrobe: boolean;
+  category: string;        
+  numWear: number;
+  size: string;
+  color: string;
+  fav: boolean;
 }
 
 export const getClothingItems = async (): Promise<ClothingItem[]> => {
