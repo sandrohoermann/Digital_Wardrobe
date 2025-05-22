@@ -1,4 +1,4 @@
-const baseUrl = "http://localhost:3000/outfit";
+const baseUrl = "http://localhost:3000/api1/outfit";
 
 export const getOutfits = async () => {
     const response = await fetch(`${baseUrl}/getOutfits`, {
@@ -13,7 +13,7 @@ export const getOutfits = async () => {
     return await response.json();
 };
 
-export const createOutfit = async (outfitData: never) => {
+export const createOutfit = async (outfitData: never) => {          //never noch mit OutfitInterface ersetzen
     const response = await fetch(`${baseUrl}/createOutfit`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },

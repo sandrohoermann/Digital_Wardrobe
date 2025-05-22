@@ -1,4 +1,4 @@
-const baseUrl = "http://localhost:3000/auth";
+const baseUrl = "http://localhost:3000/api1/auth";
 
 export const login = async (email: string, password: string) => {
     const response = await fetch(`${baseUrl}/login`, {
