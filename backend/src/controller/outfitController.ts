@@ -8,13 +8,13 @@ import mongoose from "mongoose";
 export const createOutfit = async (req: Request, res: Response)=> {
 
     const outfitData= req.body;
-    console.log(typeof(outfitData));
+    logger.info(typeof(outfitData));
 
 
     if(!outfitData.name){
 
         logger.error("Could not create new Outfit. No Name entered!");
-        res.status(400).send("Outfit name already exists");
+        res.status(400).send("Outfit name not entered");
         return;
 
     }
@@ -73,9 +73,16 @@ export const deleteOutfit = async (req: Request<{ outfitId: string }, {}, {}, {}
 
     const { outfitId } = req.params;
 
-    // Sicherstellen, dass die ID bereitgestellt wurde
+    // Validate ObjectID format
+        if (!mongoose.isValidObjectId(outfitId)) {
+            logger.error("Invalid ObjectID format used");
+            res.status(400).json({ error: "Invalid Outfit ID" });
+            return;
+        }
+
+    // make sure ID exists
     if (!outfitId) {
-        res.status(400).json({ message: "Outfit ID fehlt" });
+        res.status(400).json({ message: "Outfit ID missing" });
     }
 
     try {

@@ -85,6 +85,13 @@ export const getClothingItemById = async (req: Request, res: Response) => {
     try {
         const { clothingId } = req.params;
 
+         // Validate ClothingItem ObjectID format
+        if (!mongoose.isValidObjectId(clothingId)) {
+            logger.error("Invalid ObjectID format used");
+            res.status(400).json({ error: "Invalid clothing ID format" });
+            return;
+        }
+
         const wantedItem = await ClothingItem.findById(clothingId);
 
         if (!wantedItem) {
@@ -106,6 +113,13 @@ export const getClothingItemById = async (req: Request, res: Response) => {
 export const deleteClothingItem = async (req: Request, res: Response) => {
     try {
         const { clothingId } = req.params;
+
+         // Validate ClothingItem ObjectID format
+        if (!mongoose.isValidObjectId(clothingId)) {
+            logger.error("Invalid ObjectID format used");
+            res.status(400).json({ error: "Invalid clothing ID format" });
+            return;
+        }
 
         const deletedItem = await ClothingItem.findByIdAndDelete(clothingId);
 
