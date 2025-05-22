@@ -7,7 +7,7 @@
  *
  */
 
-import mongoose, { Schema, Document, Types, ObjectId } from 'mongoose';
+import mongoose, { Schema, Document, Types } from 'mongoose';
 import { clothingCategories, ClothingCategory } from '../constants/clothingCategories';
 
 
@@ -25,7 +25,7 @@ type CategoryFieldsForOutfit = {
 
 // Represents an Outfit document in MongoDB
 export interface IOutfit extends Document, CategoryFieldsForOutfit {
-    _id:ObjectId;
+    _id: Types.ObjectId;
     name: string;
     fav: boolean;
     outfitCategory: Types.ObjectId[];
