@@ -1,6 +1,8 @@
+import { Types } from "mongoose";
 
 export const clothingItemSeedData = [
     {
+      _id: new Types.ObjectId("6831daae0555f95357cc684c"),
       title: 'tank_top_001',
       pngPath: 'backend/src/db/init/images/tank_top_001.png',
       inWardrobe: true,
@@ -11,6 +13,7 @@ export const clothingItemSeedData = [
       fav: false,
     },
     {
+      _id: new Types.ObjectId("6831daae0555f95357cc684f"),
       title: 'jeans_001',
       pngPath: 'backend/src/db/init/images/jeans_001.png',
       inWardrobe: true,
@@ -21,6 +24,7 @@ export const clothingItemSeedData = [
       fav: false,
     },
     {
+      _id: new Types.ObjectId("6831daae0555f95357cc6853"),
       title: 'shirt_001',
       pngPath: 'backend/src/db/init/images/shirt_001.png',
       inWardrobe: false,
@@ -31,6 +35,7 @@ export const clothingItemSeedData = [
       fav: true,
     },
     {
+      _id: new Types.ObjectId("6831daae0555f95357cc6856"),
       title: 'kitten_heels_001',
       pngPath: 'backend/src/db/init/images/kitten_heels_001.png',
       inWardrobe: true,
@@ -41,6 +46,7 @@ export const clothingItemSeedData = [
       fav: true,
     },
     {
+      _id: new Types.ObjectId("6831daae0555f95357cc6859"),
       title: 'beanie_001',
       pngPath: 'backend/src/db/init/images/beanie_001.png',
       inWardrobe: true,
@@ -51,6 +57,7 @@ export const clothingItemSeedData = [
       fav: false,
   },
   {
+      _id: new Types.ObjectId("6831daae0555f95357cc685c"),
       title: 'leggings_001',
       pngPath: 'backend/src/db/init/images/leggings_001.png',
       inWardrobe: false,
@@ -61,16 +68,18 @@ export const clothingItemSeedData = [
       fav: false,
   },
   {
+      _id: new Types.ObjectId("6831daaf0555f95357cc685f"),
       title: 'dress_001',
       pngPath: 'backend/src/db/init/images/dress_001.png',
       inWardrobe: true,
-      category: 'one-piece',
+      category: 'onePiece',
       numWear: 3,
       size: 'M',
       color: 'green',
       fav: true,
   },
   {
+      _id: new Types.ObjectId("6831daaf0555f95357cc6862"),
       title: 'sandals_001',
       pngPath: 'backend/src/db/init/images/sandals_001.png',
       inWardrobe: true,
@@ -81,6 +90,7 @@ export const clothingItemSeedData = [
       fav: false,
   },
   {
+      _id: new Types.ObjectId("6831daaf0555f95357cc6865"),
       title: 'sunglasses_001',
       pngPath: 'backend/src/db/init/images/sunglasses_001.png',
       inWardrobe: true,
@@ -91,6 +101,7 @@ export const clothingItemSeedData = [
       fav: true,
   },
   {
+      _id: new Types.ObjectId("6831daaf0555f95357cc6868"),
       title: 'hoodie_001',
       pngPath: 'backend/src/db/init/images/hoodie_001.png',
       inWardrobe: false,
@@ -101,6 +112,7 @@ export const clothingItemSeedData = [
       fav: true,
   },
   {
+      _id: new Types.ObjectId("6831daaf0555f95357cc686b"),
       title: 'trousers_001',
       pngPath: 'backend/src/db/init/images/trousers_001.png',
       inWardrobe: true,
@@ -111,6 +123,7 @@ export const clothingItemSeedData = [
       fav: false,
   },
   {
+      _id: new Types.ObjectId("6831daaf0555f95357cc686e"),
       title: 'beret_001',
       pngPath: 'backend/src/db/init/images/beret_001.png',
       inWardrobe: true,
@@ -121,6 +134,7 @@ export const clothingItemSeedData = [
       fav: true,
   },
   {
+      _id: new Types.ObjectId("6831daaf0555f95357cc6871"),
       title: 'scarf_001',
       pngPath: 'backend/src/db/init/images/scarf_001.png',
       inWardrobe: false,
@@ -131,6 +145,7 @@ export const clothingItemSeedData = [
       fav: false,
   },
   {
+      _id: new Types.ObjectId("6831daaf0555f95357cc6874"),
       title: 'coat_001',
       pngPath: 'backend/src/db/init/images/coat_001.png',
       inWardrobe: true,
@@ -141,6 +156,7 @@ export const clothingItemSeedData = [
       fav: false,
   },
   {
+      _id: new Types.ObjectId("6831daaf0555f95357cc6877"),
       title: 'skirt_001',
       pngPath: 'backend/src/db/init/images/skirt_001.png',
       inWardrobe: false,
@@ -151,16 +167,18 @@ export const clothingItemSeedData = [
       fav: true,
   },
   {
+      _id: new Types.ObjectId("6831daaf0555f95357cc687a"),
       title: 'dress_002',
       pngPath: 'backend/src/db/init/images/dress_002.png',
       inWardrobe: true,
-      category: 'one-piece',
+      category: 'onePiece',
       numWear: 3,
       size: 'M',
       color: 'yellow',
       fav: false,
   },
   {
+      _id: new Types.ObjectId("6831daaf0555f95357cc687d"),
       title: 'boots_001',
       pngPath: 'backend/src/db/init/images/boots_001.png',
       inWardrobe: true,
@@ -171,6 +189,7 @@ export const clothingItemSeedData = [
       fav: true,
   },
   {
+      _id: new Types.ObjectId("6831daaf0555f95357cc6880"),
       title: 'belt_001',
       pngPath: 'backend/src/db/init/images/belt_001.png',
       inWardrobe: false,
@@ -181,6 +200,7 @@ export const clothingItemSeedData = [
       fav: false,
   },
   {
+      _id: new Types.ObjectId("6831daaf0555f95357cc6883"),
       title: 'headband_001',
       pngPath: 'backend/src/db/init/images/headband_001.png',
       inWardrobe: true,
@@ -191,16 +211,18 @@ export const clothingItemSeedData = [
       fav: true,
   },
   {
+      _id: new Types.ObjectId("6831daaf0555f95357cc6886"),
       title: 'overalls_001',
       pngPath: 'backend/src/db/init/images/overalls_001.png',
       inWardrobe: true,
-      category: 'one-piece',
+      category: 'onePiece',
       numWear: 0,
       size: 'L',
       color: 'denim',
       fav: false,
   },
   {
+      _id: new Types.ObjectId("6831daaf0555f95357cc6889"),
       title: 'tights_001',
       pngPath: 'backend/src/db/init/images/tights_001.png',
       inWardrobe: true,
@@ -211,6 +233,7 @@ export const clothingItemSeedData = [
       fav: true,
   },
   {
+      _id: new Types.ObjectId("6831daaf0555f95357cc688c"),
       title: 'flip_flops_001',
       pngPath: 'backend/src/db/init/images/flip_flops_001.png',
       inWardrobe: false,
@@ -221,6 +244,7 @@ export const clothingItemSeedData = [
       fav: false,
   },
   {
+      _id: new Types.ObjectId("6831daaf0555f95357cc688f"),
       title: 'cardigan_001',
       pngPath: 'backend/src/db/init/images/cardigan_001.png',
       inWardrobe: true,
@@ -231,6 +255,7 @@ export const clothingItemSeedData = [
       fav: true,
   },
   {
+      _id: new Types.ObjectId("6831daaf0555f95357cc6892"),
       title: 'necklace_001',
       pngPath: 'backend/src/db/init/images/necklace_001.png',
       inWardrobe: false,
@@ -241,6 +266,7 @@ export const clothingItemSeedData = [
       fav: false,
   },
   {
+      _id: new Types.ObjectId("6831daaf0555f95357cc6895"),
       title: 'shorts_001',
       pngPath: 'backend/src/db/init/images/shorts_001.png',
       inWardrobe: true,
@@ -251,6 +277,7 @@ export const clothingItemSeedData = [
       fav: false,
   },
   {
+      _id: new Types.ObjectId("6831daaf0555f95357cc6898"),
       title: 'sun_hat_001',
       pngPath: 'backend/src/db/init/images/sun_hat_001.png',
       inWardrobe: true,
@@ -261,6 +288,7 @@ export const clothingItemSeedData = [
       fav: true,
   },
   {
+      _id: new Types.ObjectId("6831daaf0555f95357cc689b"),
       title: 'sweater_001',
       pngPath: 'backend/src/db/init/images/sweater_001.png',
       inWardrobe: true,
@@ -271,6 +299,7 @@ export const clothingItemSeedData = [
       fav: false,
   },
   {
+      _id: new Types.ObjectId("6831daaf0555f95357cc689e"),
       title: 'blouse_001',
       pngPath: 'backend/src/db/init/images/blouse_001.png',
       inWardrobe: false,
@@ -281,6 +310,7 @@ export const clothingItemSeedData = [
       fav: true,
   },
   {
+      _id: new Types.ObjectId("6831daaf0555f95357cc68a1"),
       title: 'sneakers_001',
       pngPath: 'backend/src/db/init/images/sneakers_001.png',
       inWardrobe: true,
