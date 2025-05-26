@@ -125,7 +125,7 @@
  *             type: string
  *             format: ObjectId
  * 
- *     OutfitRequest:
+ *     OutfitUpdateRequest:
  *       type: object
  *       description: Any updateable fields for an Outfit.
  *       properties:

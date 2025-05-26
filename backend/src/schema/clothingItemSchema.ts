@@ -22,7 +22,7 @@
  *           example: true
  *         category:
  *           type: string
- *           enum: enum: [top, bottom, onePiece, shoes, headwear, tights, accessories]
+ *           enum: [top, bottom, onePiece, shoes, headwear, tights, accessories]
  *           example: "bottom"
  *         numWear:
  *           type: number
@@ -65,7 +65,7 @@
  *           example: true
  *         category:
  *           type: string
- *           enum: enum: [top, bottom, onePiece, shoes, headwear, tights, accessories]
+ *           enum: [top, bottom, onePiece, shoes, headwear, tights, accessories]
  *           example: "bottom"
  *         numWear:
  *           type: number
@@ -95,7 +95,7 @@
  *           example: true
  *         category:
  *           type: string
- *           enum: enum: [top, bottom, onePiece, shoes, headwear, tights, accessories]
+ *           enum: [top, bottom, onePiece, shoes, headwear, tights, accessories]
  *           example: "bottom"
  *         numWear:
  *           type: number
