@@ -14,7 +14,7 @@ export const createOutfit = async (req: Request, res: Response)=> {
             logger.error(error, "Error uploading outfit");
             res.status(500).json({ error: "Internal server error" });
     }
-}
+};
 
 
 
@@ -49,7 +49,7 @@ export const deleteOutfit = async (req: Request<{ outfitId: string }, {}, {}, {}
         }
         //if everything worked fine send confirmation
         logger.info("Outfit deleted successfully!");
-        res.status(204).json({
+        res.status(200).json({
             message:"Outfit deleted successfully!"
         });
         return;
@@ -61,7 +61,7 @@ export const deleteOutfit = async (req: Request<{ outfitId: string }, {}, {}, {}
 
         res.status(500).send("Internal server error");
     }
-}
+};
 
 // Get all outfits, populate their fields and send them as JSON response
 export const getOutfits = async (_: Request, res: Response) => {
