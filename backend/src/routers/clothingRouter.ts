@@ -51,7 +51,7 @@ clothingRouter.post("/createClothingItem", createClothingItem);
  *   get:
  *     tags:
  *       - ClothingItem
- *     summary: Retrieve all ClothingItems from MongoDB
+ *     summary: Get all ClothingItem entries from MongoDB
  *     responses:
  *       200:
  *         description: A list of ClothingItems
@@ -104,7 +104,7 @@ clothingRouter.get("/getClothingItems", getClothingItems);
  *       500:
  *         description: Internal server error
  */
-clothingRouter.put("/:clothingId", updateClothingItem);
+clothingRouter.patch("/:clothingId", updateClothingItem);
 
 //endpoint for getting a single clothing item by id
 /**
@@ -162,7 +162,7 @@ clothingRouter.get("/:clothingId", getClothingItemById);
  *               properties:
  *                 message:
  *                   type: string
- *                   example: 'Clothing item with id: 6834659e918fb69d6ce7b1e2 and title: jeans_001 deleted successfully'
+ *                   example: "Clothing item with id: 6834659e918fb69d6ce7b1e2 and title: jeans_001 deleted successfully"
  *       400:
  *         description: Invalid clothingId or ClothingItem is still used in an outfit
  *       404:
