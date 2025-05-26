@@ -20,4 +20,5 @@ export const createOutfitCategoryWithFactory = async (data: Partial<IOutfitCateg
     await newItem.save();
     logger.info(`New OutfitCategory ${newItem.name} succesfully created`)
 
+    return newItem;
 }
