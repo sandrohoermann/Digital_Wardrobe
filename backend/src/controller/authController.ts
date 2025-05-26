@@ -3,7 +3,7 @@ import { Request, Response } from "express";
 const authRouter = express.Router();
 import User from "../model/Users";
 import bcrypt from 'bcryptjs';
-import  jwt from 'jsonwebtoken';
+import jwt from 'jsonwebtoken';
 import validator from 'validator';
 import logger from '../logger/logger';
 
