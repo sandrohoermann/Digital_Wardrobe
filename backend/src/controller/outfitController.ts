@@ -50,7 +50,7 @@ export const deleteOutfit = async (req: Request<{ outfitId: string }, {}, {}, {}
         //if everything worked fine send confirmation
         logger.info("Outfit deleted successfully!");
         res.status(200).json({
-            message:"Outfit deleted successfully!"
+             message: `Outfit with id: ${outfitId} and name: ${deleteSuccess.name} deleted successfully`
         });
         return;
 
