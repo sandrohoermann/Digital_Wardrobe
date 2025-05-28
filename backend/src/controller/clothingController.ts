@@ -3,6 +3,7 @@ import ClothingItem from "../model/ClothingItem";
 import logger from "../logger/logger";
 import mongoose from "mongoose";
 import { createClothingItemWithFactory } from "../factories/clothingItemFactory";
+import {uploadImage} from "../utils/multerUploads";
 import { clothingCategories } from "../constants/clothingCategories";
 import Outfit from "../model/Outfit";
 
@@ -10,14 +11,29 @@ import Outfit from "../model/Outfit";
 
 // Create a new ClothingItem and add to MongoDB database
 export const createClothingItem = async (req: Request, res: Response) => {
-    try {
-        const newItem = await createClothingItemWithFactory(req.body);
-        res.status(201).json({ message: "New clothing item created", item: newItem });
+    uploadImage(req, res, async (err: any) => {
+        if (err) {
+            logger.error(err, "Multer error");
+            return res.status(400).json({error: "File upload failed"});
+        }
+
+        try {
+            if (!req.file) {
+                res.status(400).json({error: "Image file is required"});
+                return;
+            }
+            const itemData = {
+                ...req.body,    // the normal body of the Item as defined through the factory
+                pngPath: `/uploads/${req.file.filename}`, // setting the actual stored file path instead of a pngString
+            };
+            const newItem = await createClothingItemWithFactory(itemData);
+            res.status(201).json({message: "New clothing item created", item: newItem});
 
     } catch (error) {
         logger.error(error, "Error uploading clothing item");
         res.status(500).json({ error: "Internal server error" });
     }
+    });
 };
 
 // Get all ClothingItems and send them as a JSON response
