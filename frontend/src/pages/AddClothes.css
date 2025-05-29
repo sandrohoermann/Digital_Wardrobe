@@ -1,0 +1,65 @@
+.outline-box {
+    border: 1px solid rgba(255, 255, 255, 0.64);
+    border-radius: 12px;
+    box-shadow: 5px 5px 15px 0px rgba(0, 0, 0, 0.3);
+    background: #ffffff;
+    margin-left: 200px;
+    margin-right: 200px;
+    padding-bottom: 50px;
+    text-align: center;
+}
+
+.box-head {
+    border-bottom: 1px solid rgba(197, 197, 197, 0.97);
+    padding-top: 10px;
+
+}
+
+.button-upload {
+    text-align: center;
+    margin: 20px;
+}
+
+.button-upload-photo {
+    border: 1px solid #d1bca3;
+    text-align: center;
+    background-color: #e8e0d5;
+    margin: 20px;
+}
+
+.button-upload-photo:hover {
+    background-color: #d3c2ad;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.space-holder{
+    background-color: #e8e0d5;
+    border-bottom-color: #d1bca3;
+    border-bottom: 2px;
+    height: 20px;
+}
+
+.add-clothes-title {
+    text-align: center;
+}
+
+.add-clothes-brand {
+    text-align: center;
+}
+
+.add-clothes-type {
+    text-align: center;
+}
+
+.submit-button{
+    margin-top: 30px;
+}
+
+.submit {
+    background-color: #e8e0d5;
+    border: 1px solid #d1bca3;
+}
+
+.submit:hover{
+
+}
