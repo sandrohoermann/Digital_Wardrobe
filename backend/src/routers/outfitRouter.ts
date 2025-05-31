@@ -6,171 +6,17 @@ import {createOutfit, deleteOutfit, getOutfits, getOutfitById, updateOutfit } fr
 
 const outfitRouter = express.Router();
 
-// endpoint for creating an Outfit
-/**
- * @openapi
- * /api1/outfit/createOutfit:
- *   post:
- *     summary: Create and save a new Outfit to MongoDB
- *     tags:
- *       - Outfit
- *     requestBody:
- *       required: true
- *       content:
- *         application/json:
- *           schema:
- *             $ref: '#/components/schemas/OutfitRequest'
- *     responses:
- *       201:
- *         description: New Outfit successfully created, returning Outfit including its populated fields
- *         content:
- *           application/json:
- *             schema:
- *               type: object
- *               properties:
- *                 message:
- *                   type: string
- *                   example: "New outfit"
- *                 item:
- *                   $ref: '#/components/schemas/OutfitResponse'
- *       400:
- *         description: Missing required fields or invalid input
- *       409:
- *         description: Outfit name already exists
- *       500:
- *         description: Internal server error
- */
-outfitRouter.post("/createOutfit", createOutfit);
 
+outfitRouter.post("/createOutfit", createOutfit)
 // endpoint for getting all outfits
-/**
- * @openapi
- * /api1/outfit/getOutfits:
- *   get:
- *     summary: Get all Outfit entries from MongoDB
- *     tags:
- *       - Outfit
- *     responses:
- *       200:
- *         description: A list of all outfits, including their populated fields
- *         content:
- *           application/json:
- *             schema:
- *               type: array
- *               items:
- *                 $ref: '#/components/schemas/OutfitResponse'
- *       500:
- *         description: Internal server error
- */
 outfitRouter.get("/getOutfits", getOutfits);
 
-// endpoint for updating an Outfit
-/**
- * @openapi
- * /api1/outfit/{outfitId}:
- *   patch:
- *     summary: Update an existing outfit by ID
- *     tags:
- *       - Outfit
- *     parameters:
- *       - in: path
- *         name: outfitId
- *         schema:
- *           type: string
- *           format: ObjectId
- *         required: true
- *         description: MongoDB ObjectId of the Outfit to update
- *     requestBody:
- *       required: true
- *       content:
- *         application/json:
- *           schema:
- *             $ref: '#/components/schemas/OutfitUpdateRequest'
- *     responses:
- *       200:
- *         description: Successfully updated Outfit, returning Outfit including its populated fields
- *         content:
- *           application/json:
- *             schema:
- *               type: object
- *               properties:
- *                 updatedOutfit:
- *                   $ref: '#/components/schemas/OutfitResponse'
- *       400:
- *         description: Invalid input or disallowed fields in request
- *       404:
- *         description: Outfit not found
- *       500:
- *         description: Internal server error
- */
-outfitRouter.patch("/:outfitId", updateOutfit);
-
 // endpoint for getting a single Outfit by Id
-/**
- * @openapi
- * /api1/outfit/{outfitId}:
- *   get:
- *     summary: Get a single Outfit by ID
- *     tags:
- *       - Outfit
- *     parameters:
- *       - in: path
- *         name: outfitId
- *         schema:
- *           type: string
- *           format: ObjectId
- *         required: true
- *         description: MongoDB ObjectId of the Outfit
- *     responses:
- *       200:
- *         description: Successfully retrieved the Outfit
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/OutfitResponse'
- *       400:
- *         description: Invalid outfitId format
- *       404:
- *         description: Outfit not found
- *       500:
- *         description: Internal server error
- */
 outfitRouter.get("/:outfitId", getOutfitById);
 
-// endpoint for deleting an Outfit by Id
-/**
- * @openapi
- * /api1/outfit/{outfitId}:
- *   delete:
- *     summary: Delete an Outfit by ID
- *     tags:
- *       - Outfit
- *     parameters:
- *       - in: path
- *         name: outfitId
- *         schema:
- *           type: string
- *           format: ObjectId
- *         required: true
- *         description: MongoDB ObjectId of the Outfit
- *     responses:
- *       200:
- *         description: Successfully deleted the Outfit
- *         content:
- *           application/json:
- *             schema:
- *               type: object
- *               properties:
- *                 message:
- *                   type: string
- *                   example: "Outfit with id: 6831f67633bba305647356b3 and name: Green Party Look deleted successfully"
- *       400:
- *         description: Invalid outfitId format
- *       404:
- *         description: Outfit not found
- *       500:
- *         description: Internal server error
- */
+// endpoint for updating an Outfit
+outfitRouter.put("/:outfitId", updateOutfit);
+
 outfitRouter.delete("/:outfitId", deleteOutfit);
 
 
