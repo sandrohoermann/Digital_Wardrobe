@@ -14,3 +14,4 @@ router.use('/outfit', outfitRouter)
 router.use('/outfit-category', outfitCategoryRouter)
 
 export default router;
+
