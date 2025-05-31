@@ -92,13 +92,6 @@ export const getOutfitCategoryById = async (req: Request, res: Response) => {
     try {
         const { outfitCategoryId } = req.params;
 
-        // Validate ObjectID format
-        if (!mongoose.isValidObjectId(outfitCategoryId)) {
-            logger.error("Invalid ObjectID format used");
-            res.status(400).json({ error: "Invalid OutfitCategory ID" });
-            return;
-        }
-
         const wantedItem = await OutfitCategory.findById(outfitCategoryId);
 
         if (!wantedItem) {
