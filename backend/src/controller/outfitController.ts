@@ -3,68 +3,18 @@ import Outfit from "../model/Outfit";
 import logger from "../logger/logger";
 import {clothingCategories} from "../constants/clothingCategories";
 import mongoose from "mongoose";
+import { createOutfitWithFactory } from "../factories/outfitFactory";
 
 
 export const createOutfit = async (req: Request, res: Response)=> {
-
-    const outfitData= req.body;
-    console.log(typeof(outfitData));
-
-
-    if(!outfitData.name){
-
-        logger.error("Could not create new Outfit. No Name entered!");
-        res.status(400).send("Outfit name already exists");
-        return;
-
-    }
-
     try {
-
-        let existing = await Outfit.findOne({name: outfitData.name});
-
-        if (existing) {
-
-            logger.error("Could not create new Outfit. Name already exists!");
-            res.status(400).send("Outfit Name already exists");
-            return;
-        }
-
-
-        for (const category of clothingCategories) {
-            //Check if all categories are given and if not create the missing ones with empty arrays
-            if (!(category in outfitData)) {
-
-                logger.debug("")
-                outfitData[category] = [];
-
-            } else if (!Array.isArray(outfitData[category])) {
-                //if empty string entered, replace with empty array
-                outfitData[category] = [];
-
-            }
-        }
-
-        //to ensure that the fav option is a boolean
-        if (typeof outfitData.fav === "string") {
-            outfitData.fav = outfitData.fav === "true";
-        }
-    } catch (err) {
-        logger.error("Error creating outfit:", err);
-        res.status(500).send("Internal server error");
-        return;
+        const newOutfit = await createOutfitWithFactory(req.body);
+          res.status(201).json({message: "New outfit", item: newOutfit });
+    } catch (error) {
+            logger.error(error, "Error uploading outfit");
+            res.status(500).json({ error: "Internal server error" });
     }
-
-
-
-    const newOutfit = new Outfit(outfitData);
-    const newOutfitSaved = await newOutfit.save();
-    logger.info("New outfit saved: " + newOutfitSaved);
-
-    res.status(201).json(newOutfitSaved);
-    return;
-
-}
+};
 
 
 
@@ -73,9 +23,16 @@ export const deleteOutfit = async (req: Request<{ outfitId: string }, {}, {}, {}
 
     const { outfitId } = req.params;
 
-    // Sicherstellen, dass die ID bereitgestellt wurde
+    // Validate ObjectID format
+        if (!mongoose.isValidObjectId(outfitId)) {
+            logger.error("Invalid ObjectID format used");
+            res.status(400).json({ error: "Invalid Outfit ID" });
+            return;
+        }
+
+    // make sure ID exists
     if (!outfitId) {
-        res.status(400).json({ message: "Outfit ID fehlt" });
+        res.status(400).json({ message: "Outfit ID missing" });
     }
 
     try {
@@ -92,19 +49,19 @@ export const deleteOutfit = async (req: Request<{ outfitId: string }, {}, {}, {}
         }
         //if everything worked fine send confirmation
         logger.info("Outfit deleted successfully!");
-        res.status(204).json({
-            message:"Outfit deleted successfully!"
+        res.status(200).json({
+             message: `Outfit with id: ${outfitId} and name: ${deleteSuccess.name} deleted successfully`
         });
         return;
 
 
-    }catch(err){
+    }catch(error){
 
-        logger.error("Error deleting outfit: ", err);
+        logger.error(error, "Error deleting outfit");
 
         res.status(500).send("Internal server error");
     }
-}
+};
 
 // Get all outfits, populate their fields and send them as JSON response
 export const getOutfits = async (_: Request, res: Response) => {
