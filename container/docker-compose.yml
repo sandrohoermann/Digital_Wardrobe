@@ -12,6 +12,7 @@ services:
       - MONGO_URL=mongodb://blabla:password@mongodb:27017/?authSource=admin
       - TZ=Europe/Berlin
     volumes:
+      - ../backend/uploads:/app/uploads
       - ../backend/backend-docker.log:/app/backend-docker.log
 
 

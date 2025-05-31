@@ -1,7 +1,7 @@
 export const clothingCategories = [
     'top', 
     'bottom',
-    'onePiece',
+    'one-piece',
     'shoes',
     'headwear',
     'tights',
