@@ -16,6 +16,9 @@ COPY backend/tsconfig.node.json ./tsconfig.json
 # Copy the source code
 COPY backend ./
 
+#creates the uploads directory for image files
+RUN mkdir -p uploads
+
 # Run the TypeScript build
 RUN npm run build
 
