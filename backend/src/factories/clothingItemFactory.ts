@@ -1,5 +1,6 @@
 import logger from '../logger/logger';
 import ClothingItem, { IClothingItem } from '../model/ClothingItem';
+import { clothingCategories } from '../constants/clothingCategories';
 
 
 export const createClothingItemWithFactory = async (data: Partial<IClothingItem>) => { //Partial<ClothingItem, so the not required fields do not have to be filled
@@ -16,7 +17,13 @@ export const createClothingItemWithFactory = async (data: Partial<IClothingItem>
     if (!itemData.title || !itemData.pngPath || !itemData.category || !itemData.size || !itemData.color) {
         logger.error("Request is missing required fields");
         throw new Error("Missing required fields");
-    }
+    };
+
+    // Validate category (needs to be included in clothingCategories constant)
+    if (!clothingCategories.includes(itemData.category)) {
+        logger.error(`Invalid category: ${itemData.category}`);
+        throw new Error(`Invalid category: ${itemData.category}`);
+    };
 
     // Create and save new clothingItem document
     const newItem = new ClothingItem(itemData);

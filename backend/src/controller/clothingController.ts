@@ -77,6 +77,13 @@ export const updateClothingItem = async (req: Request, res: Response) => {
             return;
         }
 
+        // Validate category (needs to be included in clothingCategories constant)
+        if (req.body.category && !clothingCategories.includes(req.body.category)) {
+            logger.error(`Invalid category: ${req.body.category}`);
+            res.status(400).json(`Invalid category: ${req.body.category}`);
+            return;
+        };
+
         // Update ClothingItem with changes specified in Request body and return updated ClothingItem
         const updatedItem = await ClothingItem.findByIdAndUpdate(clothingId, req.body, {
             new: true,
