@@ -1,4 +1,3 @@
-import {createRoot} from 'react-dom/client';
 import {BrowserRouter, Routes, Route} from "react-router-dom";
 import AddClothes from "./pages/AddClothes.tsx";
 import Contact from "./pages/Contact.tsx";
@@ -12,7 +11,7 @@ import Privacy from "./pages/Privacy.tsx";
 import Register from "./pages/Register.tsx";
 import Layout from "./components/Layout.tsx";
 import './app.css';
-import React from 'react';
+import 'react';
 
 
 export default function App() {
@@ -37,8 +36,3 @@ export default function App() {
     );
 }
 
-const domNode = document.getElementById('root');
-if (domNode != null) {
-    const root = createRoot(domNode);
-    root.render(<App/>);
-}
