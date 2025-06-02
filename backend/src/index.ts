@@ -1,4 +1,5 @@
 import express from 'express';
+import cors from 'cors';
 import mongoose from 'mongoose';
 import router from './Routes';
 import logger from './logger/logger';
@@ -15,6 +16,10 @@ const API_VERSION = "/api1";
 app.use(express.json());
 
 app.use(API_VERSION, router);
+
+
+//frontend access on backend is usually denied for security reasons
+app.use(cors());     //allowing all access
 
 swaggerDocs(app, port);
 
