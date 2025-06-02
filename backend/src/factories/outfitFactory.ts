@@ -1,5 +1,6 @@
 
 import { clothingCategories } from '../constants/clothingCategories';
+import { BadRequestError } from '../exceptions/badRequestError';
 import logger from '../logger/logger';
 import Outfit, { IOutfit } from '../model/Outfit';
 import mongoose from 'mongoose';
@@ -18,7 +19,7 @@ export const createOutfitWithFactory = async (data: Partial<IOutfit>) => {
   // Valididation of required fields
   if (!outfitData.name || !outfitData.outfitCategory) {
     logger.error("Missing required fields: 'name' and/or 'outfitCategory'");
-    throw new Error("Missing required fields: 'name' and/or 'outfitCategory'");
+    throw new BadRequestError("Missing required fields: 'name' and/or 'outfitCategory'");
   }
 
   // Validate outfitCategory as ObjectId
@@ -31,7 +32,7 @@ export const createOutfitWithFactory = async (data: Partial<IOutfit>) => {
   const existing = await Outfit.findOne({ name: outfitData.name });
   if (existing) {
     logger.error(`Outfit with name "${outfitData.name}" already exists`);
-    throw new Error("Outfit name already exists");
+    throw new BadRequestError("Outfit name already exists");
   }
 
   for (const category of clothingCategories) {

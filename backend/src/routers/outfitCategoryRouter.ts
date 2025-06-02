@@ -32,7 +32,7 @@ const outfitCategoryRouter = express.Router();
  *                 item:
  *                   $ref: '#/components/schemas/OutfitCategoryResponse'
  *       400:
- *         description: Missing required fields
+ *         description: Missing required fields or invalid data
  *       500:
  *         description: Internal server error
  */

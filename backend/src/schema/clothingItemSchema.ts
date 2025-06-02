@@ -6,7 +6,7 @@
  *       type: object
  *       required:
  *         - title
- *         - pngPath
+ *         - imagePath
  *         - category
  *         - size
  *         - color
@@ -14,7 +14,7 @@
  *         title:
  *           type: string
  *           example: "jeans_001"
- *         pngPath:
+ *         imagePath:
  *           type: string
  *           example: "backend/src/db/init/images/jeans_001.png"
  *         inWardrobe:
@@ -42,7 +42,7 @@
  *       required:
  *         - _id
  *         - title
- *         - pngPath
+ *         - imagePath
  *         - inWardrobe
  *         - category
  *         - numWear
@@ -57,7 +57,7 @@
  *         title:
  *           type: string
  *           example: "jeans_001"
- *         pngPath:
+ *         imagePath:
  *           type: string
  *           example: "backend/src/db/init/images/jeans_001.png"
  *         inWardrobe:
@@ -87,7 +87,7 @@
  *         title:
  *           type: string
  *           example: "jeans_001"
- *         pngPath:
+ *         imagePath:
  *           type: string
  *           example: "backend/src/db/init/images/jeans_001.png"
  *         inWardrobe:
