@@ -97,7 +97,7 @@ outfitRouter.get("/getOutfits", getOutfits);
  *                 updatedOutfit:
  *                   $ref: '#/components/schemas/OutfitResponse'
  *       400:
- *         description: Invalid input or disallowed fields in request
+ *         description: Invalid input, Disallowed fields in request or Invalid MongoDB Object IDs
  *       404:
  *         description: Outfit not found
  *       500:

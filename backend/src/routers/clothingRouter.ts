@@ -100,7 +100,7 @@ clothingRouter.get("/getClothingItems", getClothingItems);
  *                 updatedItem:
  *                   $ref: '#/components/schemas/ClothingItemResponse'
  *       400:
- *         description: Invalid clothing ID format or disallowed update field
+ *         description: Invalid clothing ID format, disallowed update field or invalid clothing category
  *       404:
  *         description: Clothing item not found
  *       500:
