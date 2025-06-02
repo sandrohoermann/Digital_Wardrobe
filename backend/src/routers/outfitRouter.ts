@@ -34,7 +34,7 @@ const outfitRouter = express.Router();
  *                 item:
  *                   $ref: '#/components/schemas/OutfitResponse'
  *       400:
- *         description: Missing required fields or invalid input
+ *         description: Missing required fields or invalid data
  *       409:
  *         description: Outfit name already exists
  *       500:
