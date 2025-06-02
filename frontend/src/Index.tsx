@@ -3,14 +3,15 @@
 
 import { useEffect, useState } from 'react';
 
-export async function GetAllClothingItems() {
+export function GetAllClothingItems() {
     const [message, setMessage] = useState('');
 
     useEffect(() => {
-        fetch('http://localhost:3000/clothing-items/getClothingItems"')
+        fetch('http://localhost:3000/clothing-items/getClothingItems')
             .then(res => res.json())
             .then(data => setMessage(data.message));
     }, []);
+    console.log(message);
 
     return <div>{message}</div>;
 }
