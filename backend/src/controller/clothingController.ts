@@ -25,7 +25,7 @@ export const createClothingItem = async (req: Request, res: Response) => {
             }
             const itemData = {
                 ...req.body,    // the normal body of the Item as defined through the factory
-                pngPath: `/uploads/${req.file.filename}`, // setting the actual stored file path instead of a pngString
+                imagePath: `/uploads/${req.file.filename}`, // setting the actual stored file path instead of an imageString
             };
             const newItem = await createClothingItemWithFactory(itemData);
             res.status(201).json({ message: "New clothing item created", item: newItem });
@@ -73,7 +73,7 @@ export const updateClothingItem = async (req: Request, res: Response) => {
         }
 
         // Restrict updates to fields of ClothingItem interface properties (Prohibit addition of new properties through updates)
-        const allowedUpdates = ["title", "pngPath", "inWardrobe", "category", "numWear", "size", "color", "fav"];
+        const allowedUpdates = ["title", "imagePath", "inWardrobe", "category", "numWear", "size", "color", "fav"];
         const updates = Object.keys(req.body);
 
         const validOperation = updates.every(field => allowedUpdates.includes(field));
