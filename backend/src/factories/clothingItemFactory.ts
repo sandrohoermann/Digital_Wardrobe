@@ -1,3 +1,4 @@
+import { BadRequestError } from '../exceptions/badRequestError';
 import logger from '../logger/logger';
 import ClothingItem, { IClothingItem } from '../model/ClothingItem';
 
@@ -15,7 +16,7 @@ export const createClothingItemWithFactory = async (data: Partial<IClothingItem>
     // Validation of required fields
     if (!itemData.title || !itemData.pngPath || !itemData.category || !itemData.size || !itemData.color) {
         logger.error("Request is missing required fields");
-        throw new Error("Missing required fields");
+        throw new BadRequestError("Missing required fields");
     }
 
     // Create and save new clothingItem document

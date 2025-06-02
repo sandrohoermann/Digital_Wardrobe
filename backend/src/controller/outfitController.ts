@@ -4,6 +4,7 @@ import logger from "../logger/logger";
 import {clothingCategories} from "../constants/clothingCategories";
 import mongoose from "mongoose";
 import { createOutfitWithFactory } from "../factories/outfitFactory";
+import { BadRequestError } from "../exceptions/badRequestError";
 
 
 export const createOutfit = async (req: Request, res: Response)=> {
@@ -11,6 +12,11 @@ export const createOutfit = async (req: Request, res: Response)=> {
         const newOutfit = await createOutfitWithFactory(req.body);
           res.status(201).json({message: "New outfit", item: newOutfit });
     } catch (error) {
+        
+            if (error instanceof BadRequestError) {
+                logger.error(error, "Validation error");
+                return res.status(400).json({ error: error.message });
+            }
             logger.error(error, "Error uploading outfit");
             res.status(500).json({ error: "Internal server error" });
     }

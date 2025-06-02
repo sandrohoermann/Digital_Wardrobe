@@ -5,7 +5,8 @@ import mongoose from "mongoose";
 import { createClothingItemWithFactory } from "../factories/clothingItemFactory";
 import { clothingCategories } from "../constants/clothingCategories";
 import Outfit from "../model/Outfit";
-import {uploadImage} from "../utils/multerUploads";
+import { uploadImage } from "../utils/multerUploads";
+import { BadRequestError } from "../exceptions/badRequestError";
 
 
 
@@ -14,12 +15,12 @@ export const createClothingItem = async (req: Request, res: Response) => {
     uploadImage(req, res, async (err: any) => {
         if (err) {
             logger.error(err, "Multer error");
-            return res.status(400).json({error: "File upload failed"});
+            return res.status(400).json({ error: "File upload failed" });
         }
 
         try {
             if (!req.file) {
-                res.status(400).json({error: "Image file is required"});
+                res.status(400).json({ error: "Image file is required" });
                 return;
             }
             const itemData = {
@@ -27,11 +28,16 @@ export const createClothingItem = async (req: Request, res: Response) => {
                 pngPath: `/uploads/${req.file.filename}`, // setting the actual stored file path instead of a pngString
             };
             const newItem = await createClothingItemWithFactory(itemData);
-            res.status(201).json({message: "New clothing item created", item: newItem});
+            res.status(201).json({ message: "New clothing item created", item: newItem });
 
-        }   catch (error) {
-                logger.error(error, "Error uploading clothing item:");
-                res.status(500).json({error: "Internal server error"});
+        } catch (error) {
+
+            if (error instanceof BadRequestError) {
+                logger.error(error, "Validation error");
+                return res.status(400).json({ error: error.message });
+            }
+            logger.error(error, "Error uploading clothing item:");
+            res.status(500).json({ error: "Internal server error" });
         }
     });
 

@@ -4,14 +4,19 @@ import logger from "../logger/logger";
 import OutfitCategory from "../model/OutfitCategory";
 import Outfit from "../model/Outfit";
 import { createOutfitCategoryWithFactory } from "../factories/outfitCategoryFactory";
+import { BadRequestError } from "../exceptions/badRequestError";
 
 
 // Create an OutfitCategory 
 export const createOutfitCategory = async (req: Request, res: Response) => {
     try {
         const newItem = await createOutfitCategoryWithFactory(req.body);
-        res.status(201).json({message: "New OutfitCategory created", item: newItem});
+        res.status(201).json({ message: "New OutfitCategory created", item: newItem });
     } catch (error) {
+            if (error instanceof BadRequestError) {
+                logger.error(error, "Validation error");
+                return res.status(400).json({ error: error.message });
+            }
             logger.error(error, "Error creating new category.");
             res.status(500).json({ error: "Internal server error" });
         }
