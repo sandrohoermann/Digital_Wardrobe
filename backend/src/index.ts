@@ -21,7 +21,11 @@ app.use(API_VERSION, router);
 
 
 //frontend access on backend is usually denied for security reasons
-app.use(cors());     //allowing all access
+app.use(cors({
+    "origin": "*"
+}));     //allowing all access
+
+app.use(API_VERSION, router);
 
 swaggerDocs(app, port);
 
