@@ -1,4 +1,5 @@
 import express from 'express';
+import cors from 'cors';
 import mongoose from 'mongoose';
 import router from './Routes';
 import logger from './logger/logger';
@@ -17,6 +18,10 @@ app.use(express.json());
 
 app.use('/uploads', express.static(path.join(__dirname, 'uploads'))); // this makes the files able to be accessed through : http://localhost:3000/uploads/<filename>
 app.use(API_VERSION, router);
+
+
+//frontend access on backend is usually denied for security reasons
+app.use(cors());     //allowing all access
 
 swaggerDocs(app, port);
 
