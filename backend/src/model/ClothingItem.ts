@@ -5,9 +5,9 @@ import mongoose, { Schema, Document, ObjectId } from 'mongoose';
 import { clothingCategories, ClothingCategory } from '../constants/clothingCategories';
 
 export interface IClothingItem extends Document {
-  _id: ObjectId;  // will now be automatically assigned to each Object in MongoDB and no longer requires user input
+  _id: ObjectId;  // will be automatically assigned to each Object in MongoDB and does not require user input
   title: string;
-  pngPath: string;
+  imagePath: string;
   inWardrobe: boolean;
   category: ClothingCategory;
   numWear: number;
@@ -18,7 +18,7 @@ export interface IClothingItem extends Document {
 
 const clothingItemSchema = new Schema({
   title: { type: String, required: true},
-  pngPath: { type: String, required: true },
+  imagePath: { type: String, required: true },
   inWardrobe: { type: Boolean, default: true },
   category: {
     type: String,
