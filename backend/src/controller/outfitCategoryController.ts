@@ -15,7 +15,7 @@ export const createOutfitCategory = async (req: Request, res: Response) => {
     } catch (error) {
             if (error instanceof BadRequestError) {
                 logger.error(error, "Validation error");
-                return res.status(400).json({ error: error.message });
+                res.status(400).json({ error: error.message });
             }
             logger.error(error, "Error creating new category.");
             res.status(500).json({ error: "Internal server error" });

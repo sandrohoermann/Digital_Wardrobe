@@ -39,6 +39,8 @@ const clothingRouter = express.Router();
  *                   example: New clothing item created
  *                 item:
  *                   $ref: '#/components/schemas/ClothingItemResponse'
+ * *     400:
+ *         description: Bad request, possibly due to missing required fields or invalid data
  *       500:
  *         description: Internal server error
  */
