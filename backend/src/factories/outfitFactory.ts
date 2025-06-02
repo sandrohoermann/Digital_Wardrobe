@@ -2,6 +2,7 @@
 import { clothingCategories } from '../constants/clothingCategories';
 import logger from '../logger/logger';
 import Outfit, { IOutfit } from '../model/Outfit';
+import mongoose from 'mongoose';
 
 /**
  * Factory for creating new outfits
@@ -20,6 +21,12 @@ export const createOutfitWithFactory = async (data: Partial<IOutfit>) => {
     throw new Error("Missing required fields: 'name' and/or 'outfitCategory'");
   }
 
+  // Validate outfitCategory as ObjectId
+  if (!mongoose.isValidObjectId(outfitData.outfitCategory)) {
+    logger.error("Invalid outfitCategory ID");
+    throw new Error("Invalid outfitCategory ID");
+  }
+
   // check if name already exists
   const existing = await Outfit.findOne({ name: outfitData.name });
   if (existing) {
@@ -29,11 +36,20 @@ export const createOutfitWithFactory = async (data: Partial<IOutfit>) => {
 
   for (const category of clothingCategories) {
    //Check if all categories are given and if not create the missing ones with empty arrays
-            if (!(category in outfitData)) {
-                outfitData[category] = [];
-            } else if (!Array.isArray(outfitData[category])) {
-                //if no array is entered, replace with empty array
-                outfitData[category] = [];
+      if (!(category in outfitData)) {
+          outfitData[category] = [];
+      } else if (!Array.isArray(outfitData[category])) {
+          // if no array is entered, replace with empty array
+          outfitData[category] = [];
+      } else {
+          // Check if all entries to clothingCategory arrays are valid MongoDB Object IDs
+          const items = outfitData[category];
+          const allValid = items.every(id => mongoose.isValidObjectId(id));
+          if (!allValid) {
+            logger.error(`Invalid ObjectId(s) in '${category}'`);
+            throw new Error(`Invalid ObjectId(s) in '${category}'`);
+          }
+      }   
   }
 
   //to ensure that the fav option is a boolean
@@ -46,5 +62,5 @@ export const createOutfitWithFactory = async (data: Partial<IOutfit>) => {
 
   logger.info(`New outfit "${newOutfit.name}" created`);
   return newOutfit;
-}
+  
 };

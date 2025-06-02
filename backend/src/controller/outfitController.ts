@@ -145,6 +145,33 @@ export const updateOutfit = async (req: Request, res : Response) => {
             return;
         }
 
+        // Validate outfitCategory if provided
+        if (req.body.outfitCategory && !mongoose.isValidObjectId(req.body.outfitCategory)) {
+            logger.error("Invalid outfitCategory ID");
+            res.status(400).json({ error: "Invalid outfitCategory ID" });
+            return;
+        }
+
+        // Validate clothingCategory arrays (top, bottom, etc.)
+        for (const category of clothingCategories) {
+            if (req.body[category]) {
+                const items = req.body[category];
+
+                if (!Array.isArray(items)) {
+                    logger.error(`Field '${category}' must be an array of MongoDB ObjectIds`);
+                    res.status(400).json({ error: `Field '${category}' must be an array` });
+                    return;
+                }
+
+                const allValid = items.every(id => mongoose.isValidObjectId(id));
+                if (!allValid) {
+                    logger.error(`Invalid ObjectId(s) in '${category}'`);
+                    res.status(400).json({ error: `Invalid ObjectId(s) in '${category}'` });
+                    return;
+                }
+            }
+        }
+
         // Update Outfit with changes specified in Request body and return updated Outfit
         const updatedOutfit = await Outfit.findByIdAndUpdate(outfitId, req.body, {
             new: true,
