@@ -1,4 +1,4 @@
-import { getAllClothingItems } from "../Index.tsx";
+import { getClothingItems } from "../Index.tsx";
 import {
     Button,
 } from "@mui/material";
@@ -10,7 +10,8 @@ const Privacy = () => {
         <div>
             <h1>Privacy</h1>
             <Button
-                onClick={getAllClothingItems}>
+                onClick={getClothingItems}>
+
             </Button>
             <a href="/">Go to Home</a>
         </div>
