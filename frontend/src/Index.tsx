@@ -1,20 +1,14 @@
 
 
 
-import { useEffect, useState } from 'react';
-
 export const getAllClothingItems = async () => {
-    const [message, setMessage] = useState('');
-
-    useEffect(() => {
-        fetch('http://localhost:3000/api1/clothing-items/getClothingItems')
-            .then(res => res.json())
-            .then(data => setMessage(data.message));
-    }, []);
-    console.log(message);
-
-    return {message};
-}
+    const response = await fetch('http://localhost:3000/api1/clothing-items/getClothingItems');
+    if (!response.ok) {
+        throw new Error('Failed to fetch clothing items');
+    }
+    console.log("Response from getAllClothingItems:", response);
+    return await response.json();
+};
 
 
 
