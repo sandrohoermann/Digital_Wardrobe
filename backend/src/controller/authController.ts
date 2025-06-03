@@ -6,6 +6,9 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import validator from 'validator';
 import logger from '../logger/logger';
+import dotenv from 'dotenv';
+
+dotenv.config();
 
 
 
@@ -21,7 +24,7 @@ export const test = async (_: Request, res: Response) => {
 //create token with user ID
 const createToken = (_id : string) =>{
     //JWT_SECRET is a secret that is created to sign the token
-    return jwt.sign({ _id },process.env.JWT_SECRET, {expiresIn : "1d" });
+    return jwt.sign({ _id },process.env.JWT_SECRET as string, {expiresIn : "1d" });
 }
 
 export const register = async (req: Request, res: Response)=> {
