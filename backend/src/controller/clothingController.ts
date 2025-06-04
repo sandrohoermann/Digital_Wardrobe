@@ -6,6 +6,7 @@ import { createClothingItemWithFactory } from "../factories/clothingItemFactory"
 import {uploadImage} from "../utils/multerUploads";
 import { clothingCategories } from "../constants/clothingCategories";
 import Outfit from "../model/Outfit";
+import {deleteFile} from "../utils/multerDelete";
 
 
 
@@ -160,6 +161,10 @@ export const deleteClothingItem = async (req: Request, res: Response) => {
             logger.error(`clothingItem with ID ${clothingId} does not exist`);
             res.status(404).json({ error: "Clothing item not found" });
             return;
+        }
+        // deletes the local Storage through multerDelete.ts
+        if (deletedItem.pngPath) {
+            deleteFile(deletedItem.pngPath);
         }
 
         //Item was deleted
