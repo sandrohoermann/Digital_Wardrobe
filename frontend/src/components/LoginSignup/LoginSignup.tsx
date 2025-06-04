@@ -4,30 +4,33 @@ import email_icon from "../assets/email.png";
 import padlock_icon from "../assets/padlock.png";
 import user_icon from "../assets/user.png";
 
+
 const LoginSignup = () =>{
-
     const[action,setAction] = useState("Login");
+/*
 
-    const loginForm = document.getElementsByClassName("input")
+    const [name, setName] = useState("");
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
 
-    loginForm[0].addEventListener("submit", (e) => {
-        e.preventDefault();
-        let email = document.getElementById("email") as HTMLInputElement | null;
-        let password = document.getElementById("password") as HTMLInputElement | null;
 
-        if (email && password) {
+    const handleSubmit = async () => {
+        if( !email || !password || (action==="Sign Up" && !name )){
+            alert("Please fill in all fields");
+            return;
+        }
 
-            if (email.value == "" || password.value == "") {
-                alert("Ensure you input a value in both fields!");
-            } else {
-                // perform operation with form input
-                alert("This form has been successfully submitted!");
-                console.log(
-                    `This form has a username of ${email.value} and password of ${password.value}`
-                );
+        const payload = { email, password, ...(action === "Sign Up" && {name}) };
+
+        try{
+            const response = await fetch(`http://localhost:3000/api/auth/${action === "Sign Up" ? "register" : "login"}`), {
+                method: "POST",
+                headers: { "Content-Type": "application/json",},
+
             }
         }
-    })
+    }
+*/
 
 
 
