@@ -24,9 +24,6 @@ const MyWardrobe = () => {
             getClothingItems()
                 .then((fetchedItems) => {
                     setItems(fetchedItems);
-                })
-                .then(data => {
-                    console.log("Clothing items:", data);
                 })}
             catch (err) {
                 console.error(err);
