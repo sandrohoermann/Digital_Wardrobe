@@ -5,6 +5,9 @@ import {clothingCategories} from "../constants/clothingCategories";
 import mongoose from "mongoose";
 import { createOutfitWithFactory } from "../factories/outfitFactory";
 import { BadRequestError } from "../exceptions/badRequestError";
+import ClothingItem from "../model/ClothingItem";
+import OutfitCategory from "../model/OutfitCategory";
+import { NotFoundError } from "../exceptions/notFoundError";
 
 
 export const createOutfit = async (req: Request, res: Response)=> {
@@ -17,6 +20,12 @@ export const createOutfit = async (req: Request, res: Response)=> {
                 logger.error(error, "Validation error");
                 res.status(400).json({ error: error.message });
             }
+
+            if (error instanceof NotFoundError) {
+                logger.error(error, "Not Found Error");
+                res.status(404).json({ error: error.message });
+            }
+            
             logger.error(error, "Error uploading outfit");
             res.status(500).json({ error: "Internal server error" });
     }
@@ -151,11 +160,20 @@ export const updateOutfit = async (req: Request, res : Response) => {
             return;
         }
 
-        // Validate outfitCategory if provided
-        if (req.body.outfitCategory && !mongoose.isValidObjectId(req.body.outfitCategory)) {
-            logger.error("Invalid outfitCategory ID");
-            res.status(400).json({ error: "Invalid outfitCategory ID" });
-            return;
+        // Validate outfitCategory ID if provided
+        if (req.body.outfitCategory) {
+            if (!mongoose.isValidObjectId(req.body.outfitCategory)) {
+                logger.error("Invalid outfitCategory ID");
+                res.status(400).json({ error: "Invalid outfitCategory ID" });
+                return;
+            }   
+            // Check if outfitCategory exists in database
+            const categoryExists = await OutfitCategory.findById(req.body.outfitCategory);
+            if (!categoryExists) {
+                logger.error(`outfitCategory with ID ${req.body.outfitCategory} not found in database`);
+                res.status(404).json({ error: `outfitCategory with ID ${req.body.outfitCategory} not found in database` });
+                return;
+            }
         }
 
         // Validate clothingCategory arrays (top, bottom, etc.)
@@ -169,11 +187,21 @@ export const updateOutfit = async (req: Request, res : Response) => {
                     return;
                 }
 
-                const allValid = items.every(id => mongoose.isValidObjectId(id));
-                if (!allValid) {
-                    logger.error(`Invalid ObjectId(s) in '${category}'`);
-                    res.status(400).json({ error: `Invalid ObjectId(s) in '${category}'` });
-                    return;
+                // Validate clothingItem IDs
+                for (const id of items) {
+                    if (!mongoose.isValidObjectId(id)) {
+                        logger.error(`Invalid ObjectId in '${category}': ${id}`);
+                        res.status(400).json({ error: `Invalid ObjectId in '${category}': ${id}` });
+                        return;
+                    }
+
+                    // Check if clothingItems exist in database
+                    const itemExists = await ClothingItem.findById(id);
+                    if (!itemExists) {
+                        logger.error(`ClothingItem with ID ${id} not found in '${category}'`);
+                        res.status(404).json({ error: `ClothingItem with ID ${id} not found in '${category}'` });
+                        return;
+                    }
                 }
             }
         }
@@ -200,5 +228,3 @@ export const updateOutfit = async (req: Request, res : Response) => {
         res.status(500).json({ error: "Internal server error" });
     }
 };
-
-
