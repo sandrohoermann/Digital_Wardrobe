@@ -17,7 +17,7 @@ export const test = async (_: Request, res: Response) => {
         res.status(200).json({ message: 'Test successful!' });
     } catch (error) {
         console.error(error);
-        res.status(500).send('Ein Fehler ist aufgetreten!');
+        res.status(500).send('Error occured!');
     }
 }
 
@@ -36,16 +36,22 @@ export const register = async (req: Request, res: Response)=> {
         const existingUser = await User.findOne({ email });
 
         if( !name || !email || !password ){
+            logger.debug('not all fields filled');
             throw Error('Please fill all fields');
         }
 
         if( !validator.isEmail(email) ){
+            logger.debug('Email invalid');
             throw Error('Email is not valid!');
+
+
         }
         if( !validator.isStrongPassword(password) ){
+            logger.debug('password not strong enough');
             throw Error('Password is not strong enough!');
         }
         if (existingUser) {
+            logger.debug('existing user, cannot register');
             res.status(400).send('User already exists');
         }
 
@@ -62,7 +68,7 @@ export const register = async (req: Request, res: Response)=> {
         const userSaved = await newUser.save();
         const token = createToken(userSaved._id as string);
 
-        console.log('Gespeicherter User:', userSaved);
+        logger.info('User saved:', userSaved);
 
 
         res.status(201).json({name  :userSaved.name,
@@ -70,8 +76,8 @@ export const register = async (req: Request, res: Response)=> {
                             token: token});
 
     } catch (error) {
-        console.error(error);
-        res.status(500).send('Ein Fehler ist aufgetreten!');
+        logger.error(error);
+        res.status(500).send('Error occured!');
     }
 };
 
@@ -112,6 +118,7 @@ export const login = async (req: Request, res: Response) =>{
 
 
     }catch(error){
+        logger.error(error, "Error logging in");
         res.status(500).json({
             status: "500 Internal Server Error",
             message: "500 Internal Server Error, User not logged in",
