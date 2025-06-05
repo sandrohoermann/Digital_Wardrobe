@@ -6,7 +6,8 @@ import logger from '../logger/logger';
 import Outfit, { IOutfit } from '../model/Outfit';
 import mongoose from 'mongoose';
 import OutfitCategory from '../model/OutfitCategory';
-import ClothingItem from '../model/ClothingItem';
+import { validateClothingItemIds } from '../utils/validateClothingItemIds';
+import { ConflictError } from '../exceptions/conflictError';
 
 /**
  * Factory for creating new outfits
@@ -42,7 +43,7 @@ export const createOutfitWithFactory = async (data: Partial<IOutfit>) => {
   const existing = await Outfit.findOne({ name: outfitData.name });
   if (existing) {
     logger.error(`Outfit with name "${outfitData.name}" already exists`);
-    throw new BadRequestError("Outfit name already exists");
+    throw new ConflictError("Outfit name already exists");
   }
 
   // Check if all categories are given and if not create the missing ones with empty arrays
@@ -55,23 +56,7 @@ export const createOutfitWithFactory = async (data: Partial<IOutfit>) => {
           outfitData[category] = [];
 
       } else {
-        
-          // Check if all entries to clothingCategory arrays are valid MongoDB Object IDs
-          const items = outfitData[category];
-
-          for (const id of items) {
-            if (!mongoose.isValidObjectId(id)) {
-              logger.error(`Invalid ObjectId(s) in '${category}'`);
-              throw new BadRequestError(`Invalid ObjectId(s) in '${category}'`);
-            }
-
-            // Check if all entries of clothing items to clothingCategory arrays exist in database
-            const itemExists = await ClothingItem.findById(id);
-            if (!itemExists) {
-              logger.error(`ClothingItem with ID ${id} not found in '${category}'`);
-              throw new NotFoundError(`ClothingItem with ID ${id} not found in '${category}'`);
-            }
-          }
+         await validateClothingItemIds(outfitData[category], category);
       }   
   }
 
