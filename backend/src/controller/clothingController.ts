@@ -7,7 +7,7 @@ import { clothingCategories } from "../constants/clothingCategories";
 import Outfit from "../model/Outfit";
 import { uploadImage } from "../utils/multerUploads";
 import { BadRequestError } from "../exceptions/badRequestError";
-
+import {deleteFile} from "../utils/multerDelete";
 
 
 // Create a new ClothingItem and add to MongoDB database
@@ -88,7 +88,7 @@ export const updateClothingItem = async (req: Request, res: Response) => {
             logger.error(`Invalid category: ${req.body.category}`);
             res.status(400).json(`Invalid category: ${req.body.category}`);
             return;
-        };
+        }
 
         // Update ClothingItem with changes specified in Request body and return updated ClothingItem
         const updatedItem = await ClothingItem.findByIdAndUpdate(clothingId, req.body, {
@@ -174,6 +174,9 @@ export const deleteClothingItem = async (req: Request, res: Response) => {
             logger.error(`clothingItem with ID ${clothingId} does not exist`);
             res.status(404).json({ error: "Clothing item not found" });
             return;
+        }
+        if (deletedItem.imagePath) {
+            deleteFile(deletedItem.imagePath);
         }
 
         //Item was deleted
