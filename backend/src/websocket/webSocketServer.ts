@@ -1,6 +1,6 @@
 import { WebSocketServer, WebSocket } from 'ws';
 import { parse } from 'url';
-import logger from '../logger/logger.js';
+import logger from '../logger/logger';
 import { Server } from 'http';
 
 type ClientType = 'scanner' | 'frontend';
@@ -51,6 +51,7 @@ export function setupWebSocket(server: Server): void {
       if (type === 'scanner') {
         frontends.forEach(client => {
           if (client.readyState === WebSocket.OPEN) {
+            logger.info(`Forwarding message to frontend: ${message.toString()}`);
             client.send(message);
           }
         });

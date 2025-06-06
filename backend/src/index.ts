@@ -6,6 +6,7 @@ import logger from './logger/logger';
 import { createServer } from 'http';
 import { setupWebSocket } from './websocket/webSocketServer';
 import swaggerDocs from './utils/swagger';
+import path from "path";
 
 const app = express();
 
@@ -20,6 +21,7 @@ app.use(cors({
     "origin": "*"
 }));     //allowing all access
 
+app.use('/uploads', express.static(path.join(__dirname, 'uploads'))); // this makes the files able to be accessed through : http://localhost:3000/uploads/<filename>
 app.use(API_VERSION, router);
 
 swaggerDocs(app, port);

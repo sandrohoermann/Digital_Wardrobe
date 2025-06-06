@@ -4,14 +4,19 @@ import logger from "../logger/logger";
 import OutfitCategory from "../model/OutfitCategory";
 import Outfit from "../model/Outfit";
 import { createOutfitCategoryWithFactory } from "../factories/outfitCategoryFactory";
+import { BadRequestError } from "../exceptions/badRequestError";
 
 
 // Create an OutfitCategory 
 export const createOutfitCategory = async (req: Request, res: Response) => {
     try {
         const newItem = await createOutfitCategoryWithFactory(req.body);
-        res.status(201).json({message: "New OutfitCategory created", item: newItem});
+        res.status(201).json({ message: "New OutfitCategory created", item: newItem });
     } catch (error) {
+            if (error instanceof BadRequestError) {
+                logger.error(error, "Validation error");
+                res.status(400).json({ error: error.message });
+            }
             logger.error(error, "Error creating new category.");
             res.status(500).json({ error: "Internal server error" });
         }
@@ -91,6 +96,13 @@ export const updateOutfitCategory = async (req: Request, res: Response) => {
 export const getOutfitCategoryById = async (req: Request, res: Response) => {
     try {
         const { outfitCategoryId } = req.params;
+
+        // Validate ObjectID format
+        if (!mongoose.isValidObjectId(outfitCategoryId)) {
+            logger.error("Invalid ObjectID format used");
+            res.status(400).json({ error: "Invalid OutfitCategory ID" });
+            return;
+        }
 
         const wantedItem = await OutfitCategory.findById(outfitCategoryId);
 
