@@ -1,3 +1,4 @@
+import { BadRequestError } from "../exceptions/badRequestError";
 import logger from "../logger/logger";
 import OutfitCategory, {IOutfitCategory} from "../model/OutfitCategory";
 
@@ -12,7 +13,7 @@ export const createOutfitCategoryWithFactory = async (data: Partial<IOutfitCateg
     //Check required field
     if(!itemData.name!){
         logger.error("Request is missing required field 'name'");
-        throw new Error("Missing required fields");
+        throw new BadRequestError("Missing required fields");
     }
 
     //save new category to database
@@ -20,4 +21,5 @@ export const createOutfitCategoryWithFactory = async (data: Partial<IOutfitCateg
     await newItem.save();
     logger.info(`New OutfitCategory ${newItem.name} succesfully created`)
 
+    return newItem;
 }
