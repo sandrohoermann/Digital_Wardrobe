@@ -1,4 +1,3 @@
-// import Layout from "../components/Layout.tsx";        //do you still need that lily? (delete comment or whole line)
 import { getClothingItems } from "../Index.tsx";
 import {useEffect, useState} from "react";
 import ClothesBox from "../components/clothesBox/ClothesBox.tsx";
