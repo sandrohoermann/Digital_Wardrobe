@@ -1,18 +1,18 @@
-import { useLocation } from 'react-router-dom';
 import './HeaderLogo.css';
 
 const HeaderLogo = () => {
-    const location = useLocation();
+    //leave code here -- maybe we need it later!!
+    {/*const location = useLocation();
 
     const isHomePage = location.pathname === '/';
-    /*const isAddPage = location.pathname === '/add-clothes';*/
+    const isAddPage = location.pathname === '/add-clothes';
     const isMyWardrobePage = location.pathname === '/myWardrobe';
 
 
     let content = null;
-    let containerClass = 'header-logo-container';
+    let containerClass = 'header-logo-container';*/}
 
-    if (isHomePage) {
+    {/*if (isHomePage) {
         content = (
             <>
                 <div className="header-logo-content">
@@ -33,10 +33,16 @@ const HeaderLogo = () => {
                 </p>
             </div>
         );
-    }
+    }*/}
     return (
-        <div className={containerClass}>
-            {content}
+        <div className="header-logo-container">
+            <image from= '../assets/header-bg.jpg'></image>
+            <div className="header-logo-content">
+            </div>
+            <div className= "header-logo-text">
+                <h1 className="logo-text">DW</h1>
+                 <button className="create-button">DIGITAL WARDROBE</button>
+            </div>
         </div>
     );
 };
