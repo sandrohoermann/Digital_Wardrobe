@@ -48,7 +48,7 @@ export const getClothingItems = async (_: Request, res: Response) => {
     try {
 
         const clothingItems = await ClothingItem.find({});
-        logger.info("Returning all ClothingItems");
+        logger.info("Returning all ClothingItems"); // much simpler logging with less spam
         res.status(200).json(clothingItems);
 
     } catch (error) {

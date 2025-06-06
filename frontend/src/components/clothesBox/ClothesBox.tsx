@@ -1,8 +1,3 @@
-import "./clothesBox.css";
-import React, { useEffect, useState } from "react";
-import { getClothingItems } from "../../api/ClothingItemApi.tsx";
-
-
 interface ClothesBoxProps {
     id: string;
     title: string;
