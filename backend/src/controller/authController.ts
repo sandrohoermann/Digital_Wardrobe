@@ -71,9 +71,18 @@ export const register = async (req: Request, res: Response)=> {
         logger.info('User saved:', userSaved);
 
 
-        res.status(201).json({name  :userSaved.name,
-                            email : userSaved.email,
-                            token: token});
+        res
+            .cookie("token", token, {
+                httpOnly: true,
+                secure: process.env.NODE_ENV === "production",
+                sameSite: "lax",
+                maxAge: 1000 * 60 * 60 * 24,
+            })
+            .status(201)
+            .json({
+                name: userSaved.name,
+                email: userSaved.email,
+            });
 
     } catch (error) {
         logger.error(error);
@@ -86,9 +95,9 @@ export const login = async (req: Request, res: Response) =>{
         const loginUser = await User.findOne({email: req.body.email});
 
         if(!loginUser){
-            res.status(404).json({
-                message: "Email not found",
-                status: "404 Not Found"
+            res.status(401).json({
+                message: "Email or Password invalid",
+                status: "401 Not Found"
             });
             logger.debug("Email does not exist");
             return;
@@ -110,11 +119,18 @@ export const login = async (req: Request, res: Response) =>{
 
         const token = createToken(loginUser._id as string);
 
-        res.status(200).json({
-            name: loginUser.name,
-            email: loginUser.email,
-            token: token,
-        });
+        res
+            .cookie("token", token, {
+                httpOnly: true,
+                secure: process.env.NODE_ENV === "production",
+                sameSite: "lax",
+                maxAge: 1000 * 60 * 60 * 24,
+            })
+            .status(200)
+            .json({
+                name: loginUser.name,
+                email: loginUser.email,
+            });
 
 
     }catch(error){
