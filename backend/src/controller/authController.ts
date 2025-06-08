@@ -70,7 +70,6 @@ export const register = async (req: Request, res: Response)=> {
 
         logger.info('User saved:', userSaved);
 
-        console.log('Gespeicherter User:', userSaved);
 
         res
             .cookie("token", token, {
