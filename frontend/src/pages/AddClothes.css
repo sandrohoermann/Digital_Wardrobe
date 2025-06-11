@@ -43,11 +43,14 @@
     text-align: center;
 }
 
-.add-clothes-brand {
+.add-clothes-size {
     text-align: center;
 }
 
-.add-clothes-type {
+.add-clothes-color {
+    text-align: center;
+}
+.clothing-categories{
     text-align: center;
 }
 

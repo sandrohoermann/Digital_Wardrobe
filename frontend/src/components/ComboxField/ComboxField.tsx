@@ -1,26 +1,32 @@
-import React, {useState} from "react";
-import "./ComboxField.css";
+import React from "react";
+import "./ComboxField.css"
 
-//todo: import backend endpoints
-const DropdownInput: React.FC = () => {
-    const [value, setValue] = useState("");
-    const options = ["T-Shirt", "Jeans", "Jacket", "Sneakers"];
+interface ComboxFieldProps {
+    value: string;
+    onChange: (value: string) => void;
+    options: string[];
+    placeholder?: string;
+}
+
+const ComboxField: React.FC<ComboxFieldProps> = ({ value, onChange, options, placeholder }) => {
+    const id = React.useId();
+
 
     return (
-        <div>
+        <div className="combo-wrapper">
             <input
-                list="clothing-options"
+                list={id}
                 value={value}
-                onChange={(e) => setValue(e.target.value)}
-                placeholder="Insert or choose"
+                onChange={(e) => onChange(e.target.value)}
+                placeholder={placeholder || "Select..."}
             />
-            <datalist id="clothing-options">
-                {options.map((option, index) => (
-                    <option key={index} value={option}/>
+            <datalist id={id}>
+                {options.map((opt, index) => (
+                    <option key={index} value={opt} />
                 ))}
             </datalist>
         </div>
     );
 };
 
-export default DropdownInput;
+export default ComboxField;

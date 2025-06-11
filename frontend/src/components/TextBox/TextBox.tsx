@@ -10,7 +10,7 @@ const SimpleTextInput: React.FC = () => {
                 type="text"
                 value={text}
                 onChange={(e) => setText(e.target.value)}
-                placeholder="Gib etwas ein..."
+                placeholder="Insert your title"
             />
         </div>
     );
