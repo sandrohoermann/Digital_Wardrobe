@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, {useRef, useState} from "react";
 import "./ImagePickerButton.css";
 
 const ImagePickerDropdown: React.FC = () => {
@@ -14,41 +14,48 @@ const ImagePickerDropdown: React.FC = () => {
         }
     };
 
-
     const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
         if (file) {
             const objectURL = URL.createObjectURL(file);
             setImageURL(objectURL);
+            setShowMenu(false); // ⬅️ Dropdown schließt sich automatisch
         }
     };
 
+
+
     return (
-        <div className="dropdown-container">
-            <button className="dropdown-button" onClick={() => setShowMenu(!showMenu)}>
-                Choose Picture ▾
-            </button>
+        <div className="upload-picture">
+        <div className="centered-wrapper">
+            <div className="dropdown-container">
+                <button className="dropdown-button" onClick={() => setShowMenu(!showMenu)}>
+                    Choose Picture ▾
+                </button>
 
-            {showMenu && (
-                <div className="dropdown-menu">
-                    <div onClick={() => triggerFilePicker("image/*")}>gallery</div>
-                    <div onClick={() => triggerFilePicker("*/*")}>files</div>
-                </div>
-            )}
-
+                {showMenu && (
+                    <div className="dropdown-menu">
+                        <div onClick={() => triggerFilePicker("image/*")}>gallery</div>
+                        <div onClick={() => triggerFilePicker("*/*")}>files</div>
+                    </div>
+                )}
+            </div>
+        </div>
+        <div className="uploaded-picture">
             <input
                 ref={fileInputRef}
                 type="file"
-                style={{ display: "none" }}
+                style={{display: "none"}}
                 onChange={handleFileChange}
             />
 
             {imageURL && (
                 <img className="image-preview"
-                    src={imageURL}
-                    alt="Vorschau"
+                     src={imageURL}
+                     alt="Vorschau"
                 />
-            )}
+
+            )} </div>
         </div>
     );
 };

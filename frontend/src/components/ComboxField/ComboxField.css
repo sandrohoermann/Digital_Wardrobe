@@ -4,3 +4,7 @@
 .dropdown-input-wrapper input {
     text-align: center;
 }
+
+.combo-wrapper{
+    border-radius: 12px;
+}

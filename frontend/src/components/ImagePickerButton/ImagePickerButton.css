@@ -1,9 +1,13 @@
+
 .dropdown-container {
+    margin: 0 auto;
     position: relative;
     display: inline-block;
 }
 
 .dropdown-button {
+    width: 180px;
+    justify-content: center;
     background-color: #e8e0d5;
     color: black;
     border-color: #d3c2ad;
@@ -18,22 +22,21 @@
 }
 
 .dropdown-menu {
-    position: relative;
+    position: absolute;
     top: 110%;
     left: 0;
     background-color: #e8e0d5;
     border: 1px solid #d3c2ad;
     border-radius: 12px;
-    min-width: 180px;
+    width: 180px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    z-index: 1000;
+    z-index: 1;
 }
 
 .dropdown-menu div {
     padding: 10px 12px;
     cursor: pointer;
     transition: background-color 0.2s;
-    min-width: 180px;
 }
 
 .dropdown-menu div:hover {
@@ -41,7 +44,8 @@
     border-radius: 12px;
 }
 
-.image-preview{
+.image-preview {
+    position: relative;
     width: 200px;
     height: auto;
     border-radius: 8px;
