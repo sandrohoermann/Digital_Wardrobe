@@ -60,9 +60,10 @@ export const getClothingItems = async (_: Request, res: Response) => {
 
 
 // Update a ClothingItem selected by ID
-export const updateClothingItem = async (req: Request, res: Response) => {
-    try {
 
+export const updateClothingItem = async (req: Request, res: Response) => {
+    
+    try {
         const { clothingId } = req.params;
 
         // Validate ClothingItem ObjectID format
@@ -72,7 +73,14 @@ export const updateClothingItem = async (req: Request, res: Response) => {
             return;
         }
 
-        // Restrict updates to fields of ClothingItem interface properties (Prohibit addition of new properties through updates)
+        // Ensure req.body is not null or undefined
+        if (!req.body || typeof req.body !== 'object') {
+            logger.error("Request body is missing or invalid");
+            res.status(400).json({ error: "Request body is required" });
+            return;
+        }
+
+        // Restrict updates to fields of ClothingItem interface properties
         const allowedUpdates = ["title", "imagePath", "inWardrobe", "category", "numWear", "size", "color", "fav"];
         const updates = Object.keys(req.body);
 
@@ -83,14 +91,19 @@ export const updateClothingItem = async (req: Request, res: Response) => {
             return;
         }
 
-        // Validate category (needs to be included in clothingCategories constant)
+        // Validate category
         if (req.body.category && !clothingCategories.includes(req.body.category)) {
             logger.error(`Invalid category: ${req.body.category}`);
-            res.status(400).json(`Invalid category: ${req.body.category}`);
+            res.status(400).json({ error: `Invalid category: ${req.body.category}` });
             return;
         }
 
-        // Update ClothingItem with changes specified in Request body and return updated ClothingItem
+        // Handle image upload
+        if (req.file) {
+            req.body.imagePath = `/uploads/${req.file.filename}`;
+        }
+
+        // Update ClothingItem with changes specified in Request body
         const updatedItem = await ClothingItem.findByIdAndUpdate(clothingId, req.body, {
             new: true,
             runValidators: true,
@@ -111,6 +124,7 @@ export const updateClothingItem = async (req: Request, res: Response) => {
         res.status(500).json({ error: "Internal server error" });
     }
 };
+
 
 // Get a single ClothingItem by ID
 export const getClothingItemById = async (req: Request, res: Response) => {
