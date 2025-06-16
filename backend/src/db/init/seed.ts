@@ -8,7 +8,7 @@ import Outfit from '../../model/Outfit';
 import { outfitSeedData } from './outfitData';
 
 
-const mongoUrl = process.env.MONGO_URL || 'mongodb://blabla:password@localhost:27017/?authSource=admin';
+const mongoUrl = process.env.MONGO_URL || 'mongodb://blabla:password@localhost:27017/myWardrobe?authSource=admin';
 
 async function seedDatabase() {
   try {

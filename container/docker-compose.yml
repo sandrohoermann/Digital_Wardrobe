@@ -11,7 +11,7 @@ services:
     depends_on:
       - mongodb
     environment:
-      - MONGO_URL=mongodb://blabla:password@mongodb:27017/?authSource=admin
+      - MONGO_URL=mongodb://blabla:password@mongodb:27017/myWardrobe?authSource=admin
       - TZ=Europe/Berlin
     volumes:
       - ../backend/uploads:/app/uploads
