@@ -1,7 +1,7 @@
 
 import "./Home.css";
 import {useEffect, useState} from "react";
-import ClothesBox from "../components/clothesBox/ClothesBox.tsx";
+import ClothesBox from "../../components/clothesBox/ClothesBox.tsx";
 
 
 //needs to be wre written with if and else

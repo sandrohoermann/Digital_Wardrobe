@@ -1,3 +1,5 @@
+import "./clothesBox.css";
+import React from "react";
 interface ClothesBoxProps {
     id: string;
     title: string;
