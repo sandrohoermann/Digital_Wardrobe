@@ -3,19 +3,44 @@ import ClothingItem from "../model/ClothingItem";
 import logger from "../logger/logger";
 import mongoose from "mongoose";
 import { createClothingItemWithFactory } from "../factories/clothingItemFactory";
-
+import { clothingCategories } from "../constants/clothingCategories";
+import Outfit from "../model/Outfit";
+import { uploadImage } from "../utils/multerUploads";
+import { BadRequestError } from "../exceptions/badRequestError";
+import {deleteFile} from "../utils/multerDelete";
 
 
 // Create a new ClothingItem and add to MongoDB database
 export const createClothingItem = async (req: Request, res: Response) => {
-    try {
-        const newItem = await createClothingItemWithFactory(req.body);
-        res.status(201).json({ message: "New clothing item created", item: newItem });
+    uploadImage(req, res, async (err: any) => {
+        if (err) {
+            logger.error(err, "Multer error");
+            return res.status(400).json({ error: "File upload failed" });
+        }
 
-    } catch (error) {
-        logger.error(error, "Error uploading clothing item:");
-        res.status(500).json({ error: "Internal server error" });
-    }
+        try {
+            if (!req.file) {
+                res.status(400).json({ error: "Image file is required" });
+                return;
+            }
+            const itemData = {
+                ...req.body,    // the normal body of the Item as defined through the factory
+                imagePath: `/uploads/${req.file.filename}`, // setting the actual stored file path instead of an imageString
+            };
+            const newItem = await createClothingItemWithFactory(itemData);
+            res.status(201).json({ message: "New clothing item created", item: newItem });
+
+        } catch (error) {
+
+            if (error instanceof BadRequestError) {
+                logger.error(error, "Validation error");
+                res.status(400).json({ error: error.message });
+            }
+            logger.error(error, "Error uploading clothing item:");
+            res.status(500).json({ error: "Internal server error" });
+        }
+    });
+
 };
 
 // Get all ClothingItems and send them as a JSON response
@@ -23,7 +48,7 @@ export const getClothingItems = async (_: Request, res: Response) => {
     try {
 
         const clothingItems = await ClothingItem.find({});
-        logger.info("Returning all ClothingItems");
+        logger.info("Returning all ClothingItems"); // much simpler logging with less spam
         res.status(200).json(clothingItems);
 
     } catch (error) {
@@ -48,13 +73,20 @@ export const updateClothingItem = async (req: Request, res: Response) => {
         }
 
         // Restrict updates to fields of ClothingItem interface properties (Prohibit addition of new properties through updates)
-        const allowedUpdates = ["title", "pngPath", "inWardrobe", "category", "numWear", "size", "color", "fav"];
+        const allowedUpdates = ["title", "imagePath", "inWardrobe", "category", "numWear", "size", "color", "fav"];
         const updates = Object.keys(req.body);
 
         const validOperation = updates.every(field => allowedUpdates.includes(field));
         if (!validOperation) {
             logger.error("Only updates to existing properties allowed");
             res.status(400).json({ error: "Invalid operation: only existing fields allowed for updates" });
+            return;
+        }
+
+        // Validate category (needs to be included in clothingCategories constant)
+        if (req.body.category && !clothingCategories.includes(req.body.category)) {
+            logger.error(`Invalid category: ${req.body.category}`);
+            res.status(400).json(`Invalid category: ${req.body.category}`);
             return;
         }
 
@@ -85,6 +117,13 @@ export const getClothingItemById = async (req: Request, res: Response) => {
     try {
         const { clothingId } = req.params;
 
+        // Validate ClothingItem ObjectID format
+        if (!mongoose.isValidObjectId(clothingId)) {
+            logger.error("Invalid ObjectID format used");
+            res.status(400).json({ error: "Invalid clothing ID format" });
+            return;
+        }
+
         const wantedItem = await ClothingItem.findById(clothingId);
 
         if (!wantedItem) {
@@ -107,6 +146,27 @@ export const deleteClothingItem = async (req: Request, res: Response) => {
     try {
         const { clothingId } = req.params;
 
+        // Validate ClothingItem ObjectID format
+        if (!mongoose.isValidObjectId(clothingId)) {
+            logger.error("Invalid ObjectID format used");
+            res.status(400).json({ error: "Invalid clothing ID format" });
+            return;
+        }
+
+        // Check if Outfits in database are still using this ClothingItem
+        const isItemUsed = await Outfit.exists({
+            //$or checks if clothingId exists in at least one of the categories
+            $or: clothingCategories.map((category) => ({ //map creates list of conditions [{ tops: itemId }, { shoes: itemId }, ...]
+                [category]: clothingId
+            }))
+        });
+
+        if (isItemUsed) {
+            logger.error(`ClothingItem with ID: ${clothingId} is still used in Outfit with ID: ${isItemUsed._id}`);
+            res.status(400).json({ error: 'Cannot delete this clothing item: still used in at least one outfit.' });
+            return;
+        }
+
         const deletedItem = await ClothingItem.findByIdAndDelete(clothingId);
 
         //Item not in database
@@ -114,6 +174,9 @@ export const deleteClothingItem = async (req: Request, res: Response) => {
             logger.error(`clothingItem with ID ${clothingId} does not exist`);
             res.status(404).json({ error: "Clothing item not found" });
             return;
+        }
+        if (deletedItem.imagePath) {
+            deleteFile(deletedItem.imagePath);
         }
 
         //Item was deleted

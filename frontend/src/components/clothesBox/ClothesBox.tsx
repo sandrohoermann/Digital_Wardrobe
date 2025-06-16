@@ -8,7 +8,7 @@ interface ClothesBoxProps {
     category: string;
     status?: "green" | "red"; // Beispiel Status für Anzeige
 }
-const clothesBox: React.FC<ClothesBoxProps> = ({  title, brand, category, status }) => {
+const clothesBox: React.FC<ClothesBoxProps> = ({  title, category, status }) => {
     return(
         <div className="item-box">
             <div className="item-picture">
@@ -18,7 +18,6 @@ const clothesBox: React.FC<ClothesBoxProps> = ({  title, brand, category, status
             <div className="description-box">
                 <div className="left-allign-description">
                     <div className="title">Title: {title}</div>
-                    <div className="brand">{brand}</div>
                 </div>
                 <div className="right-allign-description">
                     <div className={`status-indicator ${status}`}></div>
