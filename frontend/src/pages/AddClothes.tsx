@@ -2,7 +2,7 @@ import './AddClothes.css';
 import ComboxField from "../components/ComboxField/ComboxField.tsx";
 import TextBox from "../components/TextBox/TextBox.tsx";
 import ImagePickerButton from "../components/ImagePickerButton/ImagePickerButton.tsx";
-import React, {useState} from 'react';
+import {useState} from 'react';
 import {clothingCategories, ClothingCategory} from "../../../backend/src/constants/clothingCategories.ts"
 
 const AddClothes = () => {
@@ -12,7 +12,7 @@ const AddClothes = () => {
     const [color, setColor] =useState("");
     const [title, setTitle] = useState("");
 
-    const sizeOptions = ["XXS", "XS", "S", "M", "L", "Xl", "XXL", "one size"]
+    const sizeOptions = ["XXS", "XS", "S", "M", "L", "XL", "XXL", "one size"]
     const colorOptions = ["red", "blue", "black", "green", "white", "pink", "yellow", "orange", "beige", "gold", "silver", "multi color"]
 
     return (

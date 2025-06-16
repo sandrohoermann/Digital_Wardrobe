@@ -1,19 +1,22 @@
-import React, { useState } from "react";
+import React from "react";
 import "./TextBox.css"
 
-const SimpleTextInput: React.FC = () => {
-    const [text, setText] = useState("");
+type TextBoxProps = {
+    value: string;
+    onChange: (val: string) => void;
+};
 
+const TextBox: React.FC<TextBoxProps> = ({ value, onChange }) => {
     return (
         <div>
             <input
                 type="text"
-                value={text}
-                onChange={(e) => setText(e.target.value)}
+                value={value}
+                onChange={(e) => onChange(e.target.value)}
                 placeholder="Insert your title"
             />
         </div>
     );
 };
 
-export default SimpleTextInput;
+export default TextBox;
