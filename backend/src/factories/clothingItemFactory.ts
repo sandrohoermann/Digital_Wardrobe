@@ -15,7 +15,7 @@ export const createClothingItemWithFactory = async (data: Partial<IClothingItem>
     };
 
     // Validation of required fields
-    if (!itemData.title || !itemData.imagePath || !itemData.category || !itemData.size || !itemData.color) {
+    if (!itemData.scannerId || !itemData.title || !itemData.imagePath || !itemData.category || !itemData.size || !itemData.color) {
         logger.error("Request is missing required fields");
         throw new BadRequestError("Missing required fields");
     };
