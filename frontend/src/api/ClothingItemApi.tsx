@@ -1,12 +1,11 @@
-
 const baseUrl = "http://localhost:3000/api1/clothing-items";
 
 interface ClothingItem {
-   _id: string;            
+  _id: string;
   title: string;
   pngPath: string;
   inWardrobe: boolean;
-  category: string;        
+  category: string;
   numWear: number;
   size: string;
   color: string;
@@ -14,44 +13,68 @@ interface ClothingItem {
 }
 
 export const getClothingItems = async (): Promise<ClothingItem[]> => {
-      const response = await fetch(`${baseUrl}/getClothingItems`, {
-            method: "GET",
-            credentials: "include",
-      });
+  const response = await fetch(`${baseUrl}/getClothingItems`, {
+    method: "GET",
+    credentials: "include",
+  });
 
-      if (!response.ok) {
-            throw new Error("Failed to fetch clothing items");
-      }
+  if (!response.ok) {
+    throw new Error("Failed to fetch clothing items");
+  }
 
-      return await response.json();
+  return await response.json();
 };
 
-export const createClothingItem = async (itemData: Omit<ClothingItem, "_id">) => {
-      const response = await fetch(`${baseUrl}/createClothingItem`, {
-            method: "POST",
-            headers: {
-                  "Content-Type": "application/json",
-            },
-            credentials: "include",
-            body: JSON.stringify(itemData),
-      });
+export const createClothingItem = async (item: {
+  title: string;
+  category: string;
+  size: string;
+  color: string;
+  image: File;
+}) => {
+
+  const formData = new FormData();
+
+  formData.append("title", item.title);
+  formData.append("category", item.category);
+  formData.append("size", item.size);
+  formData.append("color", item.color);
+  formData.append("image", item.image); 
+
+  const response = await fetch(`${baseUrl}/createClothingItem`, {
+    method: "POST",
+    body: formData,
+    credentials: "include", 
+  });
+
+  //Error message should be visible even if it is not sent in json (for uncaught errors that send html back)
+  const contentType = response.headers.get("content-type");
+
+  if(contentType && contentType.includes("application/json")){
 
       if (!response.ok) {
-            throw new Error("Failed to create clothing item");
+      const errorData = await response.json();
+      throw new Error(errorData.error || "Failed to create clothing item");
       }
 
-      return await response.json();
+  return await response.json();
+
+} else {
+      const text = await response.text();
+      throw new Error("Unexpected response: " + text);
+}
+
 };
 
 export const deleteClothingItem = async (clothingId: string) => {
-      const response = await fetch(`${baseUrl}/${clothingId}`, {
-            method: "DELETE",
-            credentials: "include",
-      });
+  const response = await fetch(`${baseUrl}/${clothingId}`, {
+    method: "DELETE",
+    credentials: "include",
+  });
 
-      if (!response.ok) {
-            throw new Error("Failed to delete clothing item");
-      }
+  if (!response.ok) {
+    throw new Error("Failed to delete clothing item");
+  }
 
-      return await response.json();
+  return await response.json();
 };
