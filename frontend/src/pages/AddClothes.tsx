@@ -79,7 +79,7 @@ const AddClothes = () => {
               className="submit"
               onClick={async () => {
                 if (!image) {
-                  alert("Bitte wähle ein Bild aus");
+                  alert("Please select a picture");
                   return;
                 }
 
@@ -91,10 +91,10 @@ const AddClothes = () => {
                     color,
                     image,
                   });
-                  alert("Kleidungsstück erfolgreich erstellt!");
-                  // Optional: Formular zurücksetzen
+                  alert("Clothing item successfully created!");
+                  
                 } catch (err) {
-                  alert("Fehler beim Erstellen: " + err);
+                  alert("Error creating item: " + err);
                 }
               }}
             >
