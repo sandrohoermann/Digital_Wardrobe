@@ -18,14 +18,37 @@
     box-shadow: #626161;
 }
 
-.my-wardrobe{
+.my-wardrobe {
     justify-content: center;
     padding: 20px;
 }
+
 .my-wardrobe-content {
+    text-align: center;
     display: flex;
     flex-wrap: wrap;
     gap: 16px;
     justify-content: flex-start;
     padding: 16px;
+}
+/* Todo: style 4 boxes in one row */
+.outfit-box {
+    display: inline-block;
+    width: 20%;
+    margin: 1%;
+    vertical-align: top;
+}
+
+.bottom-box-link-to-my-wardrobe {
+    justify-content: center;
+}
+
+.hover-style {
+    text-align: center;
+    background-color: #e8e0d5;
+    box-shadow: #222222;
+}
+
+.hover-style:hover{
+    background-color: #d1bca3;
 }
