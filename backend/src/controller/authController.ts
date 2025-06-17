@@ -21,6 +21,7 @@ export const register = async (req: Request, res: Response)=> {
 
         if (existingUser) {
             res.status(400).send('User already exists');
+            return;
         }
 
         const hashedPassword = await bcrypt.hash(password, 12);
