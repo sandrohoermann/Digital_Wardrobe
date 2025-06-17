@@ -3,7 +3,7 @@ const baseUrl = "http://localhost:3000/api1/clothing-items";
 interface ClothingItem {
   _id: string;
   title: string;
-  pngPath: string;
+  imagePath: string;
   inWardrobe: boolean;
   category: string;
   numWear: number;
