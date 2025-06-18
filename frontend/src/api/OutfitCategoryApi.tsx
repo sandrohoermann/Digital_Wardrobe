@@ -1,10 +1,5 @@
 const baseUrl = "http://localhost:3000/outfit-category";
 
-interface OutfitCategory {
-    name: string,
-    dateCreated: Date,
-    description?: string,
-}
 
 
 export const createOutfitCategory = async (category: {
@@ -45,16 +40,27 @@ export const createOutfitCategory = async (category: {
 
 
 export const getOutfitCategories = async () => {
+    
     const response = await fetch(`${baseUrl}/getOutfitCategories`, {
         method: "GET",
         credentials: "include",
     });
 
-    if (!response.ok) {
-        throw new Error("Failed to fetch outfit categories");
-    }
+    const contentType = response.headers.get("content-type");
 
-    return await response.json();
+    if (contentType && contentType.includes("application/json")) {
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || `Failed to fetch outfit categories, status: ${response.status}`);
+        }
+
+        return result;
+
+    } else {
+        const text = await response.text();
+        throw new Error("Unexpected response: " + text);
+    }
 };
 
 
