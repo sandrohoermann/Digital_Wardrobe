@@ -1,10 +1,5 @@
 const baseUrl = "http://localhost:3000/outfit-category";
 
-interface OutfitCategory {
-    name: string,
-    dateCreated: Date,
-    description?: string,
-}
 
 
 export const createOutfitCategory = async (category: {
@@ -20,28 +15,26 @@ export const createOutfitCategory = async (category: {
     const response = await fetch(`${baseUrl}/createOutfitCategory`, {
         method: "POST",
         body: formData,
-        credentials: "include", 
+        credentials: "include",
     });
 
     //Error message should be visible even if it is not sent in json (for uncaught errors that send html back)
     const contentType = response.headers.get("content-type");
 
-    if(contentType && contentType.includes("application/json")) {
+    if (contentType && contentType.includes("application/json")) {
 
         if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.error || "Failed to create outfit category");
+            const errorData = await response.json();
+            throw new Error(errorData.error || `Outfit Category creation failed with status ${response.status}`);
         }
 
-    return await response.json();
-
+        return await response.json();
 
     } else {
         const text = await response.text();
         throw new Error("Unexpected response: " + text);
     }
 };
-
 
 
 export const getOutfitCategories = async () => {
@@ -58,11 +51,53 @@ export const getOutfitCategories = async () => {
 };
 
 
+export const updateOutfitCategory = async (
+    outfitCategoryId: string,
+    categoryData: {
+        name: string,
+        description: string
+    }
+) => {
+
+    const formData = new FormData();
+
+    // only append defined values
+    Object.entries(categoryData).forEach(([key, value]) => {
+        if (value !== undefined && value !== null) {
+            formData.append(key, value);
+        }
+    })
+
+    const response = await fetch(`${baseUrl}/${outfitCategoryId}`, {
+        method: "PATCH",
+        body: formData,
+        credentials: "include",
+    });
+
+    const contentType = response.headers.get("content-type");
+
+    if (contentType && contentType.includes("application/json")) {
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || `Update failed with status ${response.status}`);
+        }
+
+        return result;
+
+    } else {
+        const text = await response.text();
+        throw new Error("Unexpected response: " + text);
+    }
+};
+
+
 export const deleteOutfitCategory = async (outfitCategoryId: string) => {
 
     const response = await fetch(`${baseUrl}/${outfitCategoryId}`, {
-    method: "DELETE",
-    credentials: "include",
+        method: "DELETE",
+        credentials: "include",
     });
 
     const contentType = response.headers.get("content-type");
@@ -72,10 +107,10 @@ export const deleteOutfitCategory = async (outfitCategoryId: string) => {
         if (contentType && contentType.includes("application/json")) {
 
             const errorData = await response.json();
-            throw new Error(errorData.error || "Failed to delete outfit category");
+            throw new Error(errorData.error || `Deletion failed with status ${response.status}`);
 
         } else {
-            
+
             const text = await response.text();
             throw new Error("Unexpected error: " + text);
         }
