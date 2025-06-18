@@ -20,16 +20,19 @@ export const createOutfit = async (req: Request, res: Response)=> {
             if (error instanceof BadRequestError) {
                 logger.error(error, "Validation error");
                 res.status(400).json({ error: error.message });
+                return;
             }
 
             if (error instanceof NotFoundError) {
                 logger.error(error, "Not Found Error");
                 res.status(404).json({ error: error.message });
+                return;
             }
 
             if (error instanceof ConflictError) {
                 logger.error(error, "Conflict Error");
                 res.status(409).json({ error: error.message });
+                return;
             }
             
             logger.error(error, "Error uploading outfit");
@@ -54,6 +57,7 @@ export const deleteOutfit = async (req: Request<{ outfitId: string }, {}, {}, {}
     // make sure ID exists
     if (!outfitId) {
         res.status(400).json({ message: "Outfit ID missing" });
+        return;
     }
 
     try {
@@ -211,11 +215,13 @@ export const updateOutfit = async (req: Request, res : Response) => {
         if (error instanceof BadRequestError) {
                 logger.error(error, "Validation error");
                 res.status(400).json({ error: error.message });
+                return;
             }
 
         if (error instanceof NotFoundError) {
             logger.error(error, "Not Found Error");
             res.status(404).json({ error: error.message });
+            return;
         }
 
         logger.error(error, "Error updating outfit");
