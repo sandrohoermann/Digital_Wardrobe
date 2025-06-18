@@ -77,7 +77,14 @@ export const updateClothingItem = async (req: Request, res: Response) => {
                 return;
             }
 
-            // Restrict updates to fields of ClothingItem interface properties (Prohibit addition of new properties through updates)
+            // Ensure req.body is not null or undefined
+            if (!req.body || typeof req.body !== 'object') {
+                logger.error("Request body is missing or invalid");
+                res.status(400).json({ error: "Request body is required" });
+                return;
+            }
+
+            // Restrict updates to fields of ClothingItem interface properties
             const allowedUpdates = ["title", "imagePath", "inWardrobe", "category", "numWear", "size", "color", "fav"];
             const updates = Object.keys(req.body);
 
@@ -88,11 +95,20 @@ export const updateClothingItem = async (req: Request, res: Response) => {
                 return;
             }
 
-            // Validate category (needs to be included in clothingCategories constant)
+            // Validate category
             if (req.body.category && !clothingCategories.includes(req.body.category)) {
                 logger.error(`Invalid category: ${req.body.category}`);
-                res.status(400).json(`Invalid category: ${req.body.category}`);
+                res.status(400).json({ error: `Invalid category: ${req.body.category}` });
                 return;
+            }
+            if (req.file) {
+                // delete old image
+                if (req.body.imagePath) {
+                    const oldImagePath = req.body.imagePath;
+                    deleteFile(oldImagePath);
+                }
+                //assign new path
+                req.body.imagePath = req.file.path;
             }
 
             // Update ClothingItem with changes specified in Request body and return updated ClothingItem
@@ -106,14 +122,6 @@ export const updateClothingItem = async (req: Request, res: Response) => {
                 logger.error(`ClothingItem with ID ${clothingId} does not exist`);
                 res.status(404).json({error: "Clothing item not found"});
                 return;
-            }
-            if (req.file) {
-                // delete old image
-                if (updatedItem.imagePath) {
-                    deleteFile(updatedItem.imagePath);
-                }
-                //assign new path
-                req.body.imagePath = req.file.path;
             }
 
             Object.assign(updatedItem, req.body);
