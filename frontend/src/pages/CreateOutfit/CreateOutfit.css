@@ -8,3 +8,21 @@ h2{
     text-align: center;
     justify-content: center;
 }
+.outfit-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.outline-box-create-outfit {
+    width: 90%;
+    border: 1px solid rgba(255, 255, 255, 0.64);
+    border-radius: 12px;
+    box-shadow: 5px 5px 15px 0px rgba(0, 0, 0, 0.3);
+    background: #ffffff;
+    margin: 0 auto;
+    padding-bottom: 50px;
+    text-align: center;
+}
+
