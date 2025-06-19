@@ -4,6 +4,8 @@ services:
     build: 
       context: ../
       dockerfile: container/backend.Dockerfile
+    env_file: 
+      - ../backend/.env
     ports:
       - 3000:3000
     depends_on:

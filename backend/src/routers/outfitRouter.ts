@@ -34,9 +34,11 @@ const outfitRouter = express.Router();
  *                 item:
  *                   $ref: '#/components/schemas/OutfitResponse'
  *       400:
- *         description: Missing required fields or invalid data
+ *         description: Validation Error (Invalid input, Disallowed fields in update request, Invalid ObjectIDs, Duplicate ClothingItem IDs, ClothingItem added to invalid category)
+ *       404:
+ *         description: Not Found Error (Outfit, OutfitCategory, ClothingItems not in database)
  *       409:
- *         description: Outfit name already exists
+ *         description: Conflict Error (Outfit name already exists)
  *       500:
  *         description: Internal server error
  */
@@ -97,9 +99,9 @@ outfitRouter.get("/getOutfits", getOutfits);
  *                 updatedOutfit:
  *                   $ref: '#/components/schemas/OutfitResponse'
  *       400:
- *         description: Invalid input, Disallowed fields in request or Invalid MongoDB Object IDs
+ *         description: Validation Error (Invalid input, Disallowed fields in update request, Invalid ObjectIDs, Duplicate ClothingItem IDs, ClothingItem added to invalid category)
  *       404:
- *         description: Outfit not found
+ *         description: Not Found Error (Outfit, OutfitCategory, ClothingItems not in database)
  *       500:
  *         description: Internal server error
  */

@@ -1,0 +1,31 @@
+.recent-worn-outfit {
+    border-style: outset;
+    border-color: rgba(152, 151, 151, 0.97);
+    align-items: center;
+    display: flex;
+    justify-content: center;
+}
+
+.recent-worn-not-created-yet{
+    background-color: #f4f5f7;
+    border-radius: 12px;
+    width: max-content;
+    height: max-content;
+    border: 2px solid #ffffff;
+    position: relative;
+    margin: 10px auto;
+    padding: 5px;
+    box-shadow: #626161;
+}
+
+.my-wardrobe{
+    justify-content: center;
+    padding: 20px;
+}
+.my-wardrobe-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: flex-start;
+    padding: 16px;
+}
