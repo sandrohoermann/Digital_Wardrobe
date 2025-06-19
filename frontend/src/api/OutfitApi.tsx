@@ -1,6 +1,16 @@
 const baseUrl = "http://localhost:3000/api1/outfit";
 
-export const getOutfits = async () => {
+
+
+interface Outfit {
+    _id: string;
+    name: string;
+    fav: boolean;
+    outfitCategory: string;
+    [key: string]: any;
+}
+
+export const getOutfits = async () :Promise<Outfit> => {
     const response = await fetch(`${baseUrl}/getOutfits`, {
         method: "GET",
         credentials: "include",
@@ -9,9 +19,11 @@ export const getOutfits = async () => {
     if (!response.ok) {
         throw new Error("Failed to fetch outfits");
     }
-
-    return await response.json();
+    let message = await response.json();
+    console.log(`Returning all Outfits: ${JSON.stringify(message, null, 2)}`); // detailed logging remove later
+    return await message;
 };
+
 
 export const createOutfit = async (outfitData: never) => {          //never noch mit OutfitInterface ersetzen
     const response = await fetch(`${baseUrl}/createOutfit`, {
