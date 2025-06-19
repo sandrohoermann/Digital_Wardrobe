@@ -11,7 +11,10 @@ export interface IOutfitCategory extends Document{
 
 const outfitCategorySchema = new Schema({
     name: {type: String, required: true, unique: true},
-    dateCreated: {type: Date, default: Date.now},
+    dateCreated: {  
+        type: Date,
+        default: Date.now,
+        immutable: true,},
     description: {type: String},
 });
 

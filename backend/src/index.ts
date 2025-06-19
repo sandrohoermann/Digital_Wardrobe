@@ -16,10 +16,11 @@ const API_VERSION = "/api1";
 
 app.use(express.json());
 
-//frontend access on backend is usually denied for security reasons
+// frontend access on backend is usually denied for security reasons
 app.use(cors({
-    "origin": "*"
-}));     //allowing all access
+    origin: 'http://localhost:5173',  // restrict origin to frontend URL
+    credentials: true
+}));     
 
 app.use('/uploads', express.static(path.join(__dirname, 'uploads'))); // this makes the files able to be accessed through : http://localhost:3000/uploads/<filename>
 app.use(API_VERSION, router);

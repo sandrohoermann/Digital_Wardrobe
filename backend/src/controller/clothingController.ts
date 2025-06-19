@@ -35,6 +35,7 @@ export const createClothingItem = async (req: Request, res: Response) => {
             if (error instanceof BadRequestError) {
                 logger.error(error, "Validation error");
                 res.status(400).json({ error: error.message });
+                return;
             }
             logger.error(error, "Error uploading clothing item:");
             res.status(500).json({ error: "Internal server error" });
