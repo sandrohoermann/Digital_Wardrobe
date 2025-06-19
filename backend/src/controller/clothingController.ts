@@ -123,12 +123,9 @@ export const updateClothingItem = async (req: Request, res: Response) => {
                 res.status(404).json({error: "Clothing item not found"});
                 return;
             }
-
+            // assign new Object
             Object.assign(updatedItem, req.body);
             await updatedItem.save();
-
-            logger.info(`ClothingItem with ID ${clothingId} updated`);
-            res.status(200).json({updatedItem: updatedItem});
 
             logger.info(`ClothingItem with ID ${clothingId} updated with fields: ${updates.join(", ")}`);
             res.status(200).json({updatedItem});
