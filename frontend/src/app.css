@@ -45,11 +45,6 @@ main {
     padding-top: 80px; /* gleiche Höhe wie Navbar */
 }
 
-
-a:hover {
-    color: var(--hover-color);
-}
-
 body {
     margin: 0;
     padding: 0;
@@ -58,6 +53,7 @@ body {
     display: block;
     background-color: var(--background-color);
 }
+
 
 button {
     border-radius: 8px;
