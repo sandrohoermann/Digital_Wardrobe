@@ -6,7 +6,7 @@ import express from "express";
 //import fs from "fs";
 
 import { createClothingItem, deleteClothingItem, getClothingItems, updateClothingItem, getClothingItemById } from "../controller/clothingController"
-import { uploadImage } from "../utils/multerUploads";
+
 
 
 
@@ -107,7 +107,7 @@ clothingRouter.get("/getClothingItems", getClothingItems);
  *       500:
  *         description: Internal server error
  */
-clothingRouter.patch("/:clothingId", uploadImage, updateClothingItem);
+clothingRouter.patch("/:clothingId", updateClothingItem);
 
 //endpoint for getting a single clothing item by id
 /**
