@@ -6,17 +6,17 @@ import {FaUser, FaHeart, FaSearch} from 'react-icons/fa';
 const Navbar = () => { //sicher, dass JSX
     return (
         <header className="navbar">
-            <Link to="frontend/src/pages/Home.tsx" className="Logo">
+            <Link to="/Home" className="Logo">
                 Digital Wardrobe
             </Link>
 
             <nav className="nav-links">
-                <Link to="frontend/src/pages/CreateOutfit.tsx" className="nav-link">Create Outfit</Link>
-                <Link to="frontend/src/pages/MyWardrobe.tsx" className="nav-link">My Wardrobe</Link>
-                <Link to="frontend/src/pages/AddClothes.tsx" className="nav-link">Add Clothes</Link>
+                <Link to="/CreateOutfit" className="nav-link">Create Outfit</Link>
+                <Link to="/MyWardrobe" className="nav-link">My Wardrobe</Link>
+                <Link to="/AddClothes" className="nav-link">Add Clothes</Link>
 
                 <div className="icon-links">
-                    <Link to="/frontend/src/pages/Register.tsx"><FaUser className="icon"/></Link>
+                    <Link to="/Register"><FaUser className="icon"/></Link>
                     <Link to="/search"><FaSearch className="icon"/></Link>
                     <Link to="/favorites"><FaHeart className="icon"/></Link>
                 </div>
