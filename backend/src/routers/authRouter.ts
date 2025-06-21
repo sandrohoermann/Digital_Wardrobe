@@ -1,5 +1,5 @@
 import express from "express";
-import { register , test } from "../controller/authController";
+import { register , test, login } from "../controller/authController";
 
 const authRouter = express.Router();
 
@@ -7,6 +7,8 @@ const authRouter = express.Router();
 authRouter.post("/register", register);
 
 //endpoint for testing the auth route
-authRouter.get("/test", test)
+authRouter.get("/test", test);
+
+authRouter.post("/login", login);
 
 export default authRouter;

@@ -1,6 +1,8 @@
 import './navbar.css';
 import {Link} from 'react-router-dom';
 import {FaUser, FaHeart, FaSearch} from 'react-icons/fa';
+//import LoginSignup from "../LoginSignup/LoginSignup.tsx";
+
 
 
 const Navbar = () => { //sicher, dass JSX
