@@ -108,12 +108,10 @@ export const updateClothingItem = async (req: Request, res: Response) => {
                 return;
             }
             if (req.file) {
-                // delete old image
-                if (req.body.imagePath) {
-                    const oldImagePath = req.body.imagePath;
-                    deleteFile(oldImagePath);
+                const existingItem = await ClothingItem.findById(clothingId);
+                if (existingItem?.imagePath) {
+                    deleteFile(existingItem.imagePath);
                 }
-                //assign new path
                 req.body.imagePath = req.file.path;
             }
 
