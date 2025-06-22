@@ -31,25 +31,19 @@ export const createOutfit = async (outfitData: never) => {          //never noch
 
 
 export const deleteOutfit = async (_id: string) => {
-    const response = await fetch(`${baseUrl}/${_id}`, {
+    const res = await fetch(`${baseUrl}/${_id}`, {
         method: "DELETE",
         credentials: "include",
     });
 
     //Error message should be visible even if it is not sent in json (for uncaught errors that send html back)
-    const contentType = response.headers.get("content-type");
-
-    if (!response.ok) {
-
-        if (contentType && contentType.includes("application/json")) {
-
-            const errorData = await response.json();
-            throw new Error(errorData.error || `Outfit deletion failed with status ${response.status}`);
-
-        } else {
-
-            const text = await response.text();
-            throw new Error("Unexpected error: " + text);
+    let response;
+    if (res.status !== 204) {
+        try {
+            response = await res.json();
+        } catch (err) {
+            const text = await res.text(); // fallback for non-JSON responses
+            console.error("Could not parse JSON. Raw response:", text);
         }
     }
 

@@ -1,4 +1,5 @@
 import {getClothingItems} from "../../api/ClothingItemApi.tsx";
+import {deleteOutfit} from "../../api/OutfitApi.tsx";
 import {useEffect, useState} from "react";
 import ClothesBox from "../../components/ClothesBox/ClothesBox.tsx";
 import "./MyWardrobe.css";
@@ -34,6 +35,12 @@ const MyWardrobe = () => {
         loadItems();
     }, []);
 
+
+
+
+
+
+    deleteOutfit('68543f5b358de9a522185a63');
 
     return (
         <>
