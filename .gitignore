@@ -25,3 +25,6 @@ dist-ssr
 backend/src/mock_api/websocketMockApi.js
 
 /backend/uploads
+
+hardware/venv/
+

@@ -3,27 +3,62 @@ import { Request, Response } from "express";
 const authRouter = express.Router();
 import User from "../model/Users";
 import bcrypt from 'bcryptjs';
+import jwt from 'jsonwebtoken';
+import validator from 'validator';
+import logger from '../logger/logger';
+import dotenv from 'dotenv';
+
+dotenv.config();
+
+
 
 export const test = async (_: Request, res: Response) => {
     try {
         res.status(200).json({ message: 'Test successful!' });
     } catch (error) {
         console.error(error);
-        res.status(500).send('Ein Fehler ist aufgetreten!');
+        res.status(500).send('Error occured!');
     }
+}
+
+//create token with user ID
+const createToken = (_id : string) =>{
+    //JWT_SECRET is a secret that is created to sign the token
+    return jwt.sign({ _id },process.env.JWT_SECRET as string, {expiresIn : "1d" });
 }
 
 export const register = async (req: Request, res: Response)=> {
     try {
+
+
         const { name, email, password } = req.body;
 
         const existingUser = await User.findOne({ email });
 
-        if (existingUser) {
-            res.status(400).send('User already exists');
+        if( !name || !email || !password ){
+            logger.debug('not all fields filled');
+            throw Error('Please fill all fields');
         }
 
-        const hashedPassword = await bcrypt.hash(password, 12);
+        if( !validator.isEmail(email) ){
+            logger.debug('Email invalid');
+            throw Error('Email is not valid!');
+
+
+        }
+        if( !validator.isStrongPassword(password) ){
+            logger.debug('password not strong enough');
+            throw Error('Password is not strong enough!');
+        }
+        if (existingUser) {
+            logger.debug('existing user, cannot register');
+            res.status(400).send('User already exists');
+            return;
+        }
+
+        const salt = await bcrypt.genSalt(10);
+
+        const hashedPassword = await bcrypt.hash(password, salt);
 
         const newUser = new User({
             name,
@@ -32,16 +67,81 @@ export const register = async (req: Request, res: Response)=> {
         });
 
         const userSaved = await newUser.save();
+        const token = createToken(userSaved._id as string);
 
-        console.log('Gespeicherter User:', userSaved);
+        logger.info('User saved:', userSaved);
 
-        res.status(201).json(userSaved);
+
+        res
+            .cookie("token", token, {
+                httpOnly: true,
+                secure: process.env.NODE_ENV === "production",
+                sameSite: "lax",
+                maxAge: 1000 * 60 * 60 * 24,
+            })
+            .status(201)
+            .json({
+                name: userSaved.name,
+                email: userSaved.email,
+            });
 
     } catch (error) {
-        console.error(error);
-        res.status(500).send('Ein Fehler ist aufgetreten!');
+        logger.error(error);
+        res.status(500).send('Error occured!');
     }
 };
+
+export const login = async (req: Request, res: Response) =>{
+    try{
+        const loginUser = await User.findOne({email: req.body.email});
+
+        if(!loginUser){
+            res.status(401).json({
+                message: "Email or Password invalid",
+                status: "401 Not Found"
+            });
+            logger.debug("Email does not exist");
+            return;
+        }
+
+        const validPassword = await bcrypt.compare(
+            req.body.password,
+            loginUser.password
+        )
+
+        if (!validPassword) {
+            res.status(400).json({
+                message: "Invalid password",
+                status: "400 Bad Request",
+            });
+            logger.debug("Wrong password");
+            return;
+        }
+
+        const token = createToken(loginUser._id as string);
+
+        res
+            .cookie("token", token, {
+                httpOnly: true,
+                secure: process.env.NODE_ENV === "production",
+                sameSite: "lax",
+                maxAge: 1000 * 60 * 60 * 24,
+            })
+            .status(200)
+            .json({
+                name: loginUser.name,
+                email: loginUser.email,
+            });
+
+
+    }catch(error){
+        logger.error(error, "Error logging in");
+        res.status(500).json({
+            status: "500 Internal Server Error",
+            message: "500 Internal Server Error, User not logged in",
+        });
+    }
+}
 
 
 

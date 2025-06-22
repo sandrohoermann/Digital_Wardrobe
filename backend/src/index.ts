@@ -1,4 +1,5 @@
 import express from 'express';
+import cors from 'cors';
 import mongoose from 'mongoose';
 import router from './Routes';
 import logger from './logger/logger';
@@ -14,6 +15,12 @@ const port = 3000;
 const API_VERSION = "/api1";
 
 app.use(express.json());
+
+// frontend access on backend is usually denied for security reasons
+app.use(cors({
+    origin: 'http://localhost:5173',  // restrict origin to frontend URL
+    credentials: true
+}));     
 
 app.use('/uploads', express.static(path.join(__dirname, 'uploads'))); // this makes the files able to be accessed through : http://localhost:3000/uploads/<filename>
 app.use(API_VERSION, router);

@@ -5,9 +5,10 @@ import {clothingCategories} from "../constants/clothingCategories";
 import mongoose from "mongoose";
 import { createOutfitWithFactory } from "../factories/outfitFactory";
 import { BadRequestError } from "../exceptions/badRequestError";
-import ClothingItem from "../model/ClothingItem";
 import OutfitCategory from "../model/OutfitCategory";
 import { NotFoundError } from "../exceptions/notFoundError";
+import { validateClothingItemIds } from "../utils/validateClothingItemIds";
+import { ConflictError } from "../exceptions/conflictError";
 
 
 export const createOutfit = async (req: Request, res: Response)=> {
@@ -19,11 +20,19 @@ export const createOutfit = async (req: Request, res: Response)=> {
             if (error instanceof BadRequestError) {
                 logger.error(error, "Validation error");
                 res.status(400).json({ error: error.message });
+                return;
             }
 
             if (error instanceof NotFoundError) {
                 logger.error(error, "Not Found Error");
                 res.status(404).json({ error: error.message });
+                return;
+            }
+
+            if (error instanceof ConflictError) {
+                logger.error(error, "Conflict Error");
+                res.status(409).json({ error: error.message });
+                return;
             }
             
             logger.error(error, "Error uploading outfit");
@@ -48,6 +57,7 @@ export const deleteOutfit = async (req: Request<{ outfitId: string }, {}, {}, {}
     // make sure ID exists
     if (!outfitId) {
         res.status(400).json({ message: "Outfit ID missing" });
+        return;
     }
 
     try {
@@ -58,7 +68,7 @@ export const deleteOutfit = async (req: Request<{ outfitId: string }, {}, {}, {}
             //send error message if outfit document couldn't be found
             logger.error("Could not find outfit with ID " + outfitId);
             res.status(404).json({
-                message:"Outfit not found!Aborting deleting process",
+                message:"Outfit not found! Aborting deleting process",
             },);
             return;
         }
@@ -179,30 +189,7 @@ export const updateOutfit = async (req: Request, res : Response) => {
         // Validate clothingCategory arrays (top, bottom, etc.)
         for (const category of clothingCategories) {
             if (req.body[category]) {
-                const items = req.body[category];
-
-                if (!Array.isArray(items)) {
-                    logger.error(`Field '${category}' must be an array of MongoDB ObjectIds`);
-                    res.status(400).json({ error: `Field '${category}' must be an array` });
-                    return;
-                }
-
-                // Validate clothingItem IDs
-                for (const id of items) {
-                    if (!mongoose.isValidObjectId(id)) {
-                        logger.error(`Invalid ObjectId in '${category}': ${id}`);
-                        res.status(400).json({ error: `Invalid ObjectId in '${category}': ${id}` });
-                        return;
-                    }
-
-                    // Check if clothingItems exist in database
-                    const itemExists = await ClothingItem.findById(id);
-                    if (!itemExists) {
-                        logger.error(`ClothingItem with ID ${id} not found in '${category}'`);
-                        res.status(404).json({ error: `ClothingItem with ID ${id} not found in '${category}'` });
-                        return;
-                    }
-                }
+                await validateClothingItemIds(req.body[category], category);
             }
         }
 
@@ -224,6 +211,19 @@ export const updateOutfit = async (req: Request, res : Response) => {
         res.status(200).json({ updatedOutfit });
 
     } catch (error) {
+
+        if (error instanceof BadRequestError) {
+                logger.error(error, "Validation error");
+                res.status(400).json({ error: error.message });
+                return;
+            }
+
+        if (error instanceof NotFoundError) {
+            logger.error(error, "Not Found Error");
+            res.status(404).json({ error: error.message });
+            return;
+        }
+
         logger.error(error, "Error updating outfit");
         res.status(500).json({ error: "Internal server error" });
     }
