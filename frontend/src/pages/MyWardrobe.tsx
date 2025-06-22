@@ -88,6 +88,21 @@ const MyWardrobe = () => {
                 </ul>
 
             </div>
+            <div>
+                <h2>Outfits</h2>
+                {outfits.length === 0 ? (
+                    <p>Keine Outfits gefunden.</p>
+                ) : (
+                    <ul>
+                        {outfits.map((outfit) => (
+                            <li key={outfit._id}>
+                                <strong>{outfit.name}</strong>
+                                Favorit: {outfit.fav ? "Ja" : "Nein"}
+                            </li>
+                        ))}
+                    </ul>
+                )}
+            </div>
             <div className="my-wardrobe-content">
                 <ClothesBox id={""} title={""} brand={""} category={""}/>
                 {/* Hier später Inhalt */}</div>
