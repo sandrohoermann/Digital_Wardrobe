@@ -8,6 +8,8 @@ import Outfit from "../model/Outfit";
 import { uploadImage } from "../utils/multerUploads";
 import { BadRequestError } from "../exceptions/badRequestError";
 import { deleteFile } from "../utils/multerDelete";
+//import {resolveImageUrl} from "../utils/resolveImageUrl";
+//import {req} from "pino-std-serializers";
 
 
 // Create a new ClothingItem and add to MongoDB database
@@ -49,8 +51,18 @@ export const getClothingItems = async (_: Request, res: Response) => {
     try {
 
         const clothingItems = await ClothingItem.find({});
+
+        const fullItems = clothingItems.map(item => {
+            const itemObj = item.toObject();
+            if (item.imagePath) {
+                // Prefix the image path with protocol, host, and port
+                itemObj.imagePath = `${_.protocol}://${_.get("host")}/${item.imagePath}`;
+            }
+            return itemObj;
+        });
+
         logger.info("Returning all ClothingItems"); // much simpler logging with less spam
-        res.status(200).json(clothingItems);
+        res.status(200).json(fullItems);
 
     } catch (error) {
         logger.error(error, "Error fetching ClothingItems");
