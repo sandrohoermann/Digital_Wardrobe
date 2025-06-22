@@ -17,7 +17,6 @@ export const getClothingItems = async () : Promise<ClothingItem> => {
         throw new Error('Failed to fetch clothing items');
     }
     let message = await response.json();
-    console.log(`Returning all ClothingItems: ${JSON.stringify(message, null, 2)}`); // detailed logging remove later
     return await message;
 };
 
