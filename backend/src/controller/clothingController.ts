@@ -9,7 +9,6 @@ import { uploadImage } from "../utils/multerUploads";
 import { BadRequestError } from "../exceptions/badRequestError";
 import { deleteFile } from "../utils/multerDelete";
 //import {resolveImageUrl} from "../utils/resolveImageUrl";
-//import {req} from "pino-std-serializers";
 
 
 // Create a new ClothingItem and add to MongoDB database
@@ -27,7 +26,7 @@ export const createClothingItem = async (req: Request, res: Response) => {
             }
             const itemData = {
                 ...req.body,    // the normal body of the Item as defined through the factory
-                imagePath: `/uploads/${req.file.filename}`, // setting the actual stored file path instead of an imageString
+                imagePath: `uploads/${req.file.filename}`, // setting the actual stored file path instead of an imageString
             };
             const newItem = await createClothingItemWithFactory(itemData);
             res.status(201).json({ message: "New clothing item created", item: newItem });
