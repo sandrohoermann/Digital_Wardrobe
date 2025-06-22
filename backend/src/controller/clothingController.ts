@@ -51,10 +51,10 @@ export const getClothingItems = async (_: Request, res: Response) => {
 
         const clothingItems = await ClothingItem.find({});
 
+        //this prefixes all the collected Items with the right Paths to be served correctly to the Frontend
         const fullItems = clothingItems.map(item => {
             const itemObj = item.toObject();
             if (item.imagePath) {
-                // Prefix the image path with protocol, host, and port
                 itemObj.imagePath = `${_.protocol}://${_.get("host")}/${item.imagePath}`;
             }
             return itemObj;
@@ -168,6 +168,11 @@ export const getClothingItemById = async (req: Request, res: Response) => {
         }
 
         const wantedItem = await ClothingItem.findById(clothingId);
+
+        // this Prefixes the imagePath correctly to be served to the Frontend
+        if (wantedItem?.imagePath) {
+            wantedItem.imagePath = `${req.protocol}://${req.get("host")}/${wantedItem.imagePath}`;
+        }
 
         if (!wantedItem) {
             logger.error(`clothingItem with ID ${clothingId} does not exist`);
