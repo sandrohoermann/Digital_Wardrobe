@@ -12,18 +12,21 @@ interface ClothingItem {
   fav: boolean;
 }
 
-export const getClothingItems = async (): Promise<ClothingItem[]> => {
+
+
+export const getClothingItems = async () : Promise<ClothingItem> => {
   const response = await fetch(`${baseUrl}/getClothingItems`, {
     method: "GET",
     credentials: "include",
   });
-
   if (!response.ok) {
-    throw new Error("Failed to fetch clothing items");
+    throw new Error('Failed to fetch clothing items');
   }
-
-  return await response.json();
+  let message = await response.json();
+  return await message;
 };
+
+
 
 export const createClothingItem = async (item: {
   title: string;

@@ -1,4 +1,4 @@
-import {getClothingItems} from "../../Index.tsx";
+import {getClothingItems} from "../../api/ClothingItemApi.tsx";
 import {useEffect, useState} from "react";
 import ClothesBox from "../../components/ClothesBox/ClothesBox.tsx";
 import "./MyWardrobe.css";
