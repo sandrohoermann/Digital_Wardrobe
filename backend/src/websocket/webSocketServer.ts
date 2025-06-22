@@ -52,7 +52,7 @@ export function setupWebSocket(server: Server): void {
         frontends.forEach(client => {
           if (client.readyState === WebSocket.OPEN) {
             logger.info(`Forwarding message to frontend: ${message.toString()}`);
-            client.send(message);
+            client.send(message.toString());
           }
         });
       }
