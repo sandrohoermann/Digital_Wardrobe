@@ -1,4 +1,4 @@
-import {getClothingItems} from "../../Index.tsx";
+import {getClothingItems} from "../../api/ClothingItemApi.tsx";
 import {useEffect, useState} from "react";
 import ClothesBox from "../../components/ClothesBox/ClothesBox.tsx";
 import "./MyWardrobe.css";
@@ -15,6 +15,7 @@ interface ClothingItem {
     color: string;
     fav: boolean;
 }
+
 
 const MyWardrobe = () => {
     const [items, setItems] = useState<ClothingItem[]>([]);
@@ -33,6 +34,7 @@ const MyWardrobe = () => {
 
         loadItems();
     }, []);
+
 
 
     return (
