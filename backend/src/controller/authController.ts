@@ -30,6 +30,7 @@ const createToken = (_id : string) =>{
 export const register = async (req: Request, res: Response)=> {
     try {
 
+        console.log("Registering user", req.body);
 
         const { name, email, password } = req.body;
 
@@ -37,22 +38,21 @@ export const register = async (req: Request, res: Response)=> {
 
         if( !name || !email || !password ){
             logger.debug('not all fields filled');
-            throw Error('Please fill all fields');
+            res.status(400).send({message: 'Please fill all fields'})
         }
 
         if( !validator.isEmail(email) ){
             logger.debug('Email invalid');
-            throw Error('Email is not valid!');
-
+            res.status(400).send({message: 'Email is not valid!'})
 
         }
         if( !validator.isStrongPassword(password) ){
             logger.debug('password not strong enough');
-            throw Error('Password is not strong enough!');
+            res.status(400).send({message: 'Password is not strong enough!'})
         }
         if (existingUser) {
             logger.debug('existing user, cannot register');
-            res.status(400).send('User already exists');
+            res.status(400).send({message: 'This email is already taken!'})
         }
 
         const salt = await bcrypt.genSalt(10);
@@ -107,6 +107,8 @@ export const login = async (req: Request, res: Response) =>{
             req.body.password,
             loginUser.password
         )
+
+        console.log(req.body.password);
 
         if (!validPassword) {
             res.status(400).json({

@@ -3,17 +3,17 @@ import AddClothes from "./pages/AddClothes.tsx";
 import Contact from "./pages/Contact.tsx";
 import CreateOutfit from "./pages/CreateOutfit.tsx";
 import Home from "./pages/Home.tsx";
-//import Login from "./pages/Login.tsx";
-import LoginSignup from "./components/LoginSignup/LoginSignup.tsx";
+import LoginView from "./components/auth/LoginView.tsx";
+
 import MyWardrobe from "./pages/MyWardrobe.tsx";
 import NoPage from "./pages/NoPage";
 import Privacy from "./pages/Privacy.tsx";
-import Register from "./pages/Register.tsx";
 import Layout from "./components/Layout.tsx";
-import LoginSignup from "./components/LoginSignup/LoginSignup.tsx";
+
 // @ts-ignore
 import './app.css';
 import 'react';
+import SignUpView from "./components/auth/SignUpView.tsx";
 
 
 export default function App() {
@@ -26,11 +26,14 @@ export default function App() {
                         <Route path="frontend/src/pages/Contact.tsx" element={<Contact/>}/>
                         <Route path="frontend/src/pages/CreateOutfit.tsx" element={<CreateOutfit/>}/>
                         <Route path="frontend/src/pages/Home.tsx" element={<Home/>}/>
-                        <Route path="/LoginSignup.tsx" element={<LoginSignup/>}/>
+
+
+
+                        <Route path="/" element={<LoginView/>} />
+                        <Route path="/sign-up" element={<SignUpView/>} />
+
                         <Route path="frontend/src/pages/MyWardrobe.tsx" element={<MyWardrobe/>}/>
-                        <Route path="LoginSignup.tsx" element={<LoginSignup/>}/>
                         <Route path="frontend/src/pages/Privacy.tsx" element={<Privacy/>}/>
-                        <Route path="frontend/src/pages/Register.tsx" element={<Register/>}/>
                         <Route path="*" element={<NoPage/>}/> {/*use for undefined sites = 404*/}
                     </Route>
                 </Routes>

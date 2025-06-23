@@ -1,7 +1,7 @@
 import './navbar.css';
 import {Link} from 'react-router-dom';
 import {FaUser, FaHeart, FaSearch} from 'react-icons/fa';
-//import LoginSignup from "../LoginSignup/LoginSignup.tsx";
+//import SignUpView from "../SignUpView/SignUpView.tsx";
 
 
 
@@ -18,7 +18,7 @@ const Navbar = () => { //sicher, dass JSX
                    <Link to="frontend/src/pages/AddClothes.tsx" className="nav-link">Add Clothes</Link>
 
                 <div className="icon-links">
-                    <Link to="../LoginSignup/LoginSignup.tsx"><FaUser className="icon"/></Link>
+                    <Link to="../SignUpView/SignUpView.tsx"><FaUser className="icon"/></Link>
                     <Link to="/search"><FaSearch className="icon"/></Link>
                     <Link to="/favorites"><FaHeart className="icon"/></Link>
                 </div>
