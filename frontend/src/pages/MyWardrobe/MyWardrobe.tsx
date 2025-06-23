@@ -16,6 +16,7 @@ interface ClothingItem {
     fav: boolean;
 }
 
+
 const MyWardrobe = () => {
     const [items, setItems] = useState<ClothingItem[]>([]);
 
@@ -33,7 +34,6 @@ const MyWardrobe = () => {
 
         loadItems();
     }, []);
-
 
 
 
