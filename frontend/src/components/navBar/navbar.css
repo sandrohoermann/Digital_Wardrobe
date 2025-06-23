@@ -48,7 +48,9 @@ span{
 }
 
 .nav-link {
-    padding: 17px;
+    width: 180px;
+    padding-top: 17px;
+    padding-bottom: 17px;
     align-items: center;
     justify-content: center;
     text-align: center;
@@ -106,6 +108,7 @@ span{
 }
 
 .dropdown-menu {
+    text-align: center;
     border-radius: 0;
     position: absolute;
     top: 100%;
@@ -126,6 +129,7 @@ span{
     color: #333;
     white-space: nowrap;
     text-align: center;
+    width: 180px;
 }
 
 .dropdown-item:hover {

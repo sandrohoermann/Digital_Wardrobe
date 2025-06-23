@@ -36,6 +36,9 @@ a {
     color: inherit;
     text-decoration: none;
 }
+span{
+    font-family: Poppins, sans-serif;
+}
 
 a:hover {
     color: var(--hover-color);

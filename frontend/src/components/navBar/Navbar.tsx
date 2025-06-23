@@ -19,7 +19,7 @@ const Navbar = () => {
                     onMouseEnter={() => setDropdownOpen(true)}
                     onMouseLeave={() => setDropdownOpen(false)}
                 >
-                    <span>Outfit</span>
+                    <span className="nav-link">Outfit</span>
                     {isDropdownOpen && (
                         <div className="dropdown-menu">
                             <Link to="/create/outfit1" className="dropdown-item">My Outfits</Link>
@@ -30,7 +30,6 @@ const Navbar = () => {
                 </div>
                 {/*<Link to="frontend/src/pages/CreateOutfit.tsx" className="nav-link">Create Outfit</Link>*/}
                 <Link to="frontend/src/pages/MyWardrobe.tsx" className="nav-link">My Wardrobe</Link>
-                <Link to="frontend/src/pages/AddClothes.tsx" className="nav-link">Add Clothes</Link>
 
                 <div className="icon-links">
                     <Link to="/frontend/src/pages/Register.tsx"><FaUser className="icon"/></Link>
