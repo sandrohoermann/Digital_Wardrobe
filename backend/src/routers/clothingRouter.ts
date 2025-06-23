@@ -10,6 +10,7 @@ import { createClothingItem, deleteClothingItem, getClothingItems, updateClothin
 
 
 
+
 const clothingRouter = express.Router();
 
 //endpoint for creating a clothing item

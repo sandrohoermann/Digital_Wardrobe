@@ -55,14 +55,14 @@ rl.on('line', async (line) => {
   const input = line.trim();
 
   if (input === '1') {
-    ws.send('sendNewId');
+    ws.send(Math.floor(Math.random() * 1e12).toString().padStart(12, '0')); // send a random 12-digit number as a new ID
 
   } else if (input === '2') {
     try {
       const item = await ClothingItem.findOne({});
       if (item) {
-        logger.info(`send clothingItem-ID: ${item._id}`);
-        ws.send(item._id.toString());
+        logger.info(`sending clothingItem-ID: ${item.scannerId}`);
+        ws.send(item.scannerId);
       } else {
         logger.warn('No clothing item found in the database');
       }

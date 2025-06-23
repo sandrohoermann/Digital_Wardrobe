@@ -1,7 +1,7 @@
 
 import "./Home.css";
 import {useEffect, useState} from "react";
-import ClothesBox from "../components/clothesBox/ClothesBox.tsx";
+import ClothesBox from "../../components/ClothesBox/ClothesBox.tsx";
 
 
 //needs to be wre written with if and else
@@ -24,7 +24,7 @@ const Home = () => {
 
     if (recentOutfits.length > 0) {
         recentOutfitsContent = (
-            // Hier kannst du deine Outfits-Komponente oder ähnliches einfügen
+            // OutfitComponents
             // <Outfits outfits={recentOutfits} />
             <p>Placeholder für Outfits-Komponente mit {recentOutfits.length} Outfits</p>
         );

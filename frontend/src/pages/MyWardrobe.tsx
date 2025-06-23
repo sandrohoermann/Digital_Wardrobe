@@ -1,7 +1,7 @@
 import { getClothingItems } from "../Index.tsx";
 import { getOutfits } from "../api/OutfitApi.tsx";
 import {useEffect, useState} from "react";
-import ClothesBox from "../components/clothesBox/ClothesBox.tsx";
+import ClothesBox from "../components/ClothesBox/ClothesBox.tsx";
 
 interface ClothingItem {
     _id: string;
