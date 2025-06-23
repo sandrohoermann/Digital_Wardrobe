@@ -57,7 +57,7 @@ span{
     color: black;
     text-decoration: none;
     font-size: 1rem;
-    font-weight: 500;
+    font-weight: 700;
     position: relative;
     cursor: pointer;
 }
@@ -98,13 +98,11 @@ span{
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
 }
 
-.nav-links {
-
-}
 .dropdown{
     border-radius: 0;
     display: inline-block;
     position: relative;
+    width: 160px;
 }
 
 .dropdown-menu {
@@ -120,7 +118,7 @@ span{
     display: flex;
     flex-direction: column;
     min-width: 180px;
-    width: 100%;
+    width: 90%;
 }
 
 .dropdown-item {
@@ -129,7 +127,7 @@ span{
     color: #333;
     white-space: nowrap;
     text-align: center;
-    width: 180px;
+    width: 95%;
 }
 
 .dropdown-item:hover {

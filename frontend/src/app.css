@@ -38,6 +38,7 @@ a {
 }
 span{
     font-family: Poppins, sans-serif;
+    font-weight: bold;
 }
 
 a:hover {
