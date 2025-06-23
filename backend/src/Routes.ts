@@ -3,7 +3,7 @@ import clothingRouter from "./routers/clothingRouter";
 import authRouter from "./routers/authRouter";
 import outfitRouter from "./routers/outfitRouter";
 import outfitCategoryRouter from "./routers/outfitCategoryRouter";
-
+//import checkToken from "./middleware/authentication"
 
 const router = express.Router();
 
