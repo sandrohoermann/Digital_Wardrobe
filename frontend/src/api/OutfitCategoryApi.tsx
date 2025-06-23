@@ -6,19 +6,15 @@ export const createOutfitCategory = async (category: {
     name: string,
     description: string
 }) => {
-
-    const formData = new FormData();
-
-    formData.append("name", category.name);
-    formData.append("description", category.description);
-
     const response = await fetch(`${baseUrl}/createOutfitCategory`, {
         method: "POST",
-        body: formData,
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify(category),
         credentials: "include",
     });
 
-    //Error message should be visible even if it is not sent in json (for uncaught errors that send html back)
     const contentType = response.headers.get("content-type");
 
     if (contentType && contentType.includes("application/json")) {
@@ -69,19 +65,12 @@ export const updateOutfitCategory = async (
         description: string
     }
 ) => {
-
-    const formData = new FormData();
-
-    // only append defined values
-    Object.entries(categoryData).forEach(([key, value]) => {
-        if (value !== undefined && value !== null) {
-            formData.append(key, value);
-        }
-    })
-
     const response = await fetch(`${baseUrl}/${outfitCategoryId}`, {
         method: "PATCH",
-        body: formData,
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify(categoryData),
         credentials: "include",
     });
 
