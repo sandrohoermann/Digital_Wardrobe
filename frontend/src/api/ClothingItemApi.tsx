@@ -14,7 +14,7 @@ interface ClothingItem {
 
 
 
-export const getClothingItems = async () : Promise<ClothingItem> => {
+export const getClothingItems = async () : Promise<ClothingItem[]> => {
   const response = await fetch(`${baseUrl}/getClothingItems`, {
     method: "GET",
     credentials: "include",

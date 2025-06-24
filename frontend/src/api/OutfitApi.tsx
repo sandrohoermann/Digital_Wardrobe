@@ -46,7 +46,7 @@ export const getOutfits = async () :Promise<Outfit> => {
 };
 
 
-export const createOutfit = async (outfitData: Omit<Outfit, "_id">): Promise<Outfit> => {          //never noch mit OutfitInterface ersetzen
+export const createOutfit = async (outfitData: Omit<Outfit, "_id">): Promise<Outfit> => {        
     const response = await fetch(`${baseUrl}/createOutfit`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },

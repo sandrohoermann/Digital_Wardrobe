@@ -7,7 +7,7 @@ import {Link} from 'react-router-dom';
 interface ClothingItem {
     _id: string;
     title: string;
-    pngPath: string;
+    imagePath: string;
     inWardrobe: boolean;
     category: string;
     numWear: number;
@@ -59,7 +59,7 @@ const MyWardrobe = () => {
                                     ))}
                                 </ul>
                                 <div className="my-wardrobe-content">
-                                    <ClothesBox id={""} title={""} brand={""} category={""}/>
+                                    <ClothesBox title={""} category={""}/>
                                     {/* Hier später Inhalt */}</div>
                             </div>
                         </div>
