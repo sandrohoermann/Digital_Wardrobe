@@ -10,4 +10,4 @@ const storage = multer.diskStorage({
         cb(null, `${Date.now()}-${file.originalname}`);
     }
 });
-export const uploadImage = multer({ storage }).single("image");
+export const uploadImage = multer({ storage }).single("imagePath");
