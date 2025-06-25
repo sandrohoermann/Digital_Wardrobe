@@ -1,0 +1,15 @@
+.social-links{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    }
+
+._blank{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding-right: 100px ;
+    padding-left: 10px;
+}
