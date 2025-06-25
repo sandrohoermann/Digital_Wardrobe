@@ -22,6 +22,7 @@
 body {
     margin: 0;
     font-family: Poppins, sans-serif;
+    font-weight: lighter;
     height: 100%;
     background-color: var(--background-color);
     padding: 0;
