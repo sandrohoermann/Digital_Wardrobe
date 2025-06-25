@@ -12,6 +12,7 @@ import Privacy from "./pages/Privacy.tsx";
 import Register from "./pages/Register.tsx";
 import Layout from "./components/Layout.tsx";
 import './app.css';
+import React from "react"
 
 
 

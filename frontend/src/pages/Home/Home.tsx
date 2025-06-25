@@ -2,6 +2,9 @@
 import "./Home.css";
 import {useEffect, useState} from "react";
 import ClothesBox from "../../components/ClothesBox/ClothesBox.tsx";
+//import OutfitSlider from "../../components/OutfitSlider/OutfitSlider.tsx";
+import React from "react";
+
 
 
 //needs to be wre written with if and else
