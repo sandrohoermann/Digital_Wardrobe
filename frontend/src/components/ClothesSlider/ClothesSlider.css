@@ -16,6 +16,20 @@
 }
 
 .slider-item {
+    position: relative;
     flex: 0 0 auto;
     width: 220px;
+    cursor: pointer;
+    transition: border 0.2s ease;
+}
+
+.slider-item .overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 92%;
+    height: 92%;
+    background-color: rgba(64, 64, 64, 0.4);
+    pointer-events: none;
 }

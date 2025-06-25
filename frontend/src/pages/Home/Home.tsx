@@ -2,6 +2,8 @@
 import "./Home.css";
 import {useEffect, useState} from "react";
 import ClothesBox from "../../components/ClothesBox/ClothesBox.tsx";
+import { Link } from "react-router-dom";
+import React from "react"
 
 
 //needs to be wre written with if and else
@@ -54,6 +56,7 @@ const Home = () => {
                     <div className="outfit-box"><ClothesBox/></div>
                     <div className="outfit-box"><ClothesBox/></div>
                     <div className="outfit-box"><ClothesBox/></div>
+
                     {/* Hier später Inhalt */}</div>
                 <div className="bottom-box-link-to-my-wardrobe">
                     <Link to="/MyClothes" className="nav-link"><button className="hover-style">My Clothes</button> </Link>
