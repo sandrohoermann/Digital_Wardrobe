@@ -1,6 +1,7 @@
 import { getClothingItems } from "../Index.tsx";
+import { getOutfits } from "../api/OutfitApi.tsx";
 import {useEffect, useState} from "react";
-import ClothesBox from "../components/clothesBox/ClothesBox.tsx";
+import ClothesBox from "../components/ClothesBox/ClothesBox.tsx";
 
 interface ClothingItem {
     _id: string;
@@ -14,8 +15,18 @@ interface ClothingItem {
     fav: boolean;
 }
 
+
+interface Outfit {
+    _id: string;
+    name: string;
+    fav: boolean;
+    outfitCategory: string;
+    [key: string]: any;
+}
+
 const MyWardrobe = () => {
     const [items, setItems] = useState<ClothingItem[]>([]);
+    const [outfits, setOutfits] = useState<Outfit[]>([]);
 
     useEffect(() => {
         async function loadItems() {
@@ -29,6 +40,21 @@ const MyWardrobe = () => {
             }
         }
         loadItems();
+    }, []);
+
+
+    useEffect(() => {
+        async function loadOutfits() {
+            try{
+                getOutfits()
+                    .then((fetchedItems) => {
+                        setOutfits(fetchedItems);
+                    })}
+            catch (err) {
+                console.error(err);
+            }
+        }
+        loadOutfits();
     }, []);
 
 
@@ -53,6 +79,29 @@ const MyWardrobe = () => {
                         </li>
                     ))}
                 </ul>
+                <ul>
+                    {outfits.map((item) => (
+                        <li key={item._id}>
+                            <strong>{item.title}</strong> — {item.category} — {item.size} — {item.color}
+                        </li>
+                    ))}
+                </ul>
+
+            </div>
+            <div>
+                <h2>Outfits</h2>
+                {outfits.length === 0 ? (
+                    <p>Keine Outfits gefunden.</p>
+                ) : (
+                    <ul>
+                        {outfits.map((outfit) => (
+                            <li key={outfit._id}>
+                                <strong>{outfit.name}</strong>
+                                Favorit: {outfit.fav ? "Ja" : "Nein"}
+                            </li>
+                        ))}
+                    </ul>
+                )}
             </div>
             <div className="my-wardrobe-content">
                 <ClothesBox id={""} title={""} brand={""} category={""}/>

@@ -1,0 +1,47 @@
+
+.formatting-left-and-right {
+    padding: 20px;
+    float: none;
+}
+
+.formatting-left-and-right::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+
+.left-box-go-to-outfit {
+    width: 48%;
+    float: left;
+    text-align: center;
+    border-color: #222222;
+    box-shadow: #222222;
+    background-color: #e8e0d5;
+    border-radius: 15px;
+}
+
+.right-box-go-to-my-clothes {
+    float: right;
+    display: inline-block;
+    position: relative;
+    width: 48%;
+    text-align: center;
+    justify-content: left;
+    background-color: #e8e0d5;
+    border-radius: 15px;
+}
+
+.my-wardrobe-content {
+    border-radius: 15px;
+    background-color: white;
+}
+
+.bottom-empty-space {
+    border-top-color: #222222;
+    position: relative;
+    background-color: #ffffff;
+    height: 20px;
+    border-bottom-color: #222222;
+    clear: both;
+}

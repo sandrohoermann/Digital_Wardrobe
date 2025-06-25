@@ -1,7 +1,11 @@
 import React, {useRef, useState} from "react";
 import "./ImagePickerButton.css";
 
-const ImagePickerDropdown: React.FC = () => {
+interface ImagePickerDropdownProps {
+  onImageSelect?: (file: File) => void;
+}
+
+const ImagePickerDropdown: React.FC<ImagePickerDropdownProps> = ({ onImageSelect }) => {
     const fileInputRef = useRef<HTMLInputElement | null>(null);
     const [imageURL, setImageURL] = useState<string | null>(null);
     const [showMenu, setShowMenu] = useState(false);
@@ -15,12 +19,15 @@ const ImagePickerDropdown: React.FC = () => {
     };
 
     const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const file = e.target.files?.[0];
-        if (file) {
-            const objectURL = URL.createObjectURL(file);
-            setImageURL(objectURL);
-            setShowMenu(false); // ⬅️ Dropdown schließt sich automatisch
+      const file = e.target.files?.[0];
+      if (file) {
+        const objectURL = URL.createObjectURL(file);
+        setImageURL(objectURL);
+        setShowMenu(false);
+        if (onImageSelect) {
+          onImageSelect(file);
         }
+      }
     };
 
 

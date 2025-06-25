@@ -6,4 +6,5 @@ userRouter.get('/', function(_req: any, res: { send: (arg0: string) => void; }) 
 });
 
 
+
 export default userRouter;
