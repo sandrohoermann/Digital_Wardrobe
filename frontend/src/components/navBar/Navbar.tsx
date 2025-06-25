@@ -22,9 +22,9 @@ const Navbar = () => {
                     <span className="nav-link">Outfit</span>
                     {isDropdownOpen && (
                         <div className="dropdown-menu">
-                            <Link to="/create/outfit1" className="dropdown-item">My Outfits</Link>
-                            <Link to="/frontend/src/pages/CreateOutfit.tsx" className="dropdown-item">Create Outfit</Link>
-                            <Link to="/create/outfit3" className="dropdown-item">Create Categories</Link>
+                            <Link to="/MyOutfits" className="dropdown-item">My Outfits</Link>
+                            <Link to="/CreateOutfit" className="dropdown-item">Create Outfit</Link>
+                            <Link to="/CreateOutfitCategory" className="dropdown-item">Create Categories</Link>
                         </div>
                     )}
                 </div>

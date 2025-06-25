@@ -11,7 +11,9 @@ import NoPage from "./pages/NoPage";
 import Privacy from "./pages/Privacy.tsx";
 import Register from "./pages/Register.tsx";
 import Layout from "./components/Layout.tsx";
+import CreateOutfitCategory from "./pages/CreateOutfitCategory.tsx"
 import './app.css';
+import React from "react";
 
 
 
@@ -20,11 +22,12 @@ export default function App() {
         <>
             <BrowserRouter>
                 <Routes>
-                    <Route path="/" element={<Layout/>}>
+                        <Route path="/" element={<Layout/>}>
                         <Route path="AddClothes" element={<AddClothes/>}/>
                         <Route path="Contact" element={<Contact/>}/>
                         <Route path="CreateOutfit" element={<CreateOutfit/>}/>
                         <Route path="Home" element={<Home/>}/>
+                        <Route path="CreateOutfitCategory" element={<CreateOutfitCategory/>}/>
                         <Route path="Login" element={<Login/>}/>
                         <Route path="MyWardrobe" element={<MyWardrobe/>}/>
                         <Route path="MyOutfits" element={<MyOutfits/>}/>
