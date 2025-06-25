@@ -1,7 +1,7 @@
 interface ClothingItem {
     _id: string;
     title: string;
-    pngPath: string;
+    imagePath: string;
     inWardrobe: boolean;
     category: string;
     numWear: number;
