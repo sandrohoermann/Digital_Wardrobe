@@ -1,0 +1,17 @@
+.no-outfits-message{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.link-to-create-outfit{
+    background-color: #e8e0d5;
+    border: 1px solid #d1bca3;
+}
+
+.link-to-create-outfit:hover{
+    background-color: #d1bca3;
+}
