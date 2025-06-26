@@ -74,12 +74,12 @@
     border: 1px solid #666;
 }
 
-.status-indicator.green {
+.status-indicator.in {
     background-color: #3cb371;
     border-color: #3cb371;
 }
 
-.status-indicator.red {
+.status-indicator.out {
     background-color: #ff4d4f;
     border-color: #ff4d4f;
 }

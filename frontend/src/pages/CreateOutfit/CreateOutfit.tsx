@@ -3,50 +3,99 @@ import TextBox from "../../components/TextBox/TextBox.tsx";
 import ClothesSlider from "../../components/ClothesSlider/ClothesSlider.tsx";
 import BlackLine from "../../components/BlackLine/BlackLine.tsx";
 import ComboxField from "../../components/ComboxField/ComboxField.tsx";
-import {outfitCategories, OutfitCategories} from "../../../../backend/src/constants/outfitCateories.ts";
-import {useState} from "react";
+import {useEffect, useState} from "react";
 import {createOutfit} from "../../api/OutfitApi.tsx";
-//import {getClothingItems} from "../../api/ClothingItemApi.tsx";
+import { ClothingItem, getClothingItems } from "../../api/ClothingItemApi.tsx";
+import { ClothingCategory } from "../../../../backend/src/constants/clothingCategories.ts";
+import { getOutfitCategories, OutfitCategory } from "../../api/OutfitCategoryApi.tsx";
+
 
 
 const CreateOutfit = () => {
-    const [category, setCategory] = useState<OutfitCategories | "">("");
-    const [title, setTitle] = useState("");
-    const [selectedItems, setSelectedItems] = useState<{ [category: string]: string[] }>({});
-    const handleSelectItem = (category: string, itemId: string) => {
-        setSelectedItems(prev => {
-            const currentItems = prev[category] || [];
-            const isSelected = currentItems.includes(itemId);
+     const [selectedOutfitCategoryName, setSelectedOutfitCategoryName] = useState<string>("");
+    const [outfitCategories, setOutfitCategories] = useState<OutfitCategory[]>([]);
+    const [name, setName] = useState("");
+    const [selectedItems, setSelectedItems] = useState<{ [category in ClothingCategory]?: string[] }>({});
+    const [clothingItems, setClothingItems] = useState<ClothingItem[]>([]);
 
-            const updatedItems = isSelected
-                ? currentItems.filter(id => id !== itemId)
-                : [...currentItems, itemId];
 
-            return { ...prev, [category]: updatedItems };
-        });
+    useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const [items, categories] = await Promise.all([
+          getClothingItems(),
+          getOutfitCategories()
+        ]);
+        setClothingItems(items);
+        setOutfitCategories(categories);
+      } catch (err) {
+        const errorMessage = err instanceof Error ? err.message : String(err);
+        console.error("Fetch error:", errorMessage);
+      }
     };
+    fetchData();
+  }, []);
 
-    const mockData = [
-        {id: "1", title: "Shirt 1", category: "top", status: "green"},
-        {id: "2", title: "Shirt 2", category: "top", status: "red"},
-        {id: "3", title: "Shirt 3", category: "top", status: "green"},
-        {id: "4", title: "Shirt 4", category: "top", status: "red"},
-        {id: "5", title: "Shirt 5", category: "top", status: "green"},
-        {id: "6", title: "Shirt 6", category: "top", status: "green"},
-        {id: "7", title: "Pants 1", category: "bottom", status: "red"},
-        {id: "8", title: "Sneaker 1", category: "shoes", status: "green"},
-        {id: "9", title: "Cap 1", category: "headwear", status: "green"},
-    ];
+  const handleSubmit = async () => {
+    if (!name) {
+      alert("Please insert a title");
+      return;
+    }
+    if (!selectedOutfitCategoryName) {
+      alert("Please select category");
+      return;
+    }
 
-    {/*const [allClothingItems, setAllClothingItems] = useState([]);
-    here not mockData when implementing getAllClothingItems. Use getAllClothingItems instead */}
-    const top = mockData.filter(item => item.category === "top");
-    const bottom = mockData.filter(item => item.category === "bottom");
-    const onePiece = mockData.filter(item => item.category === "onePiece");
-    const shoes = mockData.filter(item => item.category === "shoes");
-    const headwear = mockData.filter(item => item.category === "headwear");
-    const tights = mockData.filter(item => item.category === "tights");
-    const accessories = mockData.filter(item => item.category === "accessories");
+    const selectedCategory = outfitCategories.find(c => c.name === selectedOutfitCategoryName);
+
+    if (!selectedCategory) {
+    alert("Invalid category selected");
+    return;
+  }
+
+    const selectedClothes = Object.values(selectedItems).flat();
+    if (selectedClothes.length === 0) {
+      alert("Please select at least one clothing item");
+      return;
+    }
+
+    try {
+      await createOutfit({
+        name,
+        outfitCategory: selectedCategory._id,
+        ...selectedItems,
+      });
+      alert("Outfit successfully created!");
+      setName("");
+      setSelectedOutfitCategoryName("");
+      setSelectedItems({});
+    } catch (err) {
+      alert("Error creating Outfit: " + err);
+    }
+  };
+
+  const handleSelectItem = (category: ClothingCategory, itemId: string) => {
+    setSelectedItems((prev) => {
+      const currentItems = prev[category] || [];
+      const isSelected = currentItems.includes(itemId);
+
+      const updatedItems = isSelected
+        ? currentItems.filter((id) => id !== itemId)
+        : [...currentItems, itemId];
+
+      return { ...prev, [category]: updatedItems };
+    });
+  };
+
+
+    //filter fetches clothes 
+    const top = clothingItems.filter(item => item.category === "top");
+    const bottom = clothingItems.filter(item => item.category === "bottom");
+    const onePiece = clothingItems.filter(item => item.category === "onePiece");
+    const shoes = clothingItems.filter(item => item.category === "shoes");
+    const headwear = clothingItems.filter(item => item.category === "headwear");
+    const tights = clothingItems.filter(item => item.category === "tights");
+    const accessories = clothingItems.filter(item => item.category === "accessories");
 
 
 
@@ -59,15 +108,15 @@ const CreateOutfit = () => {
             <div className="outline-box-create-outfit">
                 <div className="add-title">
                     <h3>Title of your outfit</h3>
-                    <TextBox value={title} onChange={setTitle} placeholder={"Your title"}/>
+                    <TextBox value={name} onChange={setName} placeholder={"Your title"}/>
                     <BlackLine/>
                 </div>
                 <div className="outfit-category-create-outfit">
                     <h3>Outfit category</h3>
                     <ComboxField
-                        value={category}
-                        onChange={(val) => setCategory(val as OutfitCategories)}
-                        options={[...outfitCategories]}
+                        value={selectedOutfitCategoryName}
+                        onChange={(val) => setSelectedOutfitCategoryName(val)}
+                        options={outfitCategories.map(category => category.name )}
                         placeholder="Select category"/>
 
                 </div>
@@ -201,43 +250,14 @@ const CreateOutfit = () => {
                             } else{
                                 return <p>no items online yet</p>
                             }
-                        })
+                        })()
                     }
                 </div>
                 <BlackLine/>
                 <div className="submit-button">
-                    {/*check if Submit button is correct*/}
                     <button
                         className="submit"
-                        onClick={async () => {
-                            if (!title) {
-                                alert("Please insert a title");
-                                return;
-                            }
-                            if (!category) {
-                                alert("Please select category")
-                                return;
-                            }
-                            const selectedClothes = Object.values(selectedItems).flat();
-                            if (selectedClothes.length === 0) {
-                                alert("Please select at least one clothing item");
-                                return;
-                            }
-
-                            try {
-                                await createOutfit({
-                                    title,
-                                    category,
-                                    items: selectedItems,
-                                });
-                                alert("Outfit successfully created!");
-                                setTitle("");
-                                setCategory("");
-                                setSelectedItems({})
-                            } catch (err) {
-                                alert("Error creating Outfit: " + err);
-                            }
-                        }}
+                        onClick={handleSubmit}
                     >
                         Submit
                     </button>

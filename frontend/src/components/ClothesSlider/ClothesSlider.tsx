@@ -1,19 +1,15 @@
 import React, {useState} from "react";
 import ClothesBox from "../ClothesBox/ClothesBox.tsx";
 import "./ClothesSlider.css"
+import {ClothingItem} from "../../api/ClothingItemApi.tsx"
+import { ClothingCategory } from "../../../../backend/src/constants/clothingCategories.ts";
 
-type ClothesItem = {
-    id: string;
-    title: string;
-    category: string;
-    status?: "green" | "red";
 
-};
 
 type ClothesSliderProps = {
-    items: ClothesItem[];
-    category: string;
-    onSelectItem: (category: string, itemId: string) => void;
+    items: ClothingItem[];
+    category: ClothingCategory;
+    onSelectItem: (category: ClothingCategory, itemId: string) => void;
     selectedItemIds?: string[];
 };
 
@@ -46,14 +42,14 @@ const ClothesSlider: React.FC<ClothesSliderProps> = ({items, category, onSelectI
             <button onClick={handlePrev} disabled={currentPage === 0}>←</button>
             <div className="slider-content">
                 {currentItems.map((item) => {
-                    const isSelected = selectedItemIds.includes(item.id);
+                    const isSelected = selectedItemIds.includes(item._id);
                     return (
-                        <div className={`slider-item ${selectedItemIds.includes(item.id) ? "selected" : ""}`} key={item.id}
-                             onClick={() => onSelectItem(category, item.id)}>
+                        <div className={`slider-item ${selectedItemIds.includes(item._id) ? "selected" : ""}`} key={item._id}
+                             onClick={() => onSelectItem(category, item._id)}>
                             <ClothesBox
                                 title={item.title}
                                 category={item.category}
-                                status={item.status}
+                                inWardrobe={item.inWardrobe}
                             />
                             {isSelected && <div className="overlay"></div>}
                         </div>
