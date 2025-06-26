@@ -1,15 +1,15 @@
-.item-box {
-    width: 220px;
+.item-box-clothing {
+    flex-shrink: 0;
     background-color: #ffffff;
     overflow: hidden;
     height: auto;
-    margin: 0; /* kein Außenabstand hier, den macht der Container */
+    margin: 0;
     padding: 10px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     font-size: xx-small;
-
+    width: 220px;
 }
 
 .item-picture {
