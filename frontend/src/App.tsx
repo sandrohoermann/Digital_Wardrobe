@@ -9,6 +9,7 @@ import MyWardrobe from "./pages/MyWardrobe.tsx";
 import NoPage from "./pages/NoPage";
 import Privacy from "./pages/Privacy.tsx";
 import Layout from "./components/Layout.tsx";
+import Account from "./pages/Account.tsx";
 
 // @ts-ignore
 import './app.css';
@@ -31,6 +32,7 @@ export default function App() {
 
                         <Route path="/" element={<LoginView/>} />
                         <Route path="/sign-up" element={<SignUpView/>} />
+                        <Route path="/account" element={<Account/>}/>
 
                         <Route path="frontend/src/pages/MyWardrobe.tsx" element={<MyWardrobe/>}/>
                         <Route path="frontend/src/pages/Privacy.tsx" element={<Privacy/>}/>
