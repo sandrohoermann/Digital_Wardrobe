@@ -15,18 +15,20 @@ export const clothingCategories = [
 
 export type ClothingCategory = typeof clothingCategories[number];
 
-
-
-
-
-
-interface Outfit {
+//Creates fields to be added to interface
+type ClothingCategoryFields = {
+  //fields are optional for creating and updating outfits
+  [key in ClothingCategory]?: string[];
+};
+interface OutfitBase {
     _id: string;
     name: string;
     fav: boolean;
     outfitCategory: string;
-    [key: string]: any;
 }
+
+//Combines categories from ClothingCategory with the fields that are not dynamically created
+type Outfit = OutfitBase & ClothingCategoryFields;
 
 export const getOutfits = async () :Promise<Outfit> => {
 
@@ -44,7 +46,7 @@ export const getOutfits = async () :Promise<Outfit> => {
 };
 
 
-export const createOutfit = async (outfitData: never) => {          //never noch mit OutfitInterface ersetzen
+export const createOutfit = async (outfitData: Omit<Outfit, "_id">): Promise<Outfit> => {        
     const response = await fetch(`${baseUrl}/createOutfit`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -53,10 +55,12 @@ export const createOutfit = async (outfitData: never) => {          //never noch
     });
 
     if (!response.ok) {
-        throw new Error("Failed to create outfit");
+        const errorData = await response.json();
+        throw new Error(errorData.error||"Failed to create outfit");
     }
 
-    return await response.json();
+    const result = await response.json();
+    return result.item as Outfit;
 };
 
 
