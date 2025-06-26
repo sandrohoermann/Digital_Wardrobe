@@ -1,6 +1,6 @@
 const baseUrl = "http://localhost:3000/api1/clothing-items";
 
-interface ClothingItem {
+export interface ClothingItem {
   _id: string;
   title: string;
   imagePath: string;

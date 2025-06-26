@@ -3,18 +3,7 @@ import {useEffect, useState} from "react";
 import ClothesBox from "../../components/ClothesBox/ClothesBox.tsx";
 import "./MyWardrobe.css";
 import {Link} from 'react-router-dom';
-
-interface ClothingItem {
-    _id: string;
-    title: string;
-    imagePath: string;
-    inWardrobe: boolean;
-    category: string;
-    numWear: number;
-    size: string;
-    color: string;
-    fav: boolean;
-}
+import {ClothingItem} from "../../api/ClothingItemApi.tsx";
 
 
 const MyWardrobe = () => {
