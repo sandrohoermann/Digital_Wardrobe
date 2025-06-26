@@ -53,8 +53,8 @@ const ClothesSlider: React.FC<ClothesSliderProps> = ({items, category, onSelectI
                             <ClothesBox
                                 title={item.title}
                                 category={item.category}
-                                status={item.status}
-                            />
+                                status={item.status} _id={""} imagePath={""} inWardrobe={false} numWear={0} size={""}
+                                color={""} fav={false}                            />
                             {isSelected && <div className="overlay"></div>}
                         </div>
                     );
