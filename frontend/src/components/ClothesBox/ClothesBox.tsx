@@ -1,6 +1,6 @@
 import "./clothesBox.css";
 import React from "react";
-import {ClothingItem} from "../../api/ClothingItemApi.tsx"; // Pfad ggf. anpassen
+import {ClothingItem} from "../../api/ClothingItemApi.tsx"; 
 
 type ClothesBoxProps = ClothingItem & {
     status?: "green" | "red";
@@ -13,7 +13,7 @@ const ClothesBox: React.FC<ClothesBoxProps> = ({
                                                    fav,
                                                    status,
                                                }) => {
-    console.log("ClothesBox received:", { title, category, status });
+    console.log("ClothesBox received imagepath:", { imagePath });
     return (
         <div className="item-box-clothing">
             <div className="item-picture">
