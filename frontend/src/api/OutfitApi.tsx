@@ -23,7 +23,7 @@ type ClothingCategoryFields = {
 interface OutfitBase {
     _id: string;
     name: string;
-    fav: boolean;
+    fav?: boolean;
     outfitCategory: string;
 }
 
