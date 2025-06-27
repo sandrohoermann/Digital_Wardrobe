@@ -23,14 +23,14 @@ type ClothingCategoryFields = {
 interface OutfitBase {
     _id: string;
     name: string;
-    fav: boolean;
+    fav?: boolean;
     outfitCategory: string;
 }
 
 //Combines categories from ClothingCategory with the fields that are not dynamically created
 type Outfit = OutfitBase & ClothingCategoryFields;
 
-export const getOutfits = async () :Promise<Outfit> => {
+export const getOutfits = async (): Promise<Outfit[]> => {
 
     const response = await fetch(`${baseUrl}/getOutfits`, {
         method: "GET",

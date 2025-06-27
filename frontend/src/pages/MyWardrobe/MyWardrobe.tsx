@@ -40,16 +40,11 @@ const MyWardrobe = () => {
                         <div className="right-box-go-to-my-clothes">
                             <h2>My Clothes</h2>
                             <div>
-                                <ul>
-                                    {items.map((item) => (
-                                        <li key={item._id}>
-                                            <strong>{item.title}</strong> — {item.category} — {item.size} — {item.color}
-                                        </li>
-                                    ))}
-                                </ul>
                                 <div className="my-wardrobe-content">
-                                    <ClothesBox title={""} category={""}/>
-                                    {/* Hier später Inhalt */}</div>
+                                    {items.map((item) => (
+                                        <ClothesBox key={item._id} {...item} status="green" />
+                                    ))}
+                                </div>
                             </div>
                         </div>
                     </Link>

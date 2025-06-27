@@ -10,59 +10,37 @@ import { outfitSeedData } from './outfitData';
 
 const mongoUrl = process.env.MONGO_URL || 'mongodb://blabla:password@localhost:27017/myWardrobe?authSource=admin';
 
+async function seedCollection<T extends mongoose.Document>(
+  model: mongoose.Model<T>,
+  seedData: any[],
+  identifier: string
+) {
+  const collection = model.collection;
+  for (const item of seedData) {
+    const exists = await collection.findOne({[identifier]: item[identifier]});
+    if (!exists) {
+      await model.create(item);
+      logger.info(`Inserted: ${item[identifier]}`);
+    } else {
+      logger.info(`Skipped (already exists): ${item[identifier]}`);
+    }
+  }
+  logger.info(`${model.modelName} seeded.`);
+}
+
+
 async function seedDatabase() {
   try {
 
     await mongoose.connect(mongoUrl)
 
-    // Clothing Items
-    const clothingCollection = ClothingItem.collection;
-    for (const item of clothingItemSeedData) {
-        const exists = await clothingCollection.findOne({ title: item.title });
-        if (!exists) {
-          await ClothingItem.create(item);
-          logger.info(`Inserted: ${item.title}`);
-        } else {
-          logger.info(`Skipped (item already exists): ${item.title}`);
-        }
-      }
-   
-    logger.info('Clothing items seeded.');
-
-    // Outfit Categories
-    const outfitCategoryCollection = OutfitCategory.collection;
-    for (const category of outfitCategorySeedData) {
-
-        const exists = await outfitCategoryCollection.findOne({ name: category.name });
-
-        if (!exists) {
-          await OutfitCategory.create(category);
-          logger.info(`Inserted: ${category.name}`);
-        } else {
-          logger.info(`Skipped (category already exists): ${category.name}`);
-        }
-      }
-    logger.info('Outfit categories seeded.');
-
-    // Outfits
-    const outfitCollection = Outfit.collection;
-    for(const outfit of outfitSeedData){
-
-      const exists = await outfitCollection.findOne({ name: outfit.name});
-
-      if(!exists){
-        await Outfit.create(outfit);
-        logger.info(`Inserted: ${outfit.name}`);
-      } else {
-        logger.info(`Skipped (outfit already exists): ${outfit.name}`);
-        }
-      }
-
-    logger.info('Outfits seeded.');
+    await seedCollection(ClothingItem, clothingItemSeedData, 'title');
+    await seedCollection(OutfitCategory, outfitCategorySeedData, 'name');
+    await seedCollection(Outfit, outfitSeedData, 'name');
 
     mongoose.disconnect(); 
-  } catch (err) {
-    logger.error(err, 'Error while seeding:');
+  } catch (error) {
+    logger.error(error, 'Error while seeding:');
   } 
 }
 

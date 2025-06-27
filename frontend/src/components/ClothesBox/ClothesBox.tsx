@@ -1,18 +1,17 @@
+import { ClothingItem } from "../../api/ClothingItemApi";
 import "./clothesBox.css";
 import React from "react";
-//import { getClothingItems } from "../../api/ClothingItemApi.tsx";
 
 
-interface ClothesBoxProps {
-    title: string;
-    category: string;
-    status?: "green" | "red"; // Beispiel Status für Anzeige
-}
-const clothesBox: React.FC<ClothesBoxProps> = ({  title, category, status }) => {
+
+type ClothesBoxProps = Pick<ClothingItem, "title" | "category" | "inWardrobe" | "imagePath" | "fav">; 
+
+const ClothesBox: React.FC<ClothesBoxProps> = ({  title, category, inWardrobe, imagePath, fav }) => {
     return(
-        <div className="item-box">
+        <div className="item-box-clothing">
             <div className="item-picture">
-                <span className="like-label">♡ Like</span>
+                <img src={imagePath} alt={title} className="item-image"/>
+                <span className="like-label">{fav ? "♥ Favorit" : "♡ Like"}</span>
             </div>
             <div className="white-space"></div>
             <div className="description-box">
@@ -20,7 +19,7 @@ const clothesBox: React.FC<ClothesBoxProps> = ({  title, category, status }) => 
                     <div className="title">Title: {title}</div>
                 </div>
                 <div className="right-allign-description">
-                    <div className={`status-indicator ${status}`}></div>
+                    <div className={`status-indicator ${inWardrobe ? "in" : "out"}`}></div>
                     <div className="category">{category}</div>
                 </div>
             </div>
@@ -28,4 +27,4 @@ const clothesBox: React.FC<ClothesBoxProps> = ({  title, category, status }) => 
 
     );
 };
-export default clothesBox;
+export default ClothesBox;

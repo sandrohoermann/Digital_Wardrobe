@@ -1,6 +1,11 @@
-const baseUrl = "http://localhost:3000/outfit-category";
+const baseUrl = "http://localhost:3000/api1/outfit-category";
 
-
+export interface OutfitCategory {
+    _id: string,
+    name: string,
+    dateCreated: Date,
+    description?: string,
+}
 
 export const createOutfitCategory = async (category: {
     name: string,
