@@ -9,7 +9,7 @@ const Navbar = () => {
 
     return (
         <header className="navbar">
-            <Link to="frontend/src/pages/Home.tsx" className="Logo">
+            <Link to="/Home" className="Logo">
                 Digital Wardrobe
             </Link>
 
