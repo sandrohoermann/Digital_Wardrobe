@@ -25,8 +25,18 @@ body {
     font-weight: lighter;
     height: 100%;
     background-color: var(--background-color);
+    padding: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    display: block;
+
 }
+
 h1{
+    text-align: center;
+}
+
+h2 {
     text-align: center;
 }
 p {
@@ -47,16 +57,7 @@ a:hover {
 }
 
 main {
-    padding-top: 80px; /* gleiche Höhe wie Navbar */
-}
-
-body {
-    margin: 0;
-    padding: 0;
-    min-width: 320px;
-    min-height: 100vh;
-    display: block;
-    background-color: var(--background-color);
+    padding-top: 80px; /* same height as navbar */
 }
 
 
@@ -79,6 +80,9 @@ button:hover {
 button:focus,
 button:focus-visible {
     outline: 4px auto -webkit-focus-ring-color;
+}
+*, *::before, *::after {
+    box-sizing: border-box;
 }
 
 @media (prefers-color-scheme: light) {

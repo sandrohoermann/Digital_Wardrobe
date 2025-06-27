@@ -10,7 +10,7 @@ interface ClothesBoxProps {
 }
 const clothesBox: React.FC<ClothesBoxProps> = ({  title, category, status }) => {
     return(
-        <div className="item-box">
+        <div className="item-box-clothing">
             <div className="item-picture">
                 <span className="like-label">♡ Like</span>
             </div>
