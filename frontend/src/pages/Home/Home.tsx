@@ -6,6 +6,7 @@ import { Link } from "react-router-dom";
 import React from "react"
 
 
+
 //needs to be wre written with if and else
 const Home = () => {
     //Todo: create outfit box and link recent worn outfits here
@@ -26,7 +27,7 @@ const Home = () => {
 
     if (recentOutfits.length > 0) {
         recentOutfitsContent = (
-            // OutfitComponents
+            // Hier kannst du deine Outfits-Komponente oder ähnliches einfügen
             // <Outfits outfits={recentOutfits} />
             <p>Placeholder für Outfits-Komponente mit {recentOutfits.length} Outfits</p>
         );
