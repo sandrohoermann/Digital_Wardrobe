@@ -50,7 +50,12 @@ const ClothesSlider: React.FC<ClothesSliderProps> = ({items, category, onSelectI
                                 title={item.title}
                                 category={item.category}
                                 inWardrobe={item.inWardrobe}
-                            />
+                                fav={item.fav}
+                                imagePath={item.imagePath} 
+                                                      />
+
+                               
+                        
                             {isSelected && <div className="overlay"></div>}
                         </div>
                     );

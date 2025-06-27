@@ -24,9 +24,10 @@ const clothingRouter = express.Router();
  *     requestBody:
  *       required: true
  *       content:
- *         application/json:
+ *         multipart/form-data:
  *           schema:
- *             $ref: '#/components/schemas/ClothingItemRequest'
+ *              allOf:
+ *                  - $ref: '#/components/schemas/ClothingItemRequest'
  *     responses:
  *       201:
  *         description: ClothingItem successfully created
@@ -87,9 +88,10 @@ clothingRouter.get("/getClothingItems", getClothingItems);
  *     requestBody:
  *       required: true
  *       content:
- *         application/json:
+ *         multipart/form-data:
  *           schema:
- *             $ref: '#/components/schemas/ClothingItemUpdateRequest'
+ *              allOf:
+ *                  - $ref: '#/components/schemas/ClothingItemRequest'
  *     responses:
  *       200:
  *         description: ClothingItem successfully updated
