@@ -13,7 +13,8 @@ import Register from "./pages/Register.tsx";
 import Layout from "./components/Layout.tsx";
 import CreateOutfitCategory from "./pages/CreateOutfitCategory.tsx"
 import './app.css';
-import React from "react";
+import React from "react"
+
 
 
 export default function App() {
