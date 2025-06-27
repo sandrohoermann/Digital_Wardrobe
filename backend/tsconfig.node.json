@@ -23,6 +23,6 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true
   },
-  "include": ["**/*", "src/mock_scanner"], // Include all backend source files
+  "include": ["**/*", "src/mock_scanner", "../shared/clothingCategories.ts"], // Include all backend source files
   "exclude": ["node_modules"] // Exclude dependencies
 }

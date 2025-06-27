@@ -1,7 +1,7 @@
 import { BadRequestError } from '../exceptions/badRequestError';
 import logger from '../logger/logger';
 import ClothingItem, { IClothingItem } from '../model/ClothingItem';
-import { clothingCategories } from '../constants/clothingCategories';
+import { clothingCategories } from '../../../shared/clothingCategories';
 
 
 export const createClothingItemWithFactory = async (data: Partial<IClothingItem>) => { //Partial<ClothingItem, so the not required fields do not have to be filled
@@ -15,7 +15,7 @@ export const createClothingItemWithFactory = async (data: Partial<IClothingItem>
     };
 
     // Validation of required fields
-    
+
     if (/*!itemData.scannerId ||*/ !itemData.title || !itemData.imagePath || !itemData.category || !itemData.size || !itemData.color) {
         logger.error("Request is missing required fields");
         throw new BadRequestError("Missing required fields");
