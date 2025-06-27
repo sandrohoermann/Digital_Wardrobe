@@ -1,6 +1,6 @@
 const baseUrl = "http://localhost:3000/api1/clothing-items";
 
-interface ClothingItem {
+export interface ClothingItem {
   _id: string;
   title: string;
   imagePath: string;
@@ -14,7 +14,7 @@ interface ClothingItem {
 
 
 
-export const getClothingItems = async () : Promise<ClothingItem> => {
+export const getClothingItems = async () : Promise<ClothingItem[]> => {
   const response = await fetch(`${baseUrl}/getClothingItems`, {
     method: "GET",
     credentials: "include",
@@ -34,7 +34,7 @@ export const createClothingItem = async (item: {
   size: string;
   color: string;
   image: File;
-}) => {
+}) : Promise<ClothingItem> => {
 
   const formData = new FormData();
 
@@ -60,7 +60,8 @@ export const createClothingItem = async (item: {
       throw new Error(errorData.error || "Failed to create clothing item");
       }
 
-  return await response.json();
+   const result = await response.json();
+   return result.item as ClothingItem;
 
 } else {
       const text = await response.text();
