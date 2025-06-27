@@ -43,7 +43,6 @@ const ImagePickerDropdown: React.FC<ImagePickerDropdownProps> = ({ onImageSelect
                 {showMenu && (
                     <div className="dropdown-menu">
                         <div onClick={() => triggerFilePicker("image/*")}>gallery</div>
-                        <div onClick={() => triggerFilePicker("*/*")}>files</div>
                     </div>
                 )}
             </div>
@@ -52,6 +51,7 @@ const ImagePickerDropdown: React.FC<ImagePickerDropdownProps> = ({ onImageSelect
             <input
                 ref={fileInputRef}
                 type="file"
+                accept="image/*"
                 style={{display: "none"}}
                 onChange={handleFileChange}
             />

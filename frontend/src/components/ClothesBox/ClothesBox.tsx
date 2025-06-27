@@ -1,20 +1,13 @@
+import { ClothingItem } from "../../api/ClothingItemApi";
 import "./clothesBox.css";
 import React from "react";
-import {ClothingItem} from "../../api/ClothingItemApi.tsx"; 
 
-type ClothesBoxProps = ClothingItem & {
-    status?: "green" | "red";
-};
 
-const ClothesBox: React.FC<ClothesBoxProps> = ({
-                                                   title,
-                                                   category,
-                                                   imagePath,
-                                                   fav,
-                                                   status,
-                                               }) => {
-    console.log("ClothesBox received imagepath:", { imagePath });
-    return (
+
+type ClothesBoxProps = Pick<ClothingItem, "title" | "category" | "inWardrobe" | "imagePath" | "fav">; 
+
+const ClothesBox: React.FC<ClothesBoxProps> = ({  title, category, inWardrobe, imagePath, fav }) => {
+    return(
         <div className="item-box-clothing">
             <div className="item-picture">
                 <img src={imagePath} alt={title} className="item-image"/>
@@ -26,7 +19,7 @@ const ClothesBox: React.FC<ClothesBoxProps> = ({
                     <div className="title">Title: {title}</div>
                 </div>
                 <div className="right-allign-description">
-                    <div className={`status-indicator ${status}`}></div>
+                    <div className={`status-indicator ${inWardrobe ? "in" : "out"}`}></div>
                     <div className="category">{category}</div>
                 </div>
             </div>
