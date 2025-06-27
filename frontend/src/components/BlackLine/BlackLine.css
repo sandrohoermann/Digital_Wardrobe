@@ -1,0 +1,7 @@
+.black-line {
+    width: 80%;
+    height: 0.5px;
+    background-color: black;
+    margin: 20px auto;
+    justify-content: center;
+}
