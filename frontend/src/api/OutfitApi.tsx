@@ -30,7 +30,7 @@ interface OutfitBase {
 //Combines categories from ClothingCategory with the fields that are not dynamically created
 type Outfit = OutfitBase & ClothingCategoryFields;
 
-export const getOutfits = async () :Promise<Outfit> => {
+export const getOutfits = async (): Promise<Outfit[]> => {
 
     const response = await fetch(`${baseUrl}/getOutfits`, {
         method: "GET",
