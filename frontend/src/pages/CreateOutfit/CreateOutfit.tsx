@@ -6,11 +6,10 @@ import ComboxField from "../../components/ComboxField/ComboxField.tsx";
 import { useEffect, useState } from "react";
 import { createOutfit } from "../../api/OutfitApi.tsx";
 import { ClothingItem, getClothingItems } from "../../api/ClothingItemApi.tsx";
-import { ClothingCategory } from "../../../../shared/clothingCategories.ts";
-import {
-  getOutfitCategories,
-  OutfitCategory,
-} from "../../api/OutfitCategoryApi.tsx";
+import { ClothingCategory } from "../../../../backend/src/constants/clothingCategories.ts";
+import { getOutfitCategories, OutfitCategory } from "../../api/OutfitCategoryApi.tsx";
+import {useWardrobeLiveUpdate} from "../../custom_hooks/wardrobeLiveUpdate.tsx";
+
 
 const CreateOutfit = () => {
   const [selectedOutfitCategoryName, setSelectedOutfitCategoryName] =
@@ -24,7 +23,10 @@ const CreateOutfit = () => {
   }>({});
   const [clothingItems, setClothingItems] = useState<ClothingItem[]>([]);
 
-  useEffect(() => {
+    // Custom hook to handle live updates from the wardrobe
+    useWardrobeLiveUpdate(setClothingItems);
+
+    useEffect(() => {
     const fetchData = async () => {
       try {
         const [items, categories] = await Promise.all([
