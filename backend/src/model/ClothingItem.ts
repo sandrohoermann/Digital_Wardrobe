@@ -2,7 +2,7 @@
  * Defines the ClothingItem model for MongoDB using mongoose.
  */
 import mongoose, { Schema, Document, ObjectId } from 'mongoose';
-import { clothingCategories, ClothingCategory } from '../constants/clothingCategories';
+import { clothingCategories, ClothingCategory } from '../../../shared/clothingCategories';
 
 export interface IClothingItem extends Document {
   _id: ObjectId;  // will be automatically assigned to each Object in MongoDB and does not require user input

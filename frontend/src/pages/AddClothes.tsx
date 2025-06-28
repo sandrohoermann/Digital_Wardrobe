@@ -1,9 +1,12 @@
 import "./AddClothes.css";
 import ComboxField from "../components/ComboxField/ComboxField.tsx";
 import TextBox from "../components/TextBox/TextBox.tsx";
-import {useState} from "react";
-import {clothingCategories, ClothingCategory} from "../../../backend/src/constants/clothingCategories.ts";
-import {createClothingItem} from "../api/ClothingItemApi.tsx";
+import { useState } from "react";
+import {
+  clothingCategories,
+  ClothingCategory,
+} from "../../../shared/clothingCategories.ts";
+import { createClothingItem } from "../api/ClothingItemApi.tsx";
 import ImagePickerDropdown from "../components/ImagePickerButton/ImagePickerButton.tsx";
 import { useParams } from "react-router-dom";
 
@@ -93,7 +96,6 @@ const AddClothes = () => {
                     image,
                   });
                   alert("Clothing item successfully created!");
-                  
                 } catch (err) {
                   alert("Error creating item: " + err);
                 }

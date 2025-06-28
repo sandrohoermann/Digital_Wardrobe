@@ -1,19 +1,6 @@
 const baseUrl = "http://localhost:3000/api1/outfit";
+import { clothingCategories, ClothingCategory } from "../../../shared/clothingCategories";
 
-
-
-//defining category to prevent type error in update outfit
-export const clothingCategories = [
-    'top',
-    'bottom',
-    'onePiece',
-    'shoes',
-    'headwear',
-    'tights',
-    'accessories'
-] as const;
-
-export type ClothingCategory = typeof clothingCategories[number];
 
 //Creates fields to be added to interface
 type ClothingCategoryFields = {
