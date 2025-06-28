@@ -27,7 +27,7 @@ import ClothingItem from '../model/ClothingItem';
 import logger from '../logger/logger';
 
 const SERVER_URL = 'ws://localhost:3000/?client=scanner';
-const mongoUrl = process.env.MONGO_URL || 'mongodb://blabla:password@localhost:27017/?authSource=admin';
+const mongoUrl = process.env.MONGO_URL || 'mongodb://blabla:password@localhost:27017/myWardrobe?authSource=admin';
 
 // Connection to MongoDB
 mongoose.connect(mongoUrl)

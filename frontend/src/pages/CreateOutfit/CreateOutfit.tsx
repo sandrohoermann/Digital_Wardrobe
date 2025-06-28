@@ -8,7 +8,7 @@ import {createOutfit} from "../../api/OutfitApi.tsx";
 import { ClothingItem, getClothingItems } from "../../api/ClothingItemApi.tsx";
 import { ClothingCategory } from "../../../../backend/src/constants/clothingCategories.ts";
 import { getOutfitCategories, OutfitCategory } from "../../api/OutfitCategoryApi.tsx";
-
+import {useWardrobeLiveUpdate} from "../../custom_hooks/wardrobeLiveUpdate.tsx";
 
 
 const CreateOutfit = () => {
@@ -18,6 +18,8 @@ const CreateOutfit = () => {
     const [selectedItems, setSelectedItems] = useState<{ [category in ClothingCategory]?: string[] }>({});
     const [clothingItems, setClothingItems] = useState<ClothingItem[]>([]);
 
+    // Custom hook to handle live updates from the wardrobe
+    useWardrobeLiveUpdate(setClothingItems);
 
     useEffect(() => {
     const fetchData = async () => {

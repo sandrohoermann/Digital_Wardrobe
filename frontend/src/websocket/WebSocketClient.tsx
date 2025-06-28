@@ -31,6 +31,7 @@ export const WebSocketClient = ({ children }: { children: React.ReactNode }) => 
                 typeof data.createClothingItem === "boolean"
             ) {
                 if (data.createClothingItem) {
+                    console.log("Navigating to Addclothes.")
                     navigate(`/AddClothes/${data.scannerID}`);
                 } else if (typeof data.inWardrobe === "boolean") {
                     //global event for wardrobe updates
@@ -38,6 +39,8 @@ export const WebSocketClient = ({ children }: { children: React.ReactNode }) => 
                     console.log(`Update inWardrobe for ${data.scannerID}: ${data.inWardrobe}`);
                 }
                 return;
+            } else {
+                console.warn("Received WS message with unexpected format:", data);
             }
         } catch (error) {
             console.error("Error parsing WS message:", error);
