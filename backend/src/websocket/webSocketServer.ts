@@ -3,6 +3,8 @@ import { parse } from 'url';
 import logger from '../logger/logger';
 import { Server } from 'http';
 
+import ClothingItem from '../model/ClothingItem';
+
 type ClientType = 'scanner' | 'frontend';
 
 const scanners = new Set<WebSocket>();
@@ -44,19 +46,53 @@ export function setupWebSocket(server: Server): void {
       logger.info('Frontend connected');
     }
 
-    ws.on('message', (message: Buffer) => {
+    ws.on('message', async (message: Buffer) => {
       const type = clientTypes.get(ws);
       logger.info(`[${type}] says: ${message.toString()}`);
 
-      if (type === 'scanner') {
+      // Check if the message is a 12-digit number
+      const scannerId = message.toString().trim();
+      if (/^\d{12}$/.test(scannerId)) {
+        // search for the scannerId in the database
+        let clothingItemExists = false;
+        try {
+          const item = await ClothingItem.findOne({ scannerId });
+
+          if (item) {
+            // Toggle inWardrobe
+            const newInWardrobe = !item.inWardrobe;
+            let update: any = { inWardrobe: newInWardrobe };
+
+            // If the item is took out of the wardrobe, increment numWear
+            if (!newInWardrobe) {
+              update.$inc = { numWear: 1 };
+            }
+
+            await ClothingItem.updateOne({ _id: item._id }, update);
+          }
+
+          clothingItemExists = !!item;
+        } catch (err) {
+          logger.error(err, 'DB-error while searching for scannerId');
+        }
+
+        const response = {
+          scannerID: scannerId,
+          createClothingItem: !clothingItemExists
+        };
+
+        // send json response to frontend
         frontends.forEach(client => {
           if (client.readyState === WebSocket.OPEN) {
-            logger.info(`Forwarding message to frontend: ${message.toString()}`);
-            client.send(message.toString());
+            logger.info(`Forwarding JSON to frontend: ${JSON.stringify(response)}`);
+            client.send(JSON.stringify(response));
           }
         });
-      }
+      } else {
+        logger.warn(`Received message from ${type} that is not a scanner ID: ${message.toString()}`);
+      };
     });
+    
 
     ws.on('close', () => {
       const type = clientTypes.get(ws);
