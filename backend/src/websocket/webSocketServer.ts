@@ -55,6 +55,7 @@ export function setupWebSocket(server: Server): void {
       if (/^\d{12}$/.test(scannerId)) {
         // search for the scannerId in the database
         let clothingItemExists = false;
+        let inWardrobeStatus = undefined;
         try {
           const item = await ClothingItem.findOne({ scannerId });
 
@@ -69,6 +70,7 @@ export function setupWebSocket(server: Server): void {
             }
 
             await ClothingItem.updateOne({ _id: item._id }, update);
+            inWardrobeStatus = newInWardrobe;
           }
 
           clothingItemExists = !!item;
@@ -78,7 +80,8 @@ export function setupWebSocket(server: Server): void {
 
         const response = {
           scannerID: scannerId,
-          createClothingItem: !clothingItemExists
+          createClothingItem: !clothingItemExists,
+          ...(clothingItemExists && { inWardrobe: inWardrobeStatus })
         };
 
         // send json response to frontend
