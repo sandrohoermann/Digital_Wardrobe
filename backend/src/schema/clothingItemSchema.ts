@@ -16,7 +16,8 @@
  *           example: "jeans_001"
  *         imagePath:
  *           type: string
- *           example: "backend/src/db/init/images/jeans_001.png"
+ *           format: binary
+ *           example: "uploads/1750855219970-jeans_001.jpg"
  *         inWardrobe:
  *           type: boolean
  *           example: true
@@ -59,7 +60,8 @@
  *           example: "jeans_001"
  *         imagePath:
  *           type: string
- *           example: "backend/src/db/init/images/jeans_001.png"
+ *           format: binary
+ *           example: "uploads/1750855219970-jeans_001.jpg"
  *         inWardrobe:
  *           type: boolean
  *           example: true
@@ -89,7 +91,8 @@
  *           example: "jeans_001"
  *         imagePath:
  *           type: string
- *           example: "backend/src/db/init/images/jeans_001.png"
+ *           format: binary
+ *           example: "uploads/1750855219970-jeans_001.jpg"
  *         inWardrobe:
  *           type: boolean
  *           example: true

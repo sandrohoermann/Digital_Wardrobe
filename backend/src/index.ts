@@ -16,13 +16,22 @@ const API_VERSION = "/api1";
 
 app.use(express.json());
 
+// this makes the files able to be accessed through : http://localhost:3000/uploads/<filename>
+//app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+
+// Serve upload images static files in the uploads directory
+app.use("/uploads", express.static(path.join(__dirname, "..", "uploads")));
+
+// Serve test images static files in the db/init/images directory
+// this is because the index.ts file is compiled to the dist folder, so we need to go up one level
+app.use("/src/db/init/images", express.static(path.join(__dirname,"..", "src", "db", "init", "images")));
+
 // frontend access on backend is usually denied for security reasons
 app.use(cors({
     origin: 'http://localhost:5173',  // restrict origin to frontend URL
     credentials: true
-}));     
+}));
 
-app.use('/uploads', express.static(path.join(__dirname, 'uploads'))); // this makes the files able to be accessed through : http://localhost:3000/uploads/<filename>
 app.use(API_VERSION, router);
 
 swaggerDocs(app, port);

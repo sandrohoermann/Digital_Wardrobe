@@ -1,20 +1,10 @@
-import {getClothingItems} from "../../Index.tsx";
+import {getClothingItems} from "../../api/ClothingItemApi.tsx";
 import {useEffect, useState} from "react";
 import ClothesBox from "../../components/ClothesBox/ClothesBox.tsx";
 import "./MyWardrobe.css";
 import {Link} from 'react-router-dom';
+import {ClothingItem} from "../../api/ClothingItemApi.tsx";
 
-interface ClothingItem {
-    _id: string;
-    title: string;
-    pngPath: string;
-    inWardrobe: boolean;
-    category: string;
-    numWear: number;
-    size: string;
-    color: string;
-    fav: boolean;
-}
 
 const MyWardrobe = () => {
     const [items, setItems] = useState<ClothingItem[]>([]);
@@ -35,6 +25,7 @@ const MyWardrobe = () => {
     }, []);
 
 
+
     return (
         <>
             <div>
@@ -49,16 +40,11 @@ const MyWardrobe = () => {
                         <div className="right-box-go-to-my-clothes">
                             <h2>My Clothes</h2>
                             <div>
-                                <ul>
-                                    {items.map((item) => (
-                                        <li key={item._id}>
-                                            <strong>{item.title}</strong> — {item.category} — {item.size} — {item.color}
-                                        </li>
-                                    ))}
-                                </ul>
                                 <div className="my-wardrobe-content">
-                                    <ClothesBox id={""} title={""} brand={""} category={""}/>
-                                    {/* Hier später Inhalt */}</div>
+                                    {items.map((item) => (
+                                        <ClothesBox key={item._id} {...item} status="green" />
+                                    ))}
+                                </div>
                             </div>
                         </div>
                     </Link>
