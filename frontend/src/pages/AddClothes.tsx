@@ -8,6 +8,7 @@ import {
 } from "../../../backend/src/constants/clothingCategories.ts";
 import { createClothingItem } from "../api/ClothingItemApi.tsx";
 import ImagePickerDropdown from "../components/ImagePickerButton/ImagePickerButton.tsx";
+import { useParams } from "react-router-dom";
 
 const AddClothes = () => {
   const [category, setCategory] = useState<ClothingCategory | "">("");
@@ -15,6 +16,8 @@ const AddClothes = () => {
   const [color, setColor] = useState("");
   const [title, setTitle] = useState("");
   const [image, setImage] = useState<File | null>(null);
+
+  const { barcode } = useParams();
 
   const sizeOptions = ["XXS", "XS", "S", "M", "L", "XL", "XXL", "one size"];
   const colorOptions = [
@@ -86,6 +89,7 @@ const AddClothes = () => {
                 try {
                   await createClothingItem({
                     title,
+                    scannerId: barcode || "",
                     category,
                     size,
                     color,
