@@ -22,9 +22,25 @@ export const WebSocketClient = ({ children }: { children: React.ReactNode }) => 
         const msg = event.data;
         console.log("WS message received:", msg);
 
-        // Check if the message is a 12-digit number
-        if (/^\d{12}$/.test(msg)) {
-            navigate(`/AddClothes/${msg}`);
+        try {
+            const data = JSON.parse(msg);
+            // check if data is an object with expected properties
+            if (
+                typeof data === "object" &&
+                typeof data.scannerID === "string" &&
+                typeof data.createClothingItem === "boolean"
+            ) {
+                if (data.createClothingItem) {
+                    navigate(`/AddClothes/${data.scannerID}`);
+                } else if (typeof data.inWardrobe === "boolean") {
+                    //global event for wardrobe updates
+                    window.dispatchEvent(new CustomEvent("wardrobeUpdate", { detail: data }));
+                    console.log(`Update inWardrobe for ${data.scannerID}: ${data.inWardrobe}`);
+                }
+                return;
+            }
+        } catch (error) {
+            console.error("Error parsing WS message:", error);
         }
     };
 
