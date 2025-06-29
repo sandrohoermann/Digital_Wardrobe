@@ -18,14 +18,37 @@
     box-shadow: #626161;
 }
 
-.my-wardrobe{
+.my-wardrobe {
     justify-content: center;
     padding: 20px;
 }
-.my-wardrobe-content {
-    display: flex;
+
+.my-wardrobe .my-wardrobe-content {
+    text-align: center;
+    display: flex !important;
+    flex-direction: row !important;
     flex-wrap: wrap;
-    gap: 16px;
-    justify-content: flex-start;
+    gap: 12px;
+    justify-content: center;
     padding: 16px;
+    max-width: 100%;
+}
+/* Style 6 boxes in one row */
+.my-wardrobe .outfit-box {
+    flex: 0 0 auto;
+    width: 250px;
+}
+
+.bottom-box-link-to-my-wardrobe {
+    justify-content: center;
+}
+
+.hover-style {
+    text-align: center;
+    background-color: #e8e0d5;
+    box-shadow: #222222;
+}
+
+.hover-style:hover{
+    background-color: #d1bca3;
 }

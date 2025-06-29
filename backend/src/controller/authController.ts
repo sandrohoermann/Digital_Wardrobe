@@ -7,8 +7,17 @@ import jwt from 'jsonwebtoken';
 import validator from 'validator';
 import logger from '../logger/logger';
 import dotenv from 'dotenv';
+import { Document } from 'mongoose';
+import {validTLDs} from '../constants/validTLDs';
+
 
 dotenv.config();
+
+interface UserType extends Document {
+    name: string;
+    email: string;
+    password: string;
+}
 
 
 
@@ -27,57 +36,82 @@ const createToken = (_id : string) =>{
     return jwt.sign({ _id },process.env.JWT_SECRET as string, {expiresIn : "1d" });
 }
 
-export const register = async (req: Request, res: Response)=> {
+export const register = async (req: Request, res: Response) => {
     try {
-
+        console.log("Registering user", req.body);
 
         const { name, email, password } = req.body;
 
-        const existingUser = await User.findOne({ email });
-
-        if( !name || !email || !password ){
-            logger.debug('not all fields filled');
-            throw Error('Please fill all fields');
+        // 1. Check all required fields
+        if (!name || !email || !password) {
+            logger.debug('Not all fields filled');
+            res.status(400).send({ message: 'Please fill all fields' });
+            return
         }
 
-        if( !validator.isEmail(email) ){
-            logger.debug('Email invalid');
-            throw Error('Email is not valid!');
-
-
+        // 2. Validate email format
+        if (!validator.isEmail(email)) {
+            logger.debug('Invalid email format');
+            res.status(400).send({ message: 'Email is not valid' });
+            return
         }
-        if( !validator.isStrongPassword(password) ){
-            logger.debug('password not strong enough');
-            throw Error('Password is not strong enough!');
+
+        try {
+            const domain = email.split("@")[1];
+            const tld = domain.split(".").pop();
+
+            if(!tld || !validTLDs.includes(tld.toLowerCase()) || !email.includes("@")){
+                res.status(400).send({ message: "Die Domain-Endung ist nicht erlaubt" });
+                return;
+            }
+        } catch(err){
+            console.error("Error: " + err);
         }
-        if (existingUser) {
-            logger.debug('existing user, cannot register');
-            res.status(400).send('User already exists');
+
+        // 3. Validate password strength
+        if (!validator.isStrongPassword(password)) {
+            logger.debug('Weak password');
+            res.status(400).send({
+                message: 'Password is too weak! It must contain:\n' +
+                    '- At least 8 characters\n' +
+                    '- At least 1 uppercase letter\n' +
+                    '- At least 1 lowercase letter\n' +
+                    '- At least 1 number\n' +
+                    '- At least 1 symbol'
+            });
             return;
         }
 
-        const salt = await bcrypt.genSalt(10);
+        // 4. Check if user already exists
+        const existingUser = await User.findOne({ email });
+        if (existingUser) {
+            logger.debug('User already exists');
+            res.status(400).send({ message: 'This email is already taken' });
+            return;
+        }
 
+        // 5. Hash password and save new user
+        const salt = await bcrypt.genSalt(10);
         const hashedPassword = await bcrypt.hash(password, salt);
 
         const newUser = new User({
             name,
             email,
-            password: hashedPassword
+            password: hashedPassword,
         });
 
-        const userSaved = await newUser.save();
-        const token = createToken(userSaved._id as string);
+        const userSaved = await newUser.save() as UserType;
+        const token = createToken(String(userSaved._id));
 
-        logger.info('User saved:', userSaved);
+        logger.info('User created:', userSaved.email);
 
-
+        // 6. Set auth cookie and respond
         res
             .cookie("token", token, {
                 httpOnly: true,
                 secure: process.env.NODE_ENV === "production",
                 sameSite: "lax",
-                maxAge: 1000 * 60 * 60 * 24,
+                maxAge: 1000 * 60 * 60 * 24, // 1 day
             })
             .status(201)
             .json({
@@ -87,9 +121,10 @@ export const register = async (req: Request, res: Response)=> {
 
     } catch (error) {
         logger.error(error);
-        res.status(500).send('Error occured!');
+        res.status(500).send({ message: 'Internal server error' });
     }
 };
+
 
 export const login = async (req: Request, res: Response) =>{
     try{
@@ -108,6 +143,8 @@ export const login = async (req: Request, res: Response) =>{
             req.body.password,
             loginUser.password
         )
+
+        console.log(req.body.password);
 
         if (!validPassword) {
             res.status(400).json({

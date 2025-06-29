@@ -28,7 +28,7 @@ export interface IOutfit extends Document, CategoryFieldsForOutfit {
     _id: Types.ObjectId;
     name: string;
     fav: boolean;
-    outfitCategory: Types.ObjectId[];
+    outfitCategory: Types.ObjectId;
 };
 
 

@@ -79,8 +79,14 @@
 }
 .submit-container{
     display: flex;
+    flex-direction: column;
     gap:30px;
     margin: 60px auto;
+}
+
+a {
+    color: blue;
+    text-decoration: underline !important;
 }
 
 .submit{

@@ -9,7 +9,9 @@ const BreadcrumbMap: Record<string, { label: string; parent?: string }> = {
     "/Contact": {label: "Contact"},
     "/Login": {label: "Login"},
     "/Register": {label: "Register"},
-    "/Privacy": {label: "Privacy"}
+    "/Privacy": {label: "Privacy"},
+    "/CreateOutfit": {label: "Create Outfits"},
+    "/CreateOutfitCategory" : {label: "Create Category"}
 };
 
 const Breadcrumbs = () => {

@@ -1,0 +1,15 @@
+li {
+    text-align: center;
+    padding-right: 30px;
+    display: list-item;
+    margin: 0.5rem 0;
+}
+ul{
+    list-style-position: inside;
+}
+h3{
+    text-align: center;
+}
+p{
+ text-align: center;
+}

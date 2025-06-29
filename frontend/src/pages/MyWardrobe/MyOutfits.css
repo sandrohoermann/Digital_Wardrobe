@@ -1,0 +1,51 @@
+.filter-outfits-by-category{
+    background-color: #e8e0d5;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    height: 35px;
+    text-align: end;
+    align-items: center;
+    justify-content: right;
+    padding-top: 5px;
+    border-bottom: 1px solid #222222;
+
+}
+.category-filter{
+    padding: 80% 10%;
+    font-family: Poppins, sans-serif;
+    font-size: medium;
+    border-radius: 6px;
+    border: 1px solid black;
+}
+.outline-box-my-outfits{
+    width: 85%;
+    border: 1px solid rgba(255, 255, 255, 0.64);
+    border-radius: 12px;
+    box-shadow: 5px 5px 15px 0px rgba(0, 0, 0, 0.3);
+    background: #ffffff;
+    margin: 0 auto;
+    padding-bottom: 50px;
+    text-align: center;
+}
+
+.category-filter{
+    font-family: Poppins, sans-serif;
+    font-size: medium;
+}
+.no-outfits-message{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.link-to-create-outfit{
+    background-color: #e8e0d5;
+    border: 1px solid #d1bca3;
+}
+
+.link-to-create-outfit:hover{
+    background-color: #d1bca3;
+}
