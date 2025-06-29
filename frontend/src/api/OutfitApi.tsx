@@ -1,5 +1,5 @@
 const baseUrl = "http://localhost:3000/api1/outfit";
-import { clothingCategories, ClothingCategory } from "../../../shared/clothingCategories";
+import { clothingCategories, ClothingCategory } from "../../../backend/src/constants/clothingCategories";
 
 
 //Creates fields to be added to interface
