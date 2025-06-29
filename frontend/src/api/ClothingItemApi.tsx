@@ -2,6 +2,7 @@ const baseUrl = "http://localhost:3000/api1/clothing-items";
 
 export interface ClothingItem {
   _id: string;
+  scannerId: string;
   title: string;
   imagePath: string;
   inWardrobe: boolean;
@@ -30,6 +31,7 @@ export const getClothingItems = async () : Promise<ClothingItem[]> => {
 
 export const createClothingItem = async (item: {
   title: string;
+  scannerId: string;
   category: string;
   size: string;
   color: string;
@@ -39,10 +41,11 @@ export const createClothingItem = async (item: {
   const formData = new FormData();
 
   formData.append("title", item.title);
+  formData.append("scannerId", item.scannerId);
   formData.append("category", item.category);
   formData.append("size", item.size);
   formData.append("color", item.color);
-  formData.append("image", item.image); 
+  formData.append("imagePath", item.image); 
 
   const response = await fetch(`${baseUrl}/createClothingItem`, {
     method: "POST",

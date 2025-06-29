@@ -1,16 +1,17 @@
 import { ClothingItem } from "../../api/ClothingItemApi";
 import "./clothesBox.css";
 import React from "react";
-//import { getClothingItems } from "../../api/ClothingItemApi.tsx";
 
 
-type ClothesBoxProps = Pick<ClothingItem, "title" | "category" | "inWardrobe">; 
 
-const clothesBox: React.FC<ClothesBoxProps> = ({  title, category, inWardrobe }) => {
+type ClothesBoxProps = Pick<ClothingItem, "title" | "category" | "inWardrobe" | "imagePath" | "fav">; 
+
+const ClothesBox: React.FC<ClothesBoxProps> = ({  title, category, inWardrobe, imagePath, fav }) => {
     return(
         <div className="item-box-clothing">
             <div className="item-picture">
-                <span className="like-label">♡ Like</span>
+                <img src={imagePath} alt={title} className="item-image"/>
+                <span className="like-label">{fav ? "♥ Favorit" : "♡ Like"}</span>
             </div>
             <div className="white-space"></div>
             <div className="description-box">
@@ -26,4 +27,4 @@ const clothesBox: React.FC<ClothesBoxProps> = ({  title, category, inWardrobe })
 
     );
 };
-export default clothesBox;
+export default ClothesBox;
