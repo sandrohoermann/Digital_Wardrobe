@@ -3,7 +3,7 @@ import AddClothes from "./pages/AddClothes.tsx";
 import Contact from "./pages/Contact.tsx";
 import CreateOutfit from "./pages/CreateOutfit.tsx";
 import Home from "./pages/Home.tsx";
-import LoginView from "./components/auth/LoginView.tsx";
+import LoginView from "./pages/LoginView.tsx";
 
 import MyWardrobe from "./pages/MyWardrobe.tsx";
 import NoPage from "./pages/NoPage";
@@ -13,7 +13,7 @@ import Layout from "./components/Layout.tsx";
 // @ts-ignore
 import './app.css';
 import 'react';
-import SignUpView from "./components/auth/SignUpView.tsx";
+import SignUpView from "./pages/SignUpView.tsx";
 
 
 export default function App() {

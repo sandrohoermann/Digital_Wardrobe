@@ -1,10 +1,9 @@
 import './LoginSignup.css';
 import {useState} from 'react';
-import email_icon from "../assets/email.png";
-import padlock_icon from "../assets/padlock.png";
-import user_icon from "../assets/user.png";
-import Home from "../../pages/Home.tsx";
-
+import email_icon from "../components/assets/email.png";
+import padlock_icon from "../components/assets/padlock.png";
+import user_icon from "../components/assets/user.png";
+import {validTLDs} from "../components/assets/validTLDs.ts";
 
 
 
@@ -22,6 +21,41 @@ const SignUpView = () => {
             alert("Please fill in all fields");
             return;
         }
+
+
+        try {
+
+            //check for valid Email format
+            const domain = email.split("@")[1];
+            const tld = domain.split(".").pop();
+
+            if(!tld || !validTLDs.includes(tld.toLowerCase()) || !email.includes("@")){
+                alert("Please enter a valid email address!");
+                return;
+            }
+
+            //check for valid password
+            function isStrongPassword(password: string): boolean {
+                const minLength = password.length >= 8;
+                const hasUpperCase = /[A-Z]/.test(password);
+                const hasLowerCase = /[a-z]/.test(password);
+                const hasNumber = /[0-9]/.test(password);
+                const hasSpecialChar = /[!@#$%^&*(),.?":{}|<>]/.test(password);
+
+                return minLength && hasUpperCase && hasLowerCase && hasNumber && hasSpecialChar;
+            }
+
+            if (!isStrongPassword(password)) {
+                alert("Password is too weak! It must have at least 8 characters, including one uppercase letter, one lowercase letter, one number, and one special character.");
+                return;
+            }
+
+
+
+        } catch(err){
+            console.error("Error: " + err);
+        }
+
 
         const payload = {email, password, name};
 
@@ -42,7 +76,7 @@ const SignUpView = () => {
 
             const data = await response.json();
             alert(`sign up successful`);
-            window.document.location.href = "http://localhost:5173/frontend/src/pages/Home.tsx"
+            window.document.location.href = "Home.tsx"
             console.log("Server response: ", data);
 
         }catch(error){
@@ -74,7 +108,7 @@ const SignUpView = () => {
                 </div>
             </div>
             <div className="submit-container">
-                <a href="/">Already have an account? Click here</a>
+                <a href="/public">Already have an account? Click here</a>
                 <button className="submit" type="submit">Submit</button>
             </div>
         </form>

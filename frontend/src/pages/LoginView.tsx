@@ -1,6 +1,6 @@
 import {useState} from 'react';
-import email_icon from "../assets/email.png";
-import padlock_icon from "../assets/padlock.png";
+import email_icon from "../components/assets/email.png";
+import padlock_icon from "../components/assets/padlock.png";
 
 
 
@@ -37,7 +37,7 @@ const Login = () => {
 
             alert(`Login successful`);
             console.log("Server response: ", data);
-            window.document.location.href = "http://localhost:5173/frontend/src/pages/Home.tsx";
+            window.document.location.href = "Home.tsx";
 
 
         }catch(error){
