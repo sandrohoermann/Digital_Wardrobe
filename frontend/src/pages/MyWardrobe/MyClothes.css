@@ -1,0 +1,15 @@
+.outline-box{
+    width: 75%;
+    margin: 0 auto;
+    justify-content: center;
+}
+.all-my-clothing-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: flex-start; /* oder center */
+}
+
+.all-my-clothing-items > * {
+    width: 220px; /* oder die feste Breite deiner ClothesBox */
+}
