@@ -3,7 +3,7 @@ import AddClothes from "./pages/AddClothes.tsx";
 import Contact from "./pages/Contact.tsx";
 import CreateOutfit from "./pages/CreateOutfit/CreateOutfit.tsx";
 import Home from "./pages/Home/Home.tsx";
-import LoginView from "./components/auth/LoginView.tsx";
+import LoginView from "./pages/LoginView.tsx";
 import MyWardrobe from "./pages/MyWardrobe/MyWardrobe.tsx";
 import MyOutfits from "./pages/MyWardrobe/MyOutfits.tsx";
 import MyClothes from "./pages/MyWardrobe/MyClothes.tsx";
@@ -12,7 +12,7 @@ import Privacy from "./pages/Privacy.tsx";
 import Layout from "./components/Layout.tsx";
 import Account from "./pages/Account.tsx";
 import { WebSocketClient } from "./websocket/WebSocketClient.tsx";
-import SignUpView from "./components/auth/SignUpView.tsx";
+import SignUpView from "./pages/SignUpView.tsx";
 import CreateOutfitCategory from "./pages/CreateOutfitCategory.tsx"
 import './app.css';
 
