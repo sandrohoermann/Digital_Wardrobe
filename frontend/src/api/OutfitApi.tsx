@@ -1,5 +1,5 @@
 const baseUrl = "http://localhost:3000/api1/outfit";
-import { clothingCategories, ClothingCategory } from "../../../shared/clothingCategories";
+import { clothingCategories, ClothingCategory } from "../../../backend/src/constants/clothingCategories";
 
 
 //Creates fields to be added to interface
@@ -7,7 +7,7 @@ type ClothingCategoryFields = {
   //fields are optional for creating and updating outfits
   [key in ClothingCategory]?: string[];
 };
-interface OutfitBase {
+export interface OutfitBase {
     _id: string;
     name: string;
     fav?: boolean;

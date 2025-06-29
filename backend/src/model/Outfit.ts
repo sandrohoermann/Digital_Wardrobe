@@ -8,7 +8,7 @@
  */
 
 import mongoose, { Schema, Document, Types } from 'mongoose';
-import { clothingCategories, ClothingCategory } from '../../../shared/clothingCategories';
+import { clothingCategories, ClothingCategory } from '../constants/clothingCategories';
 
 
 /**

@@ -5,7 +5,7 @@ import { useState } from "react";
 import {
   clothingCategories,
   ClothingCategory,
-} from "../../../shared/clothingCategories.ts";
+} from "../../../backend/src/constants/clothingCategories.ts";
 import { createClothingItem } from "../api/ClothingItemApi.tsx";
 import ImagePickerDropdown from "../components/ImagePickerButton/ImagePickerButton.tsx";
 import { useParams } from "react-router-dom";

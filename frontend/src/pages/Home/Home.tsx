@@ -1,27 +1,37 @@
-
 import "./Home.css";
 import {useEffect, useState} from "react";
 import ClothesBox from "../../components/ClothesBox/ClothesBox.tsx";
 import { Link } from "react-router-dom";
 import React from "react"
+import { ClothingItem } from "../../api/ClothingItemApi.tsx";
+import { getClothingItems } from "../../api/ClothingItemApi.tsx";
+import { OutfitBase } from "../../api/OutfitApi.tsx";
+import { getOutfits } from "../../api/OutfitApi.tsx";
 
-
-
-//needs to be wre written with if and else
 const Home = () => {
-    //Todo: create outfit box and link recent worn outfits here
-    const [recentOutfits, setRecentOutfits] = useState<never[]>([]); // store recent outfits
+    const [clothingItems, setClothingItems] = useState<ClothingItem[]>([]);
+    const [recentOutfits, setRecentOutfits] = useState<OutfitBase[]>([]);
 
-     useEffect(() => {
-    // Later, fetch recent outfits from backend here
-    // Example:
-    // fetch('/api/outfits/recent')
-    //   .then(res => res.json())
-    //   .then(data => setRecentOutfits(data));
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                const [items, outfits] = await Promise.all([
+                    getClothingItems(),
+                    getOutfits()
+                ]);
+                setClothingItems(items);
+                setRecentOutfits(outfits);
+            } catch (err) {
+                const errorMessage = err instanceof Error ? err.message : String(err);
+                console.error("Error fetching clothing items:", errorMessage);
+            }
+        };
+        fetchData();
+    }, []);
 
-    // keep it empty or use test data
-    setRecentOutfits([]);
-  }, []);
+    // randomly select 12 clothing items for display on home page
+    const ITEM_DISPLAY_COUNT = 18;
+    const randomClothingItems = clothingItems.sort(() => 0.5 - Math.random()).slice(0, ITEM_DISPLAY_COUNT);
 
     let recentOutfitsContent;
 
@@ -53,14 +63,22 @@ const Home = () => {
                     <h1>My Clothes</h1>
                 </div>
                 <div className="my-wardrobe-content">
-                    <div className="outfit-box"><ClothesBox/></div>
-                    <div className="outfit-box"><ClothesBox/></div>
-                    <div className="outfit-box"><ClothesBox/></div>
-                    <div className="outfit-box"><ClothesBox/></div>
-
-                    {/* Hier später Inhalt */}</div>
-                <div className="bottom-box-link-to-my-wardrobe">
-                    <Link to="/MyClothes" className="nav-link"><button className="hover-style">My Clothes</button> </Link>
+                    {randomClothingItems.map((item, index) => (
+                        <div className="outfit-box" key={index}>
+                            <ClothesBox
+                                title={item.title}
+                                category={item.category}
+                                inWardrobe={item.inWardrobe}
+                                imagePath={item.imagePath}
+                                fav={item.fav}
+                            />
+                        </div>
+                    ))}
+                    <div className="bottom-box-link-to-my-wardrobe">
+                        <Link to="/MyClothes" className="nav-link">
+                            <button className="hover-style">...see all my clothes</button>
+                        </Link>
+                    </div>
                 </div>
             </div>
         </>

@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import Outfit from "../model/Outfit";
 import logger from "../logger/logger";
-import { clothingCategories } from "../../../shared/clothingCategories";
+import { clothingCategories } from "../constants/clothingCategories";
 import mongoose from "mongoose";
 import { createOutfitWithFactory } from "../factories/outfitFactory";
 import { BadRequestError } from "../exceptions/badRequestError";
