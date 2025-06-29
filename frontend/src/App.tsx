@@ -1,7 +1,7 @@
 import {BrowserRouter, Routes, Route} from "react-router-dom";
 import AddClothes from "./pages/AddClothes.tsx";
 import Contact from "./pages/Contact.tsx";
-import CreateOutfit from "./pages/CreateOutfit.tsx";
+import CreateOutfit from "./pages/CreateOutfit/CreateOutfit.tsx"
 import Home from "./pages/Home/Home.tsx";
 import Login from "./pages/Login.tsx";
 import MyWardrobe from "./pages/MyWardrobe/MyWardrobe.tsx";
@@ -11,9 +11,9 @@ import NoPage from "./pages/NoPage";
 import Privacy from "./pages/Privacy.tsx";
 import Register from "./pages/Register.tsx";
 import Layout from "./components/Layout.tsx";
-import CreateOutfitCategory from "./pages/CreateOutfitCategory.tsx"
+import CreateOutfitCategory from "./pages/CreateOutfitCategory.tsx";
 import './app.css';
-import React from "react"
+import React from "react";
 
 
 
@@ -33,6 +33,7 @@ export default function App() {
                         <Route path="MyClothes" element={<MyClothes/>}/>
                         <Route path="Privacy" element={<Privacy/>}/>
                         <Route path="Register" element={<Register/>}/>
+                        <Route path="CreateOutfitCategory" element={<CreateOutfitCategory/>}/>
                         <Route path="*" element={<NoPage/>}/> {/*use for undefined sites = 404*/}
                     </Route>
                 </Routes>
