@@ -7,10 +7,14 @@ import { ClothingItem } from "../../api/ClothingItemApi.tsx";
 import { getClothingItems } from "../../api/ClothingItemApi.tsx";
 import { OutfitBase } from "../../api/OutfitApi.tsx";
 import { getOutfits } from "../../api/OutfitApi.tsx";
+import { useWardrobeLiveUpdate } from "../../custom_hooks/wardrobeLiveUpdate.tsx";
 
 const Home = () => {
     const [clothingItems, setClothingItems] = useState<ClothingItem[]>([]);
     const [recentOutfits, setRecentOutfits] = useState<OutfitBase[]>([]);
+
+    // Custom hook to handle live updates from the wardrobe
+    useWardrobeLiveUpdate(setClothingItems);
 
     useEffect(() => {
         const fetchData = async () => {
@@ -29,7 +33,7 @@ const Home = () => {
         fetchData();
     }, []);
 
-    // randomly select 12 clothing items for display on home page
+    // randomly select 18 clothing items for display on home page
     const ITEM_DISPLAY_COUNT = 18;
     const randomClothingItems = clothingItems.sort(() => 0.5 - Math.random()).slice(0, ITEM_DISPLAY_COUNT);
 
@@ -39,7 +43,7 @@ const Home = () => {
         recentOutfitsContent = (
             // Hier kannst du deine Outfits-Komponente oder ähnliches einfügen
             // <Outfits outfits={recentOutfits} />
-            <p>Placeholder für Outfits-Komponente mit {recentOutfits.length} Outfits</p>
+            <p>Placeholder for Outfit component with {recentOutfits.length} outfits</p>
         );
     } else {
         recentOutfitsContent = (
