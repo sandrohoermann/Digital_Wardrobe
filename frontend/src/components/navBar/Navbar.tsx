@@ -32,9 +32,9 @@ const Navbar = () => {
                 <Link to="/MyWardrobe" className="nav-link">My Wardrobe</Link>
 
                 <div className="icon-links">
-                    <Link to="/frontend/src/pages/Register.tsx"><FaUser className="icon"/></Link>
-                    <Link to="/search"><FaSearch className="icon"/></Link>
-                    <Link to="/favorites"><FaHeart className="icon"/></Link>
+                    <Link to="/Register"><FaUser className="icon"/></Link>
+                    <Link to="/Search"><FaSearch className="icon"/></Link>
+                    <Link to="/Favorites"><FaHeart className="icon"/></Link>
                 </div>
             </nav>
         </header>

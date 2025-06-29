@@ -1,12 +1,14 @@
 import React, {useState} from "react";
 import ClothesBox from "../ClothesBox/ClothesBox.tsx";
-//import "../ClothesSlider/ClothesSlider.css"
+import DeleteEditButton from "../DeleteEditButton/DeleteEditButton.tsx";
+import MyOutfits from "../../pages/MyWardrobe/MyOutfits.tsx";
 
 type ClothesItem = {
     id: string;
     title: string;
     category: string;
-    status?: "green" | "red";
+    imageUrl?: string;
+    status?: "in" | "out";
 
 };
 
@@ -42,12 +44,18 @@ const OutfitSlider: React.FC<ClothesSliderProps> = ({items,}) => {
     );
 
     return (
+        <div className="delete-edit-dropdown">
+            <DeleteEditButton onEdit={() => alert(`Edit Outfit: ${MyOutfits}`)}
+                              onDelete={() => alert(`Delete Outfit: ${MyOutfits}`)}/>
+
         <div className="slider-wrapper">
+
             <button onClick={handlePrev} disabled={currentPage === 0}>←</button>
             <div className="slider-content">
                 {currentItems.map((item) => {
                     return(
                     <div className="slider-item" key={item.id}>
+
                         <ClothesBox
                             title={item.title}
                             category={item.category}
@@ -59,6 +67,7 @@ const OutfitSlider: React.FC<ClothesSliderProps> = ({items,}) => {
                     </div>
                     <button onClick={handleNext} disabled={currentPage === maxPage}>→
             </button>
+        </div>
         </div>
     );
 };
