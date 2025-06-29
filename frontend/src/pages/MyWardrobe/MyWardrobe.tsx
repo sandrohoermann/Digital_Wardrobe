@@ -1,31 +1,10 @@
-import {getClothingItems} from "../../api/ClothingItemApi.tsx";
-import {useEffect, useState} from "react";
-import ClothesBox from "../../components/ClothesBox/ClothesBox.tsx";
 import "./MyWardrobe.css";
 import {Link} from 'react-router-dom';
-import {ClothingItem} from "../../api/ClothingItemApi.tsx";
-import {useWardrobeLiveUpdate} from "../../custom_hooks/wardrobeLiveUpdate.tsx";
+import myWardrobe from "../../components/assets/myClothes.png"
+
 
 
 const MyWardrobe = () => {
-    const [items, setItems] = useState<ClothingItem[]>([]);
-
-    useWardrobeLiveUpdate(setItems);
-
-    useEffect(() => {
-        async function loadItems() {
-            try {
-                getClothingItems()
-                    .then((fetchedItems) => {
-                        setItems(fetchedItems);
-                    })
-            } catch (err) {
-                console.error(err);
-            }
-        }
-
-        loadItems();
-    }, []);
 
 
 
@@ -37,6 +16,9 @@ const MyWardrobe = () => {
                     <Link to="/MyOutfits" className="Link-box-my-outfits">
                         <div className="left-box-go-to-outfit">
                             <h2>My Outfits</h2>
+                            <div className="my-wardrobe-content">
+
+                            </div>
                         </div>
                     </Link>
                     <Link to="/MyClothes" className="Link-box-my-clothes">
@@ -44,9 +26,7 @@ const MyWardrobe = () => {
                             <h2>My Clothes</h2>
                             <div>
                                 <div className="my-wardrobe-content">
-                                    {items.map((item) => (
-                                        <ClothesBox key={item._id} {...item} status="green" />
-                                    ))}
+                                    <img src={myWardrobe} alt="My Wardrobe"/>
                                 </div>
                             </div>
                         </div>
