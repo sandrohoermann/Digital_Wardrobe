@@ -8,6 +8,7 @@ import Outfit from "../model/Outfit";
 import { uploadImage } from "../utils/multerUploads";
 import { BadRequestError } from "../exceptions/badRequestError";
 import { deleteFile } from "../utils/multerDelete";
+//import {resolveImageUrl} from "../utils/resolveImageUrl";
 
 
 // Create a new ClothingItem and add to MongoDB database
@@ -25,7 +26,7 @@ export const createClothingItem = async (req: Request, res: Response) => {
             }
             const itemData = {
                 ...req.body,    // the normal body of the Item as defined through the factory
-                imagePath: `/uploads/${req.file.filename}`, // setting the actual stored file path instead of an imageString
+                imagePath: `uploads/${req.file.filename}`, // setting the actual stored file path instead of an imageString
             };
             const newItem = await createClothingItemWithFactory(itemData);
             res.status(201).json({ message: "New clothing item created", item: newItem });
@@ -49,8 +50,18 @@ export const getClothingItems = async (_: Request, res: Response) => {
     try {
 
         const clothingItems = await ClothingItem.find({});
+
+        //this prefixes all the collected Items with the right Paths to be served correctly to the Frontend
+        const fullItems = clothingItems.map(item => {
+            const itemObj = item.toObject();
+            if (item.imagePath) {
+                itemObj.imagePath = `${_.protocol}://${_.get("host")}/${item.imagePath}`;
+            }
+            return itemObj;
+        });
+
         logger.info("Returning all ClothingItems"); // much simpler logging with less spam
-        res.status(200).json(clothingItems);
+        res.status(200).json(fullItems);
 
     } catch (error) {
         logger.error(error, "Error fetching ClothingItems");
@@ -108,12 +119,10 @@ export const updateClothingItem = async (req: Request, res: Response) => {
                 return;
             }
             if (req.file) {
-                // delete old image
-                if (req.body.imagePath) {
-                    const oldImagePath = req.body.imagePath;
-                    deleteFile(oldImagePath);
+                const existingItem = await ClothingItem.findById(clothingId);
+                if (existingItem?.imagePath) {
+                    deleteFile(existingItem.imagePath);
                 }
-                //assign new path
                 req.body.imagePath = req.file.path;
             }
 
@@ -129,7 +138,7 @@ export const updateClothingItem = async (req: Request, res: Response) => {
                 res.status(404).json({error: "Clothing item not found"});
                 return;
             }
-
+            // assign new Object
             Object.assign(updatedItem, req.body);
             await updatedItem.save();
 
@@ -159,6 +168,11 @@ export const getClothingItemById = async (req: Request, res: Response) => {
         }
 
         const wantedItem = await ClothingItem.findById(clothingId);
+
+        // this Prefixes the imagePath correctly to be served to the Frontend
+        if (wantedItem?.imagePath) {
+            wantedItem.imagePath = `${req.protocol}://${req.get("host")}/${wantedItem.imagePath}`;
+        }
 
         if (!wantedItem) {
             logger.error(`clothingItem with ID ${clothingId} does not exist`);
