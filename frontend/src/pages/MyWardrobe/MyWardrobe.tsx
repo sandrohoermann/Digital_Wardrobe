@@ -4,10 +4,13 @@ import ClothesBox from "../../components/ClothesBox/ClothesBox.tsx";
 import "./MyWardrobe.css";
 import {Link} from 'react-router-dom';
 import {ClothingItem} from "../../api/ClothingItemApi.tsx";
+import {useWardrobeLiveUpdate} from "../../custom_hooks/wardrobeLiveUpdate.tsx";
 
 
 const MyWardrobe = () => {
     const [items, setItems] = useState<ClothingItem[]>([]);
+
+    useWardrobeLiveUpdate(setItems);
 
     useEffect(() => {
         async function loadItems() {
