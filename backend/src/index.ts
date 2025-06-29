@@ -7,12 +7,20 @@ import { createServer } from 'http';
 import { setupWebSocket } from './websocket/webSocketServer';
 import swaggerDocs from './utils/swagger';
 import path from "path";
+import cookieParser from 'cookie-parser';
 
 const app = express();
 
 const port = 3000;
 
 const API_VERSION = "/api1";
+
+app.use(cors({
+    origin: 'http://localhost:5173',
+    credentials: true
+}));
+
+app.use(cookieParser());
 
 app.use(express.json());
 
@@ -31,6 +39,12 @@ app.use(cors({
     origin: 'http://localhost:5173',  // restrict origin to frontend URL
     credentials: true
 }));
+
+app.use(API_VERSION, router);
+
+
+//frontend access on backend is usually denied for security reasons
+
 
 app.use(API_VERSION, router);
 
