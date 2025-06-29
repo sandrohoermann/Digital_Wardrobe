@@ -7,7 +7,7 @@ type ClothingCategoryFields = {
   //fields are optional for creating and updating outfits
   [key in ClothingCategory]?: string[];
 };
-interface OutfitBase {
+export interface OutfitBase {
     _id: string;
     name: string;
     fav?: boolean;

@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import AddClothes from "./pages/AddClothes.tsx";
 import Contact from "./pages/Contact.tsx";
-import CreateOutfit from "./pages/CreateOutfit/CreateOutfit.tsx";
+import CreateOutfit from "./pages/CreateOutfit/CreateOutfit.tsx"
 import Home from "./pages/Home/Home.tsx";
 import LoginView from "./pages/LoginView.tsx";
 import MyWardrobe from "./pages/MyWardrobe/MyWardrobe.tsx";
@@ -15,6 +15,9 @@ import { WebSocketClient } from "./websocket/WebSocketClient.tsx";
 import SignUpView from "./pages/SignUpView.tsx";
 import CreateOutfitCategory from "./pages/CreateOutfitCategory.tsx"
 import './app.css';
+import React from "react";
+
+
 
 export default function App() {
   return (
@@ -41,3 +44,4 @@ export default function App() {
     </BrowserRouter>
   );
 }
+
