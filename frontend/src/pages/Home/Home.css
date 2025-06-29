@@ -23,20 +23,20 @@
     padding: 20px;
 }
 
-.my-wardrobe-content {
+.my-wardrobe .my-wardrobe-content {
     text-align: center;
-    display: flex;
+    display: flex !important;
+    flex-direction: row !important;
     flex-wrap: wrap;
-    gap: 16px;
-    justify-content: flex-start;
+    gap: 12px;
+    justify-content: center;
     padding: 16px;
+    max-width: 100%;
 }
-/* Todo: style 4 boxes in one row */
-.outfit-box {
-    display: inline-block;
-    width: 20%;
-    margin: 1%;
-    vertical-align: top;
+/* Style 6 boxes in one row */
+.my-wardrobe .outfit-box {
+    flex: 0 0 auto;
+    width: 250px;
 }
 
 .bottom-box-link-to-my-wardrobe {

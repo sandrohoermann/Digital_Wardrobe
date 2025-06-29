@@ -1,5 +1,5 @@
 
-import { clothingCategories } from '../../../shared/clothingCategories';
+import { clothingCategories } from '../constants/clothingCategories';
 import { BadRequestError } from '../exceptions/badRequestError';
 import { NotFoundError } from '../exceptions/notFoundError';
 import logger from '../logger/logger';

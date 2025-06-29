@@ -3,7 +3,7 @@ import ClothingItem from "../model/ClothingItem";
 import logger from "../logger/logger";
 import mongoose from "mongoose";
 import { createClothingItemWithFactory } from "../factories/clothingItemFactory";
-import { clothingCategories } from "../../../shared/clothingCategories";
+import { clothingCategories } from "../constants/clothingCategories";
 import Outfit from "../model/Outfit";
 import { uploadImage } from "../utils/multerUploads";
 import { BadRequestError } from "../exceptions/badRequestError";

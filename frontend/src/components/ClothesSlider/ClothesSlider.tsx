@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import ClothesBox from "../ClothesBox/ClothesBox.tsx";
 import "./ClothesSlider.css";
 import { ClothingItem } from "../../api/ClothingItemApi.tsx";
-import { ClothingCategory } from "../../../../shared/clothingCategories.ts";
+import { ClothingCategory } from "../../../../backend/src/constants/clothingCategories.ts";
 
 type ClothesSliderProps = {
   items: ClothingItem[];
