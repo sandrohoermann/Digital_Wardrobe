@@ -76,7 +76,7 @@ const SignUpView = () => {
 
             const data = await response.json();
             alert(`sign up successful`);
-            window.document.location.href = "Home.tsx"
+            window.document.location.href = "Home"
             console.log("Server response: ", data);
 
         }catch(error){
@@ -108,7 +108,7 @@ const SignUpView = () => {
                 </div>
             </div>
             <div className="submit-container">
-                <a href="/public">Already have an account? Click here</a>
+                <a href="/login">Already have an account? Click here</a>
                 <button className="submit" type="submit">Submit</button>
             </div>
         </form>

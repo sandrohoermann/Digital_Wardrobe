@@ -37,7 +37,7 @@ const Login = () => {
 
             alert(`Login successful`);
             console.log("Server response: ", data);
-            window.document.location.href = "Home.tsx";
+            window.document.location.href = "Home";
 
 
         }catch(error){

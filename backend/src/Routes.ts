@@ -9,7 +9,7 @@ const router = express.Router();
 
 //router.use("/users", userRouter)
 router.use("/clothing-items",checkToken, clothingRouter)
-router.use("/auth",checkToken, authRouter)
+router.use("/auth", authRouter)
 router.use('/outfit',checkToken ,outfitRouter)
 router.use('/outfit-category',checkToken, outfitCategoryRouter)
 
