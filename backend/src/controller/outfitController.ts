@@ -1,7 +1,7 @@
-import { Request, Response} from "express";
+import { Request, Response } from "express";
 import Outfit from "../model/Outfit";
 import logger from "../logger/logger";
-import {clothingCategories} from "../constants/clothingCategories";
+import { clothingCategories } from "../constants/clothingCategories";
 import mongoose from "mongoose";
 import { createOutfitWithFactory } from "../factories/outfitFactory";
 import { BadRequestError } from "../exceptions/badRequestError";
@@ -11,49 +11,53 @@ import { validateClothingItemIds } from "../utils/validateClothingItemIds";
 import { ConflictError } from "../exceptions/conflictError";
 
 
-export const createOutfit = async (req: Request, res: Response)=> {
+export const createOutfit = async (req: Request, res: Response) => {
     try {
         const newOutfit = await createOutfitWithFactory(req.body);
-          res.status(201).json({message: "New outfit", item: newOutfit });
+        res.status(201).json({ message: "New outfit", item: newOutfit });
     } catch (error) {
-        
-            if (error instanceof BadRequestError) {
-                logger.error(error, "Validation error");
-                res.status(400).json({ error: error.message });
-            }
 
-            if (error instanceof NotFoundError) {
-                logger.error(error, "Not Found Error");
-                res.status(404).json({ error: error.message });
-            }
+        if (error instanceof BadRequestError) {
+            logger.error(error, "Validation error");
+            res.status(400).json({ error: error.message });
+            return;
+        }
 
-            if (error instanceof ConflictError) {
-                logger.error(error, "Conflict Error");
-                res.status(409).json({ error: error.message });
-            }
-            
-            logger.error(error, "Error uploading outfit");
-            res.status(500).json({ error: "Internal server error" });
+        if (error instanceof NotFoundError) {
+            logger.error(error, "Not Found Error");
+            res.status(404).json({ error: error.message });
+            return;
+        }
+
+        if (error instanceof ConflictError) {
+            logger.error(error, "Conflict Error");
+            res.status(409).json({ error: error.message });
+            return;
+        }
+
+        logger.error(error, "Error uploading outfit");
+        res.status(500).json({ error: "Internal server error" });
     }
 };
 
 
 
-export const deleteOutfit = async (req: Request<{ outfitId: string }, {}, {}, {}> , res: Response): Promise<void> => {
+export const deleteOutfit = async (req: Request<{ outfitId: string }, {}, {}, {}>, res: Response): Promise<void> => {
     //read outfit id parameter from URL
 
     const { outfitId } = req.params;
 
     // Validate ObjectID format
-        if (!mongoose.isValidObjectId(outfitId)) {
-            logger.error("Invalid ObjectID format used");
-            res.status(400).json({ error: "Invalid Outfit ID" });
-            return;
-        }
+    if (!mongoose.isValidObjectId(outfitId)) {
+        logger.error("Invalid ObjectID format used");
+        res.status(400).json({ error: "Invalid Outfit ID" });
+        return;
+    }
 
     // make sure ID exists
     if (!outfitId) {
         res.status(400).json({ message: "Outfit ID missing" });
+        return;
     }
 
     try {
@@ -64,19 +68,19 @@ export const deleteOutfit = async (req: Request<{ outfitId: string }, {}, {}, {}
             //send error message if outfit document couldn't be found
             logger.error("Could not find outfit with ID " + outfitId);
             res.status(404).json({
-                message:"Outfit not found! Aborting deleting process",
+                message: "Outfit not found! Aborting deleting process",
             },);
             return;
         }
         //if everything worked fine send confirmation
         logger.info("Outfit deleted successfully!");
         res.status(200).json({
-             message: `Outfit with id: ${outfitId} and name: ${deleteSuccess.name} deleted successfully`
+            message: `Outfit with id: ${outfitId} and name: ${deleteSuccess.name} deleted successfully`
         });
         return;
 
 
-    }catch(error){
+    } catch (error) {
 
         logger.error(error, "Error deleting outfit");
 
@@ -98,7 +102,7 @@ export const getOutfits = async (_: Request, res: Response) => {
 
     } catch (error) {
         logger.error(error, "Error fetching Outfits");
-        res.status(500).json({error: "Internal server error"});
+        res.status(500).json({ error: "Internal server error" });
     }
 };
 
@@ -143,7 +147,7 @@ export const getOutfitById = async (req: Request, res: Response) => {
 
 
 // Update an Outfit selected by ID
-export const updateOutfit = async (req: Request, res : Response) => {
+export const updateOutfit = async (req: Request, res: Response) => {
     try {
 
         const { outfitId } = req.params;
@@ -172,7 +176,7 @@ export const updateOutfit = async (req: Request, res : Response) => {
                 logger.error("Invalid outfitCategory ID");
                 res.status(400).json({ error: "Invalid outfitCategory ID" });
                 return;
-            }   
+            }
             // Check if outfitCategory exists in database
             const categoryExists = await OutfitCategory.findById(req.body.outfitCategory);
             if (!categoryExists) {
@@ -209,13 +213,15 @@ export const updateOutfit = async (req: Request, res : Response) => {
     } catch (error) {
 
         if (error instanceof BadRequestError) {
-                logger.error(error, "Validation error");
-                res.status(400).json({ error: error.message });
-            }
+            logger.error(error, "Validation error");
+            res.status(400).json({ error: error.message });
+            return;
+        }
 
         if (error instanceof NotFoundError) {
             logger.error(error, "Not Found Error");
             res.status(404).json({ error: error.message });
+            return;
         }
 
         logger.error(error, "Error updating outfit");

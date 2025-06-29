@@ -17,17 +17,17 @@ const Footer = () => {
                 <div className="footer-section">
                     <h3 className="footer-heading">Links</h3>
                     <ul>
-                        <li><Link to="frontend/src/pages/Home.tsx">Home</Link></li>
-                        <li><Link to="frontend/src/pages/MyWardrobe.tsx">My Wardrobe</Link></li>
-                        <li><Link to="frontend/src/pages/AddClothes.tsx">Add Clothes</Link></li>
-                        <li><Link to="frontend/src/pages/CreateOutfit.tsx">Create Outfit</Link></li>
+                        <li><Link to="/Home">Home</Link></li>
+                        <li><Link to="/MyWardrobe">My Wardrobe</Link></li>
+                        <li><Link to="/AddClothes">Add Clothes</Link></li>
+                        <li><Link to="/CreateOutfit">Create Outfit</Link></li>
                     </ul>
                 </div>
                 <div className="footer-section">
                     <h3 className="footer-heading">Help</h3>
                     <ul>
-                        <li><Link to="frontend/src/pages/Contact.tsx">Contact</Link></li>
-                        <li><Link to="frontend/src/pages/Privacy.tsx">Privacy Policies</Link></li>
+                        <li><Link to="/Contact">Contact</Link></li>
+                        <li><Link to="/Privacy">Privacy Policies</Link></li>
                     </ul>
                 </div>
             </div>

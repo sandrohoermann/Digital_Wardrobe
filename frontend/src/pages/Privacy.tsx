@@ -1,4 +1,4 @@
-import { getClothingItems } from "../Index.tsx";
+import {getClothingItems} from "../api/ClothingItemApi.tsx";
 import {
     Button,
 } from "@mui/material";

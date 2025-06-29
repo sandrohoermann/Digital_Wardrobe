@@ -22,10 +22,21 @@
 body {
     margin: 0;
     font-family: Poppins, sans-serif;
+    font-weight: lighter;
     height: 100%;
     background-color: var(--background-color);
+    padding: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    display: block;
+
 }
+
 h1{
+    text-align: center;
+}
+
+h2 {
     text-align: center;
 }
 p {
@@ -36,28 +47,19 @@ a {
     color: inherit;
     text-decoration: none;
 }
+span{
+    font-family: Poppins, sans-serif;
+    font-weight: bold;
+}
 
 a:hover {
     color: var(--hover-color);
 }
 
 main {
-    padding-top: 80px; /* gleiche Höhe wie Navbar */
+    padding-top: 80px; /* same height as navbar */
 }
 
-
-a:hover {
-    color: var(--hover-color);
-}
-
-body {
-    margin: 0;
-    padding: 0;
-    min-width: 320px;
-    min-height: 100vh;
-    display: block;
-    background-color: var(--background-color);
-}
 
 button {
     border-radius: 8px;
@@ -78,6 +80,9 @@ button:hover {
 button:focus,
 button:focus-visible {
     outline: 4px auto -webkit-focus-ring-color;
+}
+*, *::before, *::after {
+    box-sizing: border-box;
 }
 
 @media (prefers-color-scheme: light) {

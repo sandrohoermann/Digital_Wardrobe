@@ -1,4 +1,4 @@
-import Navbar from '../components/navBar';
+import Navbar from '../components/navBar/Navbar.tsx';
 import {useEffect, useState} from "react";
 
 const baseUrl = "http://localhost:3000/api1/";

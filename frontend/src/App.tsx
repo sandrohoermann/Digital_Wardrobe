@@ -1,40 +1,43 @@
-import {BrowserRouter, Routes, Route} from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import AddClothes from "./pages/AddClothes.tsx";
 import Contact from "./pages/Contact.tsx";
-import CreateOutfit from "./pages/CreateOutfit.tsx";
-import Home from "./pages/Home.tsx";
-import LoginView from "./pages/LoginView.tsx";
-
-import MyWardrobe from "./pages/MyWardrobe.tsx";
-import NoPage from "./pages/NoPage";
+import CreateOutfit from "./pages/CreateOutfit/CreateOutfit.tsx";
+import Home from "./pages/Home/Home.tsx";
+import LoginView from "./components/auth/LoginView.tsx";
+import MyWardrobe from "./pages/MyWardrobe/MyWardrobe.tsx";
+import MyOutfits from "./pages/MyWardrobe/MyOutfits.tsx";
+import MyClothes from "./pages/MyWardrobe/MyClothes.tsx";
+import NoPage from "./pages/NoPage.tsx";
 import Privacy from "./pages/Privacy.tsx";
 import Layout from "./components/Layout.tsx";
-
-// @ts-ignore
+import Account from "./pages/Account.tsx";
+import { WebSocketClient } from "./websocket/WebSocketClient.tsx";
+import SignUpView from "./components/auth/SignUpView.tsx";
+import CreateOutfitCategory from "./pages/CreateOutfitCategory.tsx"
 import './app.css';
-import 'react';
-import SignUpView from "./pages/SignUpView.tsx";
-
 
 export default function App() {
-    return (
-        <>
-            <BrowserRouter>
-                <Routes>
-                    <Route path="/" element={<Layout/>}>
-                        <Route path="frontend/src/pages/AddClothes.tsx" element={<AddClothes/>}/>
-                        <Route path="frontend/src/pages/Contact.tsx" element={<Contact/>}/>
-                        <Route path="frontend/src/pages/CreateOutfit.tsx" element={<CreateOutfit/>}/>
-                        <Route path="frontend/src/pages/Home.tsx" element={<Home/>}/>
-                        <Route path="/" element={<LoginView/>} />
-                        <Route path="/sign-up" element={<SignUpView/>} />
-                        <Route path="frontend/src/pages/MyWardrobe.tsx" element={<MyWardrobe/>}/>
-                        <Route path="frontend/src/pages/Privacy.tsx" element={<Privacy/>}/>
-                        <Route path="*" element={<NoPage/>}/> {/*use for undefined sites = 404*/}
-                    </Route>
-                </Routes>
-            </BrowserRouter>
-        </>
-    );
+  return (
+    <BrowserRouter>
+      <WebSocketClient>
+        <Routes>
+          <Route path="/" element={<Layout/>}>
+            <Route path="AddClothes/:barcode" element={<AddClothes />} />
+            <Route path="Contact" element={<Contact />} />
+            <Route path="CreateOutfit" element={<CreateOutfit />} />
+            <Route path="Home" element={<Home />} />
+            <Route path="CreateOutfitCategory" element={<CreateOutfitCategory/>}/>
+            <Route path="Login" element={<LoginView />} />
+            <Route path="MyWardrobe" element={<MyWardrobe />} />
+            <Route path="MyOutfits" element={<MyOutfits />} />
+            <Route path="MyClothes" element={<MyClothes />} />
+            <Route path="Privacy" element={<Privacy />} />
+            <Route path="sign-up" element={<SignUpView />} />
+            <Route path="account" element={<Account/>}/>
+            <Route path="*" element={<NoPage />} />
+          </Route>
+        </Routes>
+      </WebSocketClient>
+    </BrowserRouter>
+  );
 }
-

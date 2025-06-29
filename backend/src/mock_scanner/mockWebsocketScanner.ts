@@ -13,7 +13,7 @@
  *   - 'checkInClothingItem' → responds with a clothing item ID from the database.
  * 
  * How to use:
- * 1. Start the client. (navigate to the mock_api folder within the console and run 'ts-node .\websocketMockApi.ts')
+ * 1. Start the client. (navigate to the mock_api folder within the console and run 'ts-node .\mockWebsocketScanner.ts')
  * 2. Enter '1' to send a new ID to the server.
  * 3. Enter '2' to send a clothing item ID from the database. 
  * 4. Enter '3' to close the client.
@@ -27,7 +27,7 @@ import ClothingItem from '../model/ClothingItem';
 import logger from '../logger/logger';
 
 const SERVER_URL = 'ws://localhost:3000/?client=scanner';
-const mongoUrl = process.env.MONGO_URL || 'mongodb://blabla:password@localhost:27017/?authSource=admin';
+const mongoUrl = process.env.MONGO_URL || 'mongodb://blabla:password@localhost:27017/myWardrobe?authSource=admin';
 
 // Connection to MongoDB
 mongoose.connect(mongoUrl)
@@ -55,14 +55,14 @@ rl.on('line', async (line) => {
   const input = line.trim();
 
   if (input === '1') {
-    ws.send('sendNewId');
+    ws.send(Math.floor(Math.random() * 1e12).toString().padStart(12, '0')); // send a random 12-digit number as a new ID
 
   } else if (input === '2') {
     try {
       const item = await ClothingItem.findOne({});
       if (item) {
-        logger.info(`send clothingItem-ID: ${item._id}`);
-        ws.send(item._id.toString());
+        logger.info(`sending clothingItem-ID: ${item.scannerId}`);
+        ws.send(item.scannerId);
       } else {
         logger.warn('No clothing item found in the database');
       }

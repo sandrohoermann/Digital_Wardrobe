@@ -35,8 +35,8 @@ export const createOutfitWithFactory = async (data: Partial<IOutfit>) => {
   // Check if outfitCategory exists in database
   const categoryExists = await OutfitCategory.findById(outfitData.outfitCategory);
   if (!categoryExists) {
-      logger.error(`outfitCategory with ID ${outfitData.outfitCategory} not found in database`);
-      throw new NotFoundError("outfitCategory not found in database");
+    logger.error(`outfitCategory with ID ${outfitData.outfitCategory} not found in database`);
+    throw new NotFoundError("outfitCategory not found in database");
   }
 
   // Check if name already exists
@@ -48,16 +48,16 @@ export const createOutfitWithFactory = async (data: Partial<IOutfit>) => {
 
   // Check if all categories are given and if not create the missing ones with empty arrays
   for (const category of clothingCategories) {
-      if (!(category in outfitData)) {
-          outfitData[category] = [];
+    if (!(category in outfitData)) {
+      outfitData[category] = [];
 
-      } else if (!Array.isArray(outfitData[category])) {
-          // if no array is entered, replace with empty array
-          outfitData[category] = [];
+    } else if (!Array.isArray(outfitData[category])) {
+      // if no array is entered, replace with empty array
+      outfitData[category] = [];
 
-      } else {
-         await validateClothingItemIds(outfitData[category], category);
-      }   
+    } else {
+      await validateClothingItemIds(outfitData[category], category);
+    }
   }
 
   //to ensure that the fav option is a boolean
@@ -70,5 +70,5 @@ export const createOutfitWithFactory = async (data: Partial<IOutfit>) => {
 
   logger.info(`New outfit "${newOutfit.name}" created`);
   return newOutfit;
-  
+
 };
