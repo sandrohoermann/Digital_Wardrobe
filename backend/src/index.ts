@@ -24,7 +24,22 @@ app.use(cookieParser());
 
 app.use(express.json());
 
-app.use('/uploads', express.static(path.join(__dirname, 'uploads'))); // this makes the files able to be accessed through : http://localhost:3000/uploads/<filename>
+// this makes the files able to be accessed through : http://localhost:3000/uploads/<filename>
+//app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+
+// Serve upload images static files in the uploads directory
+app.use("/uploads", express.static(path.join(__dirname, "..", "uploads")));
+
+// Serve test images static files in the db/init/images directory
+// this is because the index.ts file is compiled to the dist folder, so we need to go up one level
+app.use("/src/db/init/images", express.static(path.join(__dirname,"..", "src", "db", "init", "images")));
+
+// frontend access on backend is usually denied for security reasons
+app.use(cors({
+    origin: 'http://localhost:5173',  // restrict origin to frontend URL
+    credentials: true
+}));
+
 app.use(API_VERSION, router);
 
 

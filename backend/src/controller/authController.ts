@@ -52,7 +52,8 @@ export const register = async (req: Request, res: Response)=> {
         }
         if (existingUser) {
             logger.debug('existing user, cannot register');
-            res.status(400).send({message: 'This email is already taken!'})
+            res.status(400).send('User already exists');
+            return;
         }
 
         const salt = await bcrypt.genSalt(10);
