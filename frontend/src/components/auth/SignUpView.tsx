@@ -42,7 +42,7 @@ const SignUpView = () => {
 
             const data = await response.json();
             alert(`sign up successful`);
-            window.document.location.href = "http://localhost:5173/frontend/src/pages/Home.tsx"
+            window.document.location.href = "http://localhost:5173/Home"
             console.log("Server response: ", data);
 
         }catch(error){
