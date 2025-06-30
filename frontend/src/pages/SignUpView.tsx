@@ -109,7 +109,7 @@ const SignUpView = () => {
             </div>
             <div className="submit-container">
                 <a href="/login">Already have an account? Click here</a>
-                <button className="submit" type="submit">Submit</button>
+                <button className="submit-login" type="submit">Submit</button>
             </div>
         </form>
     );
