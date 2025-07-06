@@ -15,7 +15,8 @@ const CreateOutfitCategory: React.FC = () => {
             return;
         }
         if (!OutfitCategoryDescription){
-            alert("Missing description!")
+            alert("Missing description!");
+            return;
         }
         try {
             await createOutfitCategory({name: OutfitCategoryTitle, description: OutfitCategoryDescription});
