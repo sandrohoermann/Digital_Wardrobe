@@ -1,12 +1,13 @@
 import {useEffect, useState} from "react";
-import {ClothingItem, getClothingItems} from "../../api/ClothingItemApi.tsx";
+import {getClothingItems} from "../../api/ClothingItemApi.tsx";
 import {useWardrobeLiveUpdate} from "../../custom_hooks/wardrobeLiveUpdate.tsx";
 import ClothesBox from "../../components/ClothesBox/ClothesBox.tsx";
 import "./MyClothes.css";
+import { IClothingItem } from "../../interfaces/clothingItemInterface.tsx";
 
 const MyClothes = () => {
 
-    const [items, setItems] = useState<ClothingItem[]>([]);
+    const [items, setItems] = useState<IClothingItem[]>([]);
     const [selectedCategory, setSelectedCategory] = useState<string>("All");
     const categories = Array.from(new Set(items.map(item => item.category)));
     useWardrobeLiveUpdate(setItems);
@@ -50,7 +51,7 @@ const MyClothes = () => {
                             selectedCategory === "All" || item.category === selectedCategory
                         )
                         .map((item) => (
-                            <ClothesBox key={item._id} {...item} status="green"/>
+                            <ClothesBox key={item._id} {...item}/>
                         ))}
                 </div>
             </div>

@@ -3,15 +3,15 @@ import {useEffect, useState} from "react";
 import ClothesBox from "../../components/ClothesBox/ClothesBox.tsx";
 import { Link } from "react-router-dom";
 import React from "react"
-import { ClothingItem } from "../../api/ClothingItemApi.tsx";
 import { getClothingItems } from "../../api/ClothingItemApi.tsx";
-import { OutfitBase } from "../../api/OutfitApi.tsx";
 import { getOutfits } from "../../api/OutfitApi.tsx";
 import { useWardrobeLiveUpdate } from "../../custom_hooks/wardrobeLiveUpdate.tsx";
+import { IClothingItem } from "../../interfaces/clothingItemInterface.tsx";
+import { IOutfit } from "../../interfaces/outfitInterface.tsx";
 
 const Home = () => {
-    const [clothingItems, setClothingItems] = useState<ClothingItem[]>([]);
-    const [recentOutfits, setRecentOutfits] = useState<OutfitBase[]>([]);
+    const [clothingItems, setClothingItems] = useState<IClothingItem[]>([]);
+    const [recentOutfits, setRecentOutfits] = useState<IOutfit[]>([]);
 
     // Custom hook to handle live updates from the wardrobe
     useWardrobeLiveUpdate(setClothingItems);

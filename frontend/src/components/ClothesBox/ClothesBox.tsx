@@ -1,10 +1,10 @@
-import { ClothingItem } from "../../api/ClothingItemApi";
+import { IClothingItem } from "../../interfaces/clothingItemInterface";
 import "./clothesBox.css";
 import React from "react";
 
 
 
-type ClothesBoxProps = Pick<ClothingItem, "title" | "category" | "inWardrobe" | "imagePath" | "fav">; 
+type ClothesBoxProps = Pick<IClothingItem, "title" | "category" | "inWardrobe" | "imagePath" | "fav">; 
 
 const ClothesBox: React.FC<ClothesBoxProps> = ({  title, category, inWardrobe, imagePath, fav }) => {
     return(

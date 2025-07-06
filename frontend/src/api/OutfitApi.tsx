@@ -1,23 +1,10 @@
+import { clothingCategories } from "../../../backend/src/constants/clothingCategories";
+import { IOutfit } from "../interfaces/outfitInterface";
+
 const baseUrl = "http://localhost:3000/api1/outfit";
-import { clothingCategories, ClothingCategory } from "../../../backend/src/constants/clothingCategories";
 
 
-//Creates fields to be added to interface
-type ClothingCategoryFields = {
-  //fields are optional for creating and updating outfits
-  [key in ClothingCategory]?: string[];
-};
-export interface OutfitBase {
-    _id: string;
-    name: string;
-    fav?: boolean;
-    outfitCategory: string;
-}
-
-//Combines categories from ClothingCategory with the fields that are not dynamically created
-type Outfit = OutfitBase & ClothingCategoryFields;
-
-export const getOutfits = async (): Promise<Outfit[]> => {
+export const getOutfits = async (): Promise<IOutfit[]> => {
 
     const response = await fetch(`${baseUrl}/getOutfits`, {
         method: "GET",
@@ -33,7 +20,7 @@ export const getOutfits = async (): Promise<Outfit[]> => {
 };
 
 
-export const createOutfit = async (outfitData: Omit<Outfit, "_id">): Promise<Outfit> => {        
+export const createOutfit = async (outfitData: Omit<IOutfit, "_id">): Promise<IOutfit> => {        
     const response = await fetch(`${baseUrl}/createOutfit`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -47,7 +34,7 @@ export const createOutfit = async (outfitData: Omit<Outfit, "_id">): Promise<Out
     }
 
     const result = await response.json();
-    return result.item as Outfit;
+    return result.item as IOutfit;
 };
 
 
