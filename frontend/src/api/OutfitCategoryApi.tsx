@@ -7,10 +7,7 @@ export interface OutfitCategory {
     description?: string,
 }
 
-export const createOutfitCategory = async (category: {
-    name: string,
-    description: string
-}) => {
+export const createOutfitCategory = async (category: { name: string; description: string }) => {
     const response = await fetch(`${baseUrl}/createOutfitCategory`, {
         method: "POST",
         headers: {
