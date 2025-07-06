@@ -130,3 +130,31 @@ export const deleteClothingItem = async (_id: string) => {
 
   return await response.json();
 };
+
+
+export const getItemById = async (_id: string):Promise<ClothingItem> => {
+  const response = await fetch(`${baseUrl}/${_id}`, {
+    method: "GET",
+    credentials: "include",
+  })
+
+  const contentType = response.headers.get("content-type");
+
+  if (!response.ok){
+
+    if (contentType && contentType.includes("application/json")) {
+
+      const errorData = await response.json();
+      throw new Error(errorData.error || `Getting Item failed with status ${response.status}`);
+
+    }else {
+        const text = await response.text();
+        throw new Error("Unexpected response: " + text);
+    }
+
+  }
+
+  let message =  await response.json();
+
+  return await message;
+}
