@@ -1,7 +1,7 @@
 import Navbar from '../components/navBar/Navbar.tsx';
 import {useEffect, useState} from "react";
 
-const baseUrl = "http://localhost:3000/api1/";
+const BASE_URL = "http://localhost:3000/api1/";
 
 
 
@@ -13,7 +13,7 @@ const Account = () => {
     useEffect(() => {
         const fetchUserData = async () => {
             try{
-                const response = await fetch(`${baseUrl}/auth/users/me`, {
+                const response = await fetch(`${BASE_URL}/auth/users/me`, {
                     method: "GET",
                     credentials: "include"
                 })
@@ -34,7 +34,7 @@ const Account = () => {
 
     const deleteAccount = async () => {
         try {
-            const response = await fetch(`${baseUrl}/users/me`, {
+            const response = await fetch(`${BASE_URL}/users/me`, {
                 method: "DELETE",
                 credentials: "include"
             });

@@ -10,7 +10,7 @@ import {ClothingCategory} from "../../../../backend/src/constants/clothingCatego
 import {getOutfitCategories} from "../../api/OutfitCategoryApi.tsx";
 import {useWardrobeLiveUpdate} from "../../custom_hooks/wardrobeLiveUpdate.tsx";
 import { IOutfitCategory } from "../../interfaces/OutfitCategoryInterface.tsx";
-import { IClothingItem } from "../../interfaces/clothingItemInterface.tsx";
+import { IClothingItem } from "../../interfaces/ClothingItemInterface.tsx";
 
 
 const CreateOutfit = () => {

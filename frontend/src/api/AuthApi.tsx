@@ -1,7 +1,7 @@
-const baseUrl = "http://localhost:3000/api1/auth";
+const BASE_URL = "http://localhost:3000/api1/auth";
 
 export const login = async (email: string, password: string) => {
-    const response = await fetch(`${baseUrl}/login`, {
+    const response = await fetch(`${BASE_URL}/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
@@ -16,7 +16,7 @@ export const login = async (email: string, password: string) => {
 }
 
 export const register = async (username: string, email: string, password: string) => {
-    const response = await fetch(`${baseUrl}/register`, {
+    const response = await fetch(`${BASE_URL}/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",

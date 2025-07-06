@@ -1,9 +1,9 @@
-import { IClothingItem } from "../interfaces/clothingItemInterface";
+import { IClothingItem } from "../interfaces/ClothingItemInterface";
 
-const baseUrl = "http://localhost:3000/api1/clothing-items";
+const BASE_URL = "http://localhost:3000/api1/clothing-items";
 
 export const getClothingItems = async (): Promise<IClothingItem[]> => {
-  const response = await fetch(`${baseUrl}/getClothingItems`, {
+  const response = await fetch(`${BASE_URL}/getClothingItems`, {
     method: "GET",
     credentials: "include",
   });
@@ -31,7 +31,7 @@ export const createClothingItem = async (item: {
   formData.append("color", item.color);
   formData.append("imagePath", item.image);
 
-  const response = await fetch(`${baseUrl}/createClothingItem`, {
+  const response = await fetch(`${BASE_URL}/createClothingItem`, {
     method: "POST",
     body: formData,
     credentials: "include",
@@ -70,7 +70,7 @@ export const updateClothingItem = async (
     }
   });
 
-  const response = await fetch(`${baseUrl}/${clothingId}`, {
+  const response = await fetch(`${BASE_URL}/${clothingId}`, {
     method: "PATCH",
     body: formData,
     credentials: "include",
@@ -84,7 +84,7 @@ export const updateClothingItem = async (
 };
 
 export const deleteClothingItem = async (_id: string) => {
-  const response = await fetch(`${baseUrl}/${_id}`, {
+  const response = await fetch(`${BASE_URL}/${_id}`, {
     method: "DELETE",
     credentials: "include",
   });
@@ -108,7 +108,7 @@ export const deleteClothingItem = async (_id: string) => {
 };
 
 export const getItemById = async (_id: string): Promise<IClothingItem> => {
-  const response = await fetch(`${baseUrl}/${_id}`, {
+  const response = await fetch(`${BASE_URL}/${_id}`, {
     method: "GET",
     credentials: "include",
   });

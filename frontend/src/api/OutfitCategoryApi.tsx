@@ -1,9 +1,9 @@
-const baseUrl = "http://localhost:3000/api1/outfit-category";
+const BASE_URL = "http://localhost:3000/api1/outfit-category";
 
 
 
 export const createOutfitCategory = async (category: { name: string; description: string }) => {
-    const response = await fetch(`${baseUrl}/createOutfitCategory`, {
+    const response = await fetch(`${BASE_URL}/createOutfitCategory`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
@@ -32,7 +32,7 @@ export const createOutfitCategory = async (category: { name: string; description
 
 export const getOutfitCategories = async () => {
     
-    const response = await fetch(`${baseUrl}/getOutfitCategories`, {
+    const response = await fetch(`${BASE_URL}/getOutfitCategories`, {
         method: "GET",
         credentials: "include",
     });
@@ -62,7 +62,7 @@ export const updateOutfitCategory = async (
         description: string
     }
 ) => {
-    const response = await fetch(`${baseUrl}/${outfitCategoryId}`, {
+    const response = await fetch(`${BASE_URL}/${outfitCategoryId}`, {
         method: "PATCH",
         headers: {
             "Content-Type": "application/json",
@@ -92,7 +92,7 @@ export const updateOutfitCategory = async (
 
 export const deleteOutfitCategory = async (outfitCategoryId: string) => {
 
-    const response = await fetch(`${baseUrl}/${outfitCategoryId}`, {
+    const response = await fetch(`${BASE_URL}/${outfitCategoryId}`, {
         method: "DELETE",
         credentials: "include",
     });

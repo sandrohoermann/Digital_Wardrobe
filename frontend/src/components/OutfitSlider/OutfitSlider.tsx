@@ -2,7 +2,7 @@ import React, {useState} from "react";
 import ClothesBox from "../ClothesBox/ClothesBox.tsx";
 import DeleteEditButton from "../DeleteEditButton/DeleteEditButton.tsx";
 import MyOutfits from "../../pages/MyWardrobe/MyOutfits.tsx";
-import { IClothingItem } from "../../interfaces/clothingItemInterface.tsx";
+import { IClothingItem } from "../../interfaces/ClothingItemInterface.tsx";
 
 
 type ClothesSliderProps = {

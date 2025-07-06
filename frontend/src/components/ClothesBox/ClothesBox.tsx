@@ -1,4 +1,4 @@
-import { IClothingItem } from "../../interfaces/clothingItemInterface";
+import { IClothingItem } from "../../interfaces/ClothingItemInterface";
 import "./clothesBox.css";
 import React from "react";
 

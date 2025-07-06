@@ -3,7 +3,7 @@ import {getClothingItems} from "../../api/ClothingItemApi.tsx";
 import {useWardrobeLiveUpdate} from "../../custom_hooks/wardrobeLiveUpdate.tsx";
 import ClothesBox from "../../components/ClothesBox/ClothesBox.tsx";
 import "./MyClothes.css";
-import { IClothingItem } from "../../interfaces/clothingItemInterface.tsx";
+import { IClothingItem } from "../../interfaces/ClothingItemInterface.tsx";
 
 const MyClothes = () => {
 
