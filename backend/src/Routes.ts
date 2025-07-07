@@ -7,7 +7,6 @@ import checkToken from "./middleware/authentication"
 
 const router = express.Router();
 
-//router.use("/users", userRouter)
 router.use("/clothing-items",checkToken, clothingRouter)
 router.use("/auth", authRouter)
 router.use('/outfit',checkToken ,outfitRouter)

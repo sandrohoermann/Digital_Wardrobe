@@ -14,7 +14,7 @@ import Account from "./pages/Account.tsx";
 import { WebSocketClient } from "./websocket/WebSocketClient.tsx";
 import SignUpView from "./pages/SignUpView.tsx";
 import CreateOutfitCategory from "./pages/CreateOutfitCategory.tsx"
-import './app.css';
+import './App.css';
 import React from "react";
 
 

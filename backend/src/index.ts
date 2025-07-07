@@ -1,7 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import mongoose from 'mongoose';
-import router from './Routes';
+import router from './routes';
 import logger from './logger/logger';
 import { createServer } from 'http';
 import { setupWebSocket } from './websocket/webSocketServer';
@@ -42,11 +42,6 @@ app.use(cors({
 
 app.use(API_VERSION, router);
 
-
-//frontend access on backend is usually denied for security reasons
-
-
-app.use(API_VERSION, router);
 
 swaggerDocs(app, port);
 

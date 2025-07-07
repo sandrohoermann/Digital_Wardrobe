@@ -1,4 +1,4 @@
-import { clothingCategories } from "../../../backend/src/constants/clothingCategories";
+import { CLOTHING_CATEGORIES } from "../../../backend/src/constants/clothingCategories";
 import { IOutfit, IOutfitOnlyId } from "../interfaces/OutfitInterface";
 
 const BASE_URL = "http://localhost:3000/api1/outfit";
@@ -17,7 +17,9 @@ export const getOutfits = async (): Promise<IOutfit[]> => {
   return await message;
 };
 
-export const createOutfit = async (outfitData: Omit<IOutfitOnlyId, "_id">): Promise<IOutfitOnlyId> => {
+export const createOutfit = async (
+  outfitData: Omit<IOutfitOnlyId, "_id">
+): Promise<IOutfitOnlyId> => {
   const response = await fetch(`${BASE_URL}/createOutfit`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -34,14 +36,17 @@ export const createOutfit = async (outfitData: Omit<IOutfitOnlyId, "_id">): Prom
   return result.item as IOutfitOnlyId;
 };
 
-export const updateOutfit = async ( outfitId: string, updateData: Record<string, any>): Promise<any> => {
+export const updateOutfit = async (
+  outfitId: string,
+  updateData: Record<string, any>
+): Promise<any> => {
   console.log("beginning of update");
   // Restrict updates to allowed Outfit fields
   const allowedUpdates = [
     "name",
     "fav",
     "outfitCategory",
-    ...clothingCategories,
+    ...CLOTHING_CATEGORIES,
   ];
   const updates = Object.keys(updateData);
 
@@ -55,7 +60,7 @@ export const updateOutfit = async ( outfitId: string, updateData: Record<string,
   }
 
   // Validate format of clothing category arrays
-  for (const category of clothingCategories) {
+  for (const category of CLOTHING_CATEGORIES) {
     if (updateData[category] && !Array.isArray(updateData[category])) {
       throw new Error(
         `Invalid data type for category ${category}. Must be string array.`
