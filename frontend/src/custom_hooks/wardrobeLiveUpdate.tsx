@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { IClothingItem } from "../interfaces/clothingItemInterface";
+import { IClothingItem } from "../interfaces/ClothingItemInterface";
 
 type SetClothingItems = React.Dispatch<React.SetStateAction<IClothingItem[]>>;
 
