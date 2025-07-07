@@ -8,8 +8,11 @@ import { IClothingItem } from "../../interfaces/ClothingItemInterface.tsx";
 import { IOutfitCategory } from "../../interfaces/OutfitCategoryInterface.tsx";
 import { getOutfits } from "../../api/OutfitApi.tsx";
 import { getOutfitCategories } from "../../api/OutfitCategoryApi.tsx";
+import { useWardrobeLiveUpdate } from "../../custom_hooks/wardrobeLiveUpdate.tsx";
 
 const BASE_URL = 'http://localhost:3000';
+
+// Interface for the display structure of an outfit
 interface IDisplayOutfit {
   id: string;
   name: string;
@@ -19,12 +22,13 @@ interface IDisplayOutfit {
 
 const MyOutfits: React.FC = () => {
   const [outfits, setOutfits] = useState<IOutfit[]>([]);
-  const [outfitCategories, setOutfitCategories] = useState<
-    Record<string, IOutfitCategory>
-  >({});
+  const [allClothingItems, setAllClothingItems] = useState<IClothingItem[]>([]);
+  const [outfitCategories, setOutfitCategories] = useState<IOutfitCategory[]>([]);
   const [displayOutfits, setDisplayOutfits] = useState<IDisplayOutfit[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
+  useWardrobeLiveUpdate(setAllClothingItems);
 
+   // Fetch outfits and categories from the backend
   useEffect(() => {
     const fetchAllData = async () => {
       try {
@@ -45,18 +49,26 @@ const MyOutfits: React.FC = () => {
     fetchAllData();
   }, []);
 
-  // Combine all data when everything is loaded
+  // When outfits are loaded or changed, extract all clothing items and prepare display data
   useEffect(() => {
-    if (
-      outfits.length > 0) {
-       const transformed = outfits.map((outfit) => {
+    if (outfits.length > 0) {
+       const allItems = outfits.map((outfit) =>
+          Object.values(outfit)
+            .filter(val => Array.isArray(val))
+            .flat()
+        )
+        .flat() as IClothingItem[];
+      setAllClothingItems(allItems);
+
+      const transformed = outfits.map((outfit) => {
         const clothingItems = Object.values(outfit)
-                .filter(val => Array.isArray(val))
-                .flat()
-                .map(item => ({
-                    ...item,
-                    imagePath: item.imagePath ? `${BASE_URL}/${item.imagePath}` : null
-                })) as IClothingItem[];
+          .filter(val => Array.isArray(val))
+          .flat()
+          .map(item => ({
+            ...item,
+            imagePath: item.imagePath ? `${BASE_URL}/${item.imagePath}` : "" //add prefix for imagePath
+          })) as IClothingItem[];
+
 
         return {
           id: outfit._id,
@@ -65,17 +77,43 @@ const MyOutfits: React.FC = () => {
           clothingItems,
         };
       });
-
       setDisplayOutfits(transformed);
     }
   }, [outfits]);
 
+  /*
+  Synchronize displayOutfits when clothing items are updated (by live update)
+  This ensures that each outfit always displays the latest clothing item data (e.g. inWardrobe status)
+  after a live update, by replacing each item in the outfit with the updated version from allClothingItems.
+  */
+  useEffect(() => {
+  if (allClothingItems.length > 0 && displayOutfits.length > 0) {
+    const updatedDisplayOutfits = displayOutfits.map(outfit => ({
+      ...outfit,
+      clothingItems: outfit.clothingItems.map(item => {
+        // Find the updated clothing item by ID, or use the original if not found
+        const updated = allClothingItems.find(updated => updated._id === item._id) || item;
+        // Ensure the image path is always prefixed with BASE_URL
+        return {
+          ...updated,
+          imagePath: updated.imagePath ? `${BASE_URL}/${updated.imagePath.replace(`${BASE_URL}/`, "")}` : ""
+        };
+      }),
+    }));
+    setDisplayOutfits(updatedDisplayOutfits);
+  }
+}, [allClothingItems]);
+
+  // Prepare the list of available categories for the filter dropdown
   const availableCategories = Object.values(outfitCategories);
+  // Filter outfits by the selected category
   const filteredOutfits =
     selectedCategory === "all"
       ? displayOutfits
       : displayOutfits.filter((outfit) => outfit.category === selectedCategory);
 
+
+  // Render the main content: either a message if no outfits, or the list of outfits
   const renderContent = () => {
     if (outfits.length === 0) {
       return (
