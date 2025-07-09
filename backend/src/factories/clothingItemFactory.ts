@@ -1,7 +1,7 @@
 import { BadRequestError } from '../exceptions/badRequestError';
 import logger from '../logger/logger';
 import ClothingItem, { IClothingItem } from '../model/ClothingItem';
-import { clothingCategories } from '../constants/clothingCategories';
+import { CLOTHING_CATEGORIES } from '../constants/clothingCategories';
 
 
 export const createClothingItemWithFactory = async (data: Partial<IClothingItem>) => { //Partial<ClothingItem, so the not required fields do not have to be filled
@@ -15,14 +15,14 @@ export const createClothingItemWithFactory = async (data: Partial<IClothingItem>
     };
 
     // Validation of required fields
-    
+
     if (!itemData.scannerId || !itemData.title || !itemData.imagePath || !itemData.category || !itemData.size || !itemData.color) {
         logger.error("Request is missing required fields");
         throw new BadRequestError("Missing required fields");
     };
 
     // Validate category (needs to be included in clothingCategories constant)
-    if (!clothingCategories.includes(itemData.category)) {
+    if (!CLOTHING_CATEGORIES.includes(itemData.category)) {
         logger.error(`Invalid category: ${itemData.category}`);
         throw new BadRequestError(`Invalid category: ${itemData.category}`);
     };

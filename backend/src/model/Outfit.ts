@@ -8,7 +8,7 @@
  */
 
 import mongoose, { Schema, Document, Types } from 'mongoose';
-import { clothingCategories, ClothingCategory } from '../constants/clothingCategories';
+import { CLOTHING_CATEGORIES, ClothingCategory } from '../constants/clothingCategories';
 
 
 /**
@@ -40,7 +40,7 @@ const outfitSchemaFields: Record<string, any> = {
 };
 
 // Add field for each clothingCategory in outfitSchemaFields
-clothingCategories.forEach((category) => {
+CLOTHING_CATEGORIES.forEach((category) => {
     outfitSchemaFields[category] = [{ type: Schema.Types.ObjectId, ref: 'ClothingItem', default: [] }];
 });
 
