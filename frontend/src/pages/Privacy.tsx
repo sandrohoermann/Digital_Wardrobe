@@ -1,5 +1,3 @@
-import {getClothingItems} from "../api/ClothingItemApi.tsx";
-import {Button,} from "@mui/material";
 import React from "react";
 import "./Privacy.css";
 
@@ -45,10 +43,7 @@ const Privacy = () => {
 
             <p>By using our app, you agree to this Privacy Policy.</p>
             <div>
-                <Button
-                    onClick={getClothingItems}>
-
-                </Button>
+                
                 <a href="/">Go to Home</a>
             </div>
         </div>

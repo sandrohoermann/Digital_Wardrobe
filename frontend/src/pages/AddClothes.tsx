@@ -3,7 +3,7 @@ import ComboxField from "../components/ComboxField/ComboxField.tsx";
 import TextBox from "../components/TextBox/TextBox.tsx";
 import { useState } from "react";
 import {
-  clothingCategories,
+  CLOTHING_CATEGORIES,
   ClothingCategory,
 } from "../../../backend/src/constants/clothingCategories.ts";
 import { createClothingItem } from "../api/ClothingItemApi.tsx";
@@ -55,7 +55,7 @@ const AddClothes = () => {
             <ComboxField
               value={category}
               onChange={(val) => setCategory(val as ClothingCategory)}
-              options={[...clothingCategories]}
+              options={[...CLOTHING_CATEGORIES]}
               placeholder="Select category"
             />
           </div>

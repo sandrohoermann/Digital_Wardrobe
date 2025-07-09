@@ -1,11 +1,11 @@
 import React, { useState } from "react";
 import ClothesBox from "../ClothesBox/ClothesBox.tsx";
 import "./ClothesSlider.css";
-import { ClothingItem } from "../../api/ClothingItemApi.tsx";
 import { ClothingCategory } from "../../../../backend/src/constants/clothingCategories.ts";
+import { IClothingItem } from "../../interfaces/ClothingItemInterface.tsx";
 
 type ClothesSliderProps = {
-  items: ClothingItem[];
+  items: IClothingItem[];
   category: ClothingCategory;
   onSelectItem: (category: ClothingCategory, itemId: string) => void;
   selectedItemIds?: string[];

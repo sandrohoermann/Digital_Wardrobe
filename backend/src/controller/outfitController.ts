@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import Outfit from "../model/Outfit";
 import logger from "../logger/logger";
-import { clothingCategories } from "../constants/clothingCategories";
+import { CLOTHING_CATEGORIES } from "../constants/clothingCategories";
 import mongoose from "mongoose";
 import { createOutfitWithFactory } from "../factories/outfitFactory";
 import { BadRequestError } from "../exceptions/badRequestError";
@@ -94,7 +94,7 @@ export const getOutfits = async (_: Request, res: Response) => {
 
         const outfits = await Outfit.find({})
             .populate('outfitCategory')
-            .populate([...clothingCategories]);
+            .populate([...CLOTHING_CATEGORIES]);
 
         logger.info("Returning all Outfits");
         res.status(200).json(outfits);
@@ -125,7 +125,7 @@ export const getOutfitById = async (req: Request, res: Response) => {
 
         const wantedOutfit = await Outfit.findById(outfitId)
             .populate('outfitCategory')
-            .populate([...clothingCategories]);
+            .populate([...CLOTHING_CATEGORIES]);
 
 
         if (!wantedOutfit) {
@@ -160,7 +160,7 @@ export const updateOutfit = async (req: Request, res: Response) => {
         }
 
         // Restrict updates to fields of Outfit interface properties and clothingCategories (Prohibit addition of new properties through updates)
-        const allowedUpdates = ["name", "fav", "outfitCategory", ...clothingCategories];
+        const allowedUpdates = ["name", "fav", "outfitCategory", ...CLOTHING_CATEGORIES];
         const updates = Object.keys(req.body);
 
         const validOperation = updates.every(field => allowedUpdates.includes(field));
@@ -187,7 +187,7 @@ export const updateOutfit = async (req: Request, res: Response) => {
         }
 
         // Validate clothingCategory arrays (top, bottom, etc.)
-        for (const category of clothingCategories) {
+        for (const category of CLOTHING_CATEGORIES) {
             if (req.body[category]) {
                 await validateClothingItemIds(req.body[category], category);
             }
@@ -198,7 +198,7 @@ export const updateOutfit = async (req: Request, res: Response) => {
             new: true,
             runValidators: true
         }).populate('outfitCategory')
-            .populate([...clothingCategories]);     // FLAG: when working on frontend, we should discuss if populating fields is needed or if returning only _id references suffices
+            .populate([...CLOTHING_CATEGORIES]);     // FLAG: when working on frontend, we should discuss if populating fields is needed or if returning only _id references suffices
 
         // Outfit with this ID not found in database
         if (!updatedOutfit) {

@@ -19,7 +19,6 @@ const Footer = () => {
                     <ul>
                         <li><Link to="/Home">Home</Link></li>
                         <li><Link to="/MyWardrobe">My Wardrobe</Link></li>
-                        <li><Link to="/AddClothes">Add Clothes</Link></li>
                         <li><Link to="/CreateOutfit">Create Outfit</Link></li>
                     </ul>
                 </div>
