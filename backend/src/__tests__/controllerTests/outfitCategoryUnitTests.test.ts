@@ -1,13 +1,11 @@
 /**
- * Jest unit tests for the Outfit Controller endpoints.
+ * Jest unit tests for the Outfit Category Controller endpoints.
  *
  * This file tests all main controller endpoints:
- * - createOutfit
- * - getOutfits
- * - getOutfitById
- * - updateOutfit
- * - deleteOutfit
- *
+ * - createOutfitCategory
+ * - getOutfitCategories
+ * - getOutfitCategoryById
+ * - updateOutfitCategory
  * Each test mocks Mongoose models and logger, and covers success and error scenarios.
  */
 import mongoose from 'mongoose';
@@ -20,7 +18,6 @@ import {
 import OutfitCategory from '../../model/OutfitCategory';
 import {createOutfitCategoryWithFactory} from '../../factories/outfitCategoryFactory';
 import {BadRequestError} from "../../exceptions/badRequestError";
-//import Outfit from '../../model/Outfit';
 
 
 jest.mock('../../model/OutfitCategory');
