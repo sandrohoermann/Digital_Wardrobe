@@ -95,59 +95,43 @@
  *           type: boolean
  *           example: false
  *         outfitCategory:
- *           type: string
- *           format: MongoDB ObjectId
- *           description: MongoDB ObjectId referencing an OutfitCategory
- *           example: "6831daaf0555f95357cc68a4"
+ *           description: Populated OutfitCategory object
+ *           $ref: '#/components/schemas/OutfitCategoryResponse'
  *         top:
  *           type: array
- *           description: Array of MongoDB ObjectIds referencing clothing items in the "top" category
+ *           description: Array of populated ClothingItem objects in the "top" category
  *           items:
- *             type: string
- *             format: ObjectId
- *           example: ["6831daaf0555f95357cc688f", "6831daae0555f95357cc684c"]
+ *             $ref: '#/components/schemas/ClothingItemResponse'
  *         bottom:
  *           type: array
- *           description: Array of MongoDB ObjectIds referencing clothing items in the "bottom" category
+ *           description: Array of populated ClothingItem objects in the "bottom" category
  *           items:
- *             type: string
- *             format: ObjectId
- *           example: ["6831daaf0555f95357cc6895"]
+ *             $ref: '#/components/schemas/ClothingItemResponse'
  *         onePiece:
  *           type: array
- *           description: Array of MongoDB ObjectIds referencing clothing items in the "onePiece" category
+ *           description: Array of populated ClothingItem objects in the "onePiece" category
  *           items:
- *             type: string
- *             format: ObjectId
- *           example: ["6831daaf0555f95357cc6886"]
+ *             $ref: '#/components/schemas/ClothingItemResponse'
  *         shoes:
  *           type: array
- *           description: Array of MongoDB ObjectIds referencing clothing items in the "shoes" category
+ *           description: Array of populated ClothingItem objects in the "shoes" category
  *           items:
- *             type: string
- *             format: ObjectId
- *           example: ["6831daaf0555f95357cc688c"]
+ *             $ref: '#/components/schemas/ClothingItemResponse'
  *         headwear:
  *           type: array
- *           description: Array of MongoDB ObjectIds referencing clothing items in the "headwear" category
+ *           description: Array of populated ClothingItem objects in the "headwear" category
  *           items:
- *             type: string
- *             format: ObjectId
- *           example: ["6831daaf0555f95357cc6883"]
+ *             $ref: '#/components/schemas/ClothingItemResponse'
  *         tights:
  *           type: array
- *           description: Array of MongoDB ObjectIds referencing clothing items in the "tights" category
+ *           description: Array of populated ClothingItem objects in the "tights" category
  *           items:
- *             type: string
- *             format: ObjectId
- *           example: ["6831daaf0555f95357cc6889"]
+ *             $ref: '#/components/schemas/ClothingItemResponse'
  *         accessories:
  *           type: array
- *           description: Array of MongoDB ObjectIds referencing clothing items in the "accessories" category
+ *           description: Array of populated ClothingItem objects in the "accessories" category
  *           items:
- *             type: string
- *             format: ObjectId
- *           example: ["6831daaf0555f95357cc6880", "6831daaf0555f95357cc6871"]
+ *             $ref: '#/components/schemas/ClothingItemResponse'
  * 
  *     OutfitUpdateRequest:
  *       type: object
