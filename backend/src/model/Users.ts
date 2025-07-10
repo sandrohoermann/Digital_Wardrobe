@@ -1,7 +1,8 @@
-import mongoose, { Schema, Document } from "mongoose";
+import mongoose, { Schema, Document, ObjectId } from "mongoose";
 
 // 1. Create an interface representing a document in MongoDB.
 export interface IUser extends Document {
+    _id: ObjectId;
     name: string;
     email: string;
     password: string;
@@ -18,11 +19,3 @@ const userSchema:Schema = new Schema<IUser>({
 const User = mongoose.model<IUser>('User', userSchema);
 
 export default User;
-/*
-const userSchema= new Schema({
-    name: {type: String, required: true},
-    firstLoginDate: {type: Date, required: true},
-    email: {type: String, required: true},
-    password:{type: String, required: true}
-
-})*/
