@@ -7,7 +7,7 @@ import { CLOTHING_CATEGORIES, ClothingCategory } from '../constants/clothingCate
 export interface IClothingItem extends Document {
   _id: ObjectId;  // will be automatically assigned to each Object in MongoDB and does not require user input
   scannerId: string;
-  title: string;
+  name: string;
   imagePath: string;
   inWardrobe: boolean;
   category: ClothingCategory;
@@ -19,7 +19,7 @@ export interface IClothingItem extends Document {
 
 const clothingItemSchema = new Schema({
   scannerId: { type: String, required: true },
-  title: { type: String, required: true },
+  name: { type: String, required: true },
   imagePath: { type: String, required: true },
   inWardrobe: { type: Boolean, default: true },
   category: {

@@ -167,7 +167,7 @@ clothingRouter.get("/:clothingId", getClothingItemById);
  *               properties:
  *                 message:
  *                   type: string
- *                   example: "Clothing item with id: 6834659e918fb69d6ce7b1e2 and title: jeans_001 deleted successfully"
+ *                   example: "Clothing item with id: 6834659e918fb69d6ce7b1e2 and name: jeans_001 deleted successfully"
  *       400:
  *         description: Invalid clothingId or ClothingItem is still used in an outfit
  *       404:

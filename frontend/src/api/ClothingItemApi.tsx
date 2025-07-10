@@ -15,7 +15,7 @@ export const getClothingItems = async (): Promise<IClothingItem[]> => {
 };
 
 export const createClothingItem = async (item: {
-  title: string;
+  name: string;
   scannerId: string;
   category: string;
   size: string;
@@ -24,7 +24,7 @@ export const createClothingItem = async (item: {
 }): Promise<IClothingItem> => {
   const formData = new FormData();
 
-  formData.append("title", item.title);
+  formData.append("name", item.name);
   formData.append("scannerId", item.scannerId);
   formData.append("category", item.category);
   formData.append("size", item.size);

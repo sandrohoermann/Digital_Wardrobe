@@ -5,13 +5,13 @@
  *     ClothingItemRequest:
  *       type: object
  *       required:
- *         - title
+ *         - name
  *         - imagePath
  *         - category
  *         - size
  *         - color
  *       properties:
- *         title:
+ *         name:
  *           type: string
  *           example: "jeans_001"
  *         imagePath:
@@ -42,7 +42,7 @@
  *       type: object
  *       required:
  *         - _id
- *         - title
+ *         - name
  *         - imagePath
  *         - inWardrobe
  *         - category
@@ -55,7 +55,7 @@
  *           type: string
  *           description: Unique identifier for the clothing item (MongoDB ObjectId)
  *           example: "6831daae0555f95357cc684f"
- *         title:
+ *         name:
  *           type: string
  *           example: "jeans_001"
  *         imagePath:
@@ -86,7 +86,7 @@
  *       type: object
  *       description: Any updateable fields for a ClothingItem.
  *       properties:
- *         title:
+ *         name:
  *           type: string
  *           example: "jeans_001"
  *         imagePath:

@@ -16,7 +16,7 @@ export const createClothingItemWithFactory = async (data: Partial<IClothingItem>
 
     // Validation of required fields
 
-    if (!itemData.scannerId || !itemData.title || !itemData.imagePath || !itemData.category || !itemData.size || !itemData.color) {
+    if (!itemData.scannerId || !itemData.name || !itemData.imagePath || !itemData.category || !itemData.size || !itemData.color) {
         logger.error("Request is missing required fields");
         throw new BadRequestError("Missing required fields");
     };
@@ -30,6 +30,6 @@ export const createClothingItemWithFactory = async (data: Partial<IClothingItem>
     // Create and save new clothingItem document
     const newItem = new ClothingItem(itemData);
     await newItem.save();
-    logger.info(`New ClothingItem ${newItem.title} successfully created`)
+    logger.info(`New ClothingItem ${newItem.name} successfully created`)
     return newItem;
 };
