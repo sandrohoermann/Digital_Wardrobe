@@ -12,7 +12,7 @@
  */
 import { createOutfit, getOutfits, updateOutfit, getOutfitById, deleteOutfit } from '../../controller/outfitController';
 import * as outfitFactory from '../../factories/outfitFactory';
-import { clothingCategories } from '../../constants/clothingCategories';
+import { CLOTHING_CATEGORIES } from '../../constants/clothingCategories';
 import { Types } from 'mongoose';
 import type { IOutfit } from '../../model/Outfit';
 import Outfit from '../../model/Outfit';
@@ -46,7 +46,7 @@ function buildMockOutfit(): Partial<IOutfit> & { [key: string]: any } {
         outfitCategory: new Types.ObjectId(),
     };
     // Add all clothing categories as empty arrays
-    clothingCategories.forEach(category => {
+    CLOTHING_CATEGORIES.forEach(category => {
         mockOutfit[category] = [];
     });
     return mockOutfit;
@@ -144,14 +144,14 @@ describe('Outfit Controller', () => {
                     name: 'Outfit 1',
                     fav: false,
                     outfitCategory: new Types.ObjectId(),
-                    ...Object.fromEntries(clothingCategories.map(category => [category, [new Types.ObjectId()]]))
+                    ...Object.fromEntries(CLOTHING_CATEGORIES.map(category => [category, [new Types.ObjectId()]]))
                 },
                 {
                     _id: new Types.ObjectId(),
                     name: 'Outfit 2',
                     fav: true,
                     outfitCategory: new Types.ObjectId(),
-                    ...Object.fromEntries(clothingCategories.map(category => [category, []]))
+                    ...Object.fromEntries(CLOTHING_CATEGORIES.map(category => [category, []]))
                 }
             ];
             req = {}; // getOutfits does not use req
@@ -176,7 +176,7 @@ describe('Outfit Controller', () => {
 
             expect(Outfit.find).toHaveBeenCalledWith({});
             expect(populateCategoryMock).toHaveBeenCalledWith('outfitCategory');
-            expect(populateClothingMock).toHaveBeenCalledWith([...clothingCategories]);
+            expect(populateClothingMock).toHaveBeenCalledWith([...CLOTHING_CATEGORIES]);
             expect(res.status).toHaveBeenCalledWith(200);
             expect(res.json).toHaveBeenCalledWith(mockOutfits);
         });
@@ -208,7 +208,7 @@ describe('Outfit Controller', () => {
                 fav: false,
                 outfitCategory: new Types.ObjectId(),
             };
-            clothingCategories.forEach(category => {
+            CLOTHING_CATEGORIES.forEach(category => {
                 mockOutfit[category] = [];
             });
             mockUpdatedOutfit = { ...mockOutfit, name: 'Updated Outfit' };
@@ -239,7 +239,7 @@ describe('Outfit Controller', () => {
 
             expect(Outfit.findByIdAndUpdate).toHaveBeenCalled();
             expect(populateCategoryMock).toHaveBeenCalledWith('outfitCategory');
-            expect(populateClothingMock).toHaveBeenCalledWith([...clothingCategories]);
+            expect(populateClothingMock).toHaveBeenCalledWith([...CLOTHING_CATEGORIES]);
             expect(res.status).toHaveBeenCalledWith(200);
             expect(res.json).toHaveBeenCalledWith({ updatedOutfit: mockUpdatedOutfit });
         });
@@ -350,7 +350,7 @@ describe('Outfit Controller', () => {
 
             expect(Outfit.findById).toHaveBeenCalledWith(mockOutfit._id.toString());
             expect(populateCategoryMock).toHaveBeenCalledWith('outfitCategory');
-            expect(populateClothingMock).toHaveBeenCalledWith([...clothingCategories]);
+            expect(populateClothingMock).toHaveBeenCalledWith([...CLOTHING_CATEGORIES]);
             expect(res.status).toHaveBeenCalledWith(200);
             expect(res.json).toHaveBeenCalledWith(mockOutfit);
         });
