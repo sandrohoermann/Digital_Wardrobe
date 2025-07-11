@@ -7,6 +7,18 @@ import * as multerDelete from "../../utils/multerDelete";
 import { createClothingItemWithFactory } from "../../factories/clothingItemFactory";
 import { BadRequestError } from "../../exceptions/badRequestError";
 
+// Mock multer before any imports that use it
+jest.mock('multer', () => {
+    const multerMock: any = jest.fn(() => ({
+        single: jest.fn().mockReturnValue(jest.fn())
+    }));
+    multerMock.diskStorage = jest.fn().mockReturnValue({});
+    return {
+        __esModule: true,
+        default: multerMock
+    };
+});
+
 jest.mock("../../model/ClothingItem");
 jest.mock("../../model/Outfit");
 jest.mock("../../factories/clothingItemFactory");
@@ -40,11 +52,11 @@ describe("Clothing Controller", () => {
 
         it("should create clothing item successfully", async () => {
             const req: any = {
-                body: { title: "T-Shirt", category: "tops" },
+                body: { name: "T-Shirt", category: "top" },
                 file: { filename: "image.jpg" }
             };
             const res = mockResponse();
-            const createdItem = { id: "1", title: "T-Shirt" };
+            const createdItem = { id: "1", name: "T-Shirt" };
 
             (multerUtils.uploadImage as jest.Mock).mockImplementation((_req, _res, cb) => cb(null));
             (createClothingItemWithFactory as jest.Mock).mockResolvedValue(createdItem);
@@ -74,7 +86,10 @@ describe("Clothing Controller", () => {
                 protocol: "http",
                 get: jest.fn().mockReturnValue("localhost:3000")
             };
-            const items = [{ toObject: () => ({ imagePath: "uploads/img1.jpg" }) }];
+            const items = [{ 
+                imagePath: "uploads/img1.jpg",
+                toObject: () => ({ imagePath: "uploads/img1.jpg" }) 
+            }];
 
             (ClothingItem.find as jest.Mock).mockResolvedValue(items);
 
@@ -128,13 +143,18 @@ describe("Clothing Controller", () => {
             const id = new mongoose.Types.ObjectId().toString();
             const req: any = {
                 params: { clothingId: id },
-                body: { title: "Updated", category: "tops" },
+                body: { name: "Updated", category: "top" },
                 file: undefined
             };
             const res = mockResponse();
 
             (mongoose.isValidObjectId as any) = jest.fn().mockReturnValue(true);
-            (multerUtils.uploadImage as jest.Mock).mockImplementation((_req, _res, cb) => cb(null));
+            
+            // Mock uploadImage to immediately call the callback with no error
+            (multerUtils.uploadImage as jest.Mock).mockImplementation((_req, _res, cb) => {
+                // Call callback immediately to simulate successful upload
+                setImmediate(() => cb(null));
+            });
 
             const updatedItem = {
                 ...req.body,
@@ -144,6 +164,10 @@ describe("Clothing Controller", () => {
             (ClothingItem.findByIdAndUpdate as jest.Mock).mockResolvedValue(updatedItem);
 
             await updateClothingItem(req, res);
+            
+            // Wait a bit for the callback to be processed
+            await new Promise(resolve => setImmediate(resolve));
+            
             expect(res.status).toHaveBeenCalledWith(200);
         });
     });
@@ -166,7 +190,7 @@ describe("Clothing Controller", () => {
             const req: any = { params: { clothingId: id } };
             const res = mockResponse();
 
-            const itemToDelete = { title: "Deleted", imagePath: "uploads/file.jpg" };
+            const itemToDelete = { name: "Deleted", imagePath: "uploads/file.jpg" };
 
             (mongoose.isValidObjectId as any) = jest.fn().mockReturnValue(true);
             (Outfit.exists as jest.Mock).mockResolvedValue(null);
