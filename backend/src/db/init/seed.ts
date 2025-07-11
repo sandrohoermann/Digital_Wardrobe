@@ -34,7 +34,7 @@ async function seedDatabase() {
 
     await mongoose.connect(mongoUrl)
 
-    await seedCollection(ClothingItem, clothingItemSeedData, 'title');
+    await seedCollection(ClothingItem, clothingItemSeedData, 'name');
     await seedCollection(OutfitCategory, outfitCategorySeedData, 'name');
     await seedCollection(Outfit, outfitSeedData, 'name');
 

@@ -1,12 +1,13 @@
 /**
  * Defines the OutfitCategory model for MongoDB using mongoose.
  */
-import mongoose, { Schema, Document } from 'mongoose';
+import mongoose, { Schema, Document, ObjectId } from 'mongoose';
 
 export interface IOutfitCategory extends Document{
-    name: string,
-    dateCreated: Date,
-    description?: string,
+    _id: ObjectId;
+    name: string;
+    dateCreated: Date;
+    description?: string;
 }
 
 const outfitCategorySchema = new Schema({

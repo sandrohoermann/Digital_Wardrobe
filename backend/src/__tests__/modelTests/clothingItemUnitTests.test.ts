@@ -24,7 +24,7 @@ describe('ClothingItem Model Unit Tests', () => {
         const mockItem = {
             validate: mockValidate,
             scannerId: '123ABC',
-            title: 'Black T-Shirt',
+            name: 'Black T-Shirt',
             imagePath: '/images/black-tshirt.jpg',
             inWardrobe: true,
             category: 'tops',
@@ -40,7 +40,7 @@ describe('ClothingItem Model Unit Tests', () => {
         // Create a new ClothingItem with valid data
         const item = new ClothingItemModel({
             scannerId: '123ABC',
-            title: 'Black T-Shirt',
+            name: 'Black T-Shirt',
             imagePath: '/images/black-tshirt.jpg',
             inWardrobe: true,
             category: 'tops',
@@ -63,7 +63,7 @@ describe('ClothingItem Model Unit Tests', () => {
         // Mock the findOne method to simulate finding an item in database
         const mockFindOne = jest.fn().mockResolvedValue({
             scannerId: '456DEF',
-            title: 'Blue Jeans',
+            name: 'Blue Jeans',
             imagePath: '/images/blue-jeans.jpg',
             inWardrobe: false,
             category: 'bottoms',
@@ -76,7 +76,7 @@ describe('ClothingItem Model Unit Tests', () => {
         const mockItem = {
             save: mockSave,
             scannerId: '456DEF',
-            title: 'Blue Jeans',
+            name: 'Blue Jeans',
             imagePath: '/images/blue-jeans.jpg',
             inWardrobe: false,
             category: 'bottoms',
@@ -93,7 +93,7 @@ describe('ClothingItem Model Unit Tests', () => {
         // Create and save the item
         const item = new ClothingItemModel({
             scannerId: '456DEF',
-            title: 'Blue Jeans',
+            name: 'Blue Jeans',
             imagePath: '/images/blue-jeans.jpg',
             inWardrobe: false,
             category: 'bottoms',
@@ -109,7 +109,7 @@ describe('ClothingItem Model Unit Tests', () => {
         // Verify that the item can be retrieved with correct data
         const found = await ClothingItemModel.findOne({ scannerId: '456DEF' });
         expect(found).not.toBeNull();
-        expect(found?.title).toBe('Blue Jeans');
+        expect(found?.name).toBe('Blue Jeans');
     });
 
     it('should fail validation if required fields are missing', async () => {
@@ -119,7 +119,7 @@ describe('ClothingItem Model Unit Tests', () => {
         const mockValidate = jest.fn().mockRejectedValue(new Error('Validation failed'));
         const mockItem = {
             validate: mockValidate,
-            title: 'Incomplete Item',
+            name: 'Incomplete Item',
             imagePath: '/img.jpg',
             // Missing required fields like scannerId, inWardrobe, category, etc.
         };
@@ -128,7 +128,7 @@ describe('ClothingItem Model Unit Tests', () => {
 
         // Create an item with missing required fields
         const item = new ClothingItemModel({
-            title: 'Incomplete Item',
+            name: 'Incomplete Item',
             imagePath: '/img.jpg',
         });
 
@@ -143,7 +143,7 @@ describe('ClothingItem Model Unit Tests', () => {
         const mockItem = {
             save: mockSave,
             scannerId: '789GHI',
-            title: 'Red Jacket',
+            name: 'Red Jacket',
             imagePath: '/images/red-jacket.jpg',
             inWardrobe: true,
             category: 'jackets',
@@ -158,7 +158,7 @@ describe('ClothingItem Model Unit Tests', () => {
         // Create an item without specifying the "fav" field
         const item = new ClothingItemModel({
             scannerId: '789GHI',
-            title: 'Red Jacket',
+            name: 'Red Jacket',
             imagePath: '/images/red-jacket.jpg',
             inWardrobe: true,
             category: 'jackets',
@@ -181,7 +181,7 @@ describe('ClothingItem Model Unit Tests', () => {
         const mockItem = {
             validate: mockValidate,
             scannerId: '999XYZ',
-            title: 'Sneakers',
+            name: 'Sneakers',
             imagePath: '/images/sneakers.jpg',
             inWardrobe: true,
             category: 'shoes',
@@ -196,7 +196,7 @@ describe('ClothingItem Model Unit Tests', () => {
         // Create an item with invalid numWear type
         const item = new ClothingItemModel({
             scannerId: '999XYZ',
-            title: 'Sneakers',
+            name: 'Sneakers',
             imagePath: '/images/sneakers.jpg',
             inWardrobe: true,
             category: 'shoes',

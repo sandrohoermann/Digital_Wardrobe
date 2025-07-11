@@ -14,7 +14,7 @@ const AddClothes = () => {
   const [category, setCategory] = useState<ClothingCategory | "">("");
   const [size, setSize] = useState("");
   const [color, setColor] = useState("");
-  const [title, setTitle] = useState("");
+  const [name, setName] = useState("");
   const [image, setImage] = useState<File | null>(null);
 
   const { barcode } = useParams();
@@ -47,8 +47,8 @@ const AddClothes = () => {
         <div className="space-holder"></div>
         <div className="clothes-selection-buttons">
           <div className="add-clothes-title">
-            <p>Title</p>
-            <TextBox value={title} onChange={setTitle} />
+            <p>Name</p>
+            <TextBox value={name} onChange={setName} />
           </div>
           <div className="clothing-categories">
             <p>Clothing category</p>
@@ -88,7 +88,7 @@ const AddClothes = () => {
 
                 try {
                   await createClothingItem({
-                    title,
+                    name,
                     scannerId: barcode || "",
                     category,
                     size,

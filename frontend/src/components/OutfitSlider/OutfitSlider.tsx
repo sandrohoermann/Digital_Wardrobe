@@ -50,7 +50,7 @@ const OutfitSlider: React.FC<ClothesSliderProps> = ({items,}) => {
                     <div className="slider-item" key={item._id}>
 
                         <ClothesBox
-                            title={item.title}
+                            name={item.name}
                             category={item.category}
                             inWardrobe={item.inWardrobe}
                             imagePath={item.imagePath}

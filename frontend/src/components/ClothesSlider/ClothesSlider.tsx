@@ -56,7 +56,7 @@ const ClothesSlider: React.FC<ClothesSliderProps> = ({
               onClick={() => onSelectItem(category, item._id)}
             >
               <ClothesBox
-                title={item.title}
+                name={item.name}
                 category={item.category}
                 inWardrobe={item.inWardrobe}
                 fav={item.fav}
