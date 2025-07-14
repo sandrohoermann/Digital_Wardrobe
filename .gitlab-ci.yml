@@ -1,0 +1,36 @@
+image: node:22
+
+cache:
+  key: ${CI_COMMIT_REF_SLUG}
+  paths:
+    - node_modules/
+
+stages:
+  - install
+  - build
+  - test
+
+install-deps:
+  stage: install
+  script:
+    - cd backend
+    - npm ci
+
+build-backend:
+  stage: build
+  script:
+    - cd backend
+    - npm run build
+
+test-backend:
+  stage: test
+  script:
+    - cd backend
+    - npm test
+  artifacts:
+    when: always
+    reports:
+      junit: backend/junit.xml
+    paths:
+      - backend/coverage/
+      - backend/junit.xml
