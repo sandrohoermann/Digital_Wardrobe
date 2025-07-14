@@ -27,5 +27,5 @@ test-backend:
     reports:
       junit: backend/junit.xml
     paths:
-      - backend/coverage/
-      - backend/junit.xml
+      - coverage/
+      - junit.xml
