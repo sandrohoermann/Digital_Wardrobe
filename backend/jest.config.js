@@ -16,5 +16,15 @@ module.exports = {
   collectCoverageFrom: [
     "src/**/*.ts",
     "!src/**/*.d.ts",
+  ],
+  reporters: [
+    "default",
+    [
+      "jest-junit",
+      {
+        outputDirectory: "backend",
+        outputName: "junit.xml"
+      }
+    ]
   ]
 };
