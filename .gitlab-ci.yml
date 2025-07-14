@@ -6,15 +6,8 @@ cache:
     - node_modules/
 
 stages:
-  - install
   - build
   - test
-
-install-deps:
-  stage: install
-  script:
-    - cd backend
-    - npm ci
 
 build-backend:
   stage: build
@@ -27,6 +20,7 @@ test-backend:
   stage: test
   script:
     - cd backend
+    - npm ci
     - npm test
   artifacts:
     when: always
