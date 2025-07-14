@@ -21,7 +21,10 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
-    "noUncheckedSideEffectImports": true
+    "noUncheckedSideEffectImports": true,
+  
+    /* Jest types for unit tests */
+    "types": ["jest", "node"]
   },
   "include": ["**/*", "src/mock_scanner", "src/constants/clothingCategories.ts"], // Include all backend source files
   "exclude": ["node_modules"] // Exclude dependencies
