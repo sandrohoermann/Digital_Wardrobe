@@ -2,6 +2,11 @@
 module.exports = {
   preset: "ts-jest",
   testEnvironment: "node",
+  globals: {
+    "ts-jest": {
+      tsconfig: "tsconfig.node.json"
+    }
+  },
   maxWorkers: 1,
   forceExit: true,
   clearMocks: true,
