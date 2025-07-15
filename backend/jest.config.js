@@ -27,7 +27,7 @@ module.exports = {
     [
       "jest-junit",
       {
-        outputDirectory: "backend",
+        outputDirectory: ".",
         outputName: "junit.xml"
       }
     ]
