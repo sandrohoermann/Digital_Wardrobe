@@ -40,8 +40,8 @@ In order to make testing the functionality of the hardware easier, we decided to
 ### Using the actual Hardware
 
 In order to be able to test the Hardware from anywhere, we decided to use the ZeroTier VPN. For the Hardware to be able to connect to the backend, a profile within the ZeroTier to the network. If you want to try it this way,
-* Please download [Zerotier](https://www.zerotier.com/download/) on the Pi and connect to the Network with the ID ```db64858fed15466a````.
-* Please download [Zerotier](https://www.zerotier.com/download/) on the computer you are running your backend on and connect to the Network with the ID ```db64858fed15466a````.
+* Please download [Zerotier](https://www.zerotier.com/download/) on the Pi and connect to the Network with the ID ```db64858fed15466a```.
+* Please download [Zerotier](https://www.zerotier.com/download/) on the computer you are running your backend on and connect to the Network with the ID ```db64858fed15466a```.
 * Then, write a mail to vs118@hdm-stuttgart.de in order to be unlocked as a network member.
 
 You will then receive a mail with your dedicated IP address which you need to insert into /hardware/scannerClient.py, line 37.
