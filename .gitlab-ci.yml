@@ -3,7 +3,7 @@ image: node:22
 cache:
   key: ${CI_COMMIT_REF_SLUG}
   paths:
-    - node_modules/
+    - backend/node_modules/
 
 stages:
   - build
@@ -27,5 +27,5 @@ test-backend:
     reports:
       junit: backend/junit.xml
     paths:
-      - coverage/
-      - junit.xml
+      - backend/coverage/
+      - backend/junit.xml
