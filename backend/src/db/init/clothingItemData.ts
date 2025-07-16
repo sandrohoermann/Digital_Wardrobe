@@ -1,3 +1,10 @@
+/**
+ * @file
+ * Contains seed data for the OutfitCategory collection.
+ * Each object represents an outfit category with a unique ObjectId, name, description, and creation date.
+ * Used for populating the database with initial outfit categories.
+ */
+
 import { Types } from "mongoose";
 
 export const clothingItemSeedData = [

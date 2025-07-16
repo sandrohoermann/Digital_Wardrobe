@@ -1,3 +1,10 @@
+/**
+ * @file
+ * Contains seed data for the Outfit collection.
+ * Each object represents an outfit with references to clothing item and outfit category IDs.
+ * Used for populating the database with initial outfit examples.
+ */
+
 export const outfitSeedData = [
     {
         name: "Casual Layers",
