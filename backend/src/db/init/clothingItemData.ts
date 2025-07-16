@@ -1,3 +1,9 @@
+/**
+ * @file
+ * Contains seed data for the ClothingItem collection.
+ * Each object represents a clothing item with a unique ObjectId, scannerId, name, image path, and other attributes.
+ * Used for populating the database with initial clothing items.
+ */
 import { Types } from "mongoose";
 
 export const clothingItemSeedData = [

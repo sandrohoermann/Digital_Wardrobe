@@ -1,6 +1,14 @@
+/**
+ * @file
+ * Defines the User model for MongoDB using mongoose.
+ * This model represents a user.
+ */
 import mongoose, { Schema, Document, ObjectId } from "mongoose";
 
-// 1. Create an interface representing a document in MongoDB.
+/**
+ * Interface for a User document.
+ * Extends mongoose.Document for type safety.
+ */
 export interface IUser extends Document {
     _id: ObjectId;
     name: string;
@@ -8,14 +16,16 @@ export interface IUser extends Document {
     password: string;
 }
 
-// 2. Create a Schema corresponding to the document interface.
+/**
+ * Mongoose schema for User.
+ */
 const userSchema:Schema = new Schema<IUser>({
     name: { type: String, required: true },
     email: { type: String, required: true, unique: true },
     password: { type: String, required: true}
 });
 
-//3. Create a Model from our Schema
+// Create a Model from our Schema
 const User = mongoose.model<IUser>('User', userSchema);
 
 export default User;
