@@ -18,6 +18,8 @@
  * 3. Enter '2' to send a clothing item ID from the database. 
  * 4. Enter '3' to close the client.
  * 5. Enter any other input to send it to the server.
+ * 
+ * Please note, that the dependencies 'ws', 'readline', and 'mongoose' must be installed.
  **/
 
 import { WebSocket } from 'ws';
@@ -59,6 +61,7 @@ rl.on('line', async (line) => {
 
   } else if (input === '2') {
     try {
+      // find a clothing item in the database and send its scannerId
       const item = await ClothingItem.findOne({});
       if (item) {
         logger.info(`sending clothingItem-ID: ${item.scannerId}`);
