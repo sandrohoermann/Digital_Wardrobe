@@ -1,14 +1,5 @@
 import express from "express";
-//import mongoose, {Types} from "mongoose";
-//import multer from "multer";
-//import path from "path";
-//import { v4 as uuidv4 } from "uuid";
-//import fs from "fs";
-
 import { createClothingItem, deleteClothingItem, getClothingItems, updateClothingItem, getClothingItemById } from "../controller/clothingController"
-
-
-
 
 
 const clothingRouter = express.Router();

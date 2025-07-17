@@ -1,5 +1,5 @@
 /**
- * Authentication Controller
+ * @file Authentication Controller
  * 
  * This module handles user authentication operations including:
  * - User registration with validation and security checks
