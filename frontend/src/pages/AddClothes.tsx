@@ -3,7 +3,7 @@ import ComboxField from "../components/ComboxField/ComboxField.tsx";
 import TextBox from "../components/TextBox/TextBox.tsx";
 import { useState } from "react";
 import {
-  clothingCategories,
+  CLOTHING_CATEGORIES,
   ClothingCategory,
 } from "../../../backend/src/constants/clothingCategories.ts";
 import { createClothingItem } from "../api/ClothingItemApi.tsx";
@@ -14,7 +14,7 @@ const AddClothes = () => {
   const [category, setCategory] = useState<ClothingCategory | "">("");
   const [size, setSize] = useState("");
   const [color, setColor] = useState("");
-  const [title, setTitle] = useState("");
+  const [name, setName] = useState("");
   const [image, setImage] = useState<File | null>(null);
 
   const { barcode } = useParams();
@@ -47,15 +47,15 @@ const AddClothes = () => {
         <div className="space-holder"></div>
         <div className="clothes-selection-buttons">
           <div className="add-clothes-title">
-            <p>Title</p>
-            <TextBox value={title} onChange={setTitle} />
+            <p>Name</p>
+            <TextBox value={name} onChange={setName} />
           </div>
           <div className="clothing-categories">
             <p>Clothing category</p>
             <ComboxField
               value={category}
               onChange={(val) => setCategory(val as ClothingCategory)}
-              options={[...clothingCategories]}
+              options={[...CLOTHING_CATEGORIES]}
               placeholder="Select category"
             />
           </div>
@@ -88,7 +88,7 @@ const AddClothes = () => {
 
                 try {
                   await createClothingItem({
-                    title,
+                    name,
                     scannerId: barcode || "",
                     category,
                     size,

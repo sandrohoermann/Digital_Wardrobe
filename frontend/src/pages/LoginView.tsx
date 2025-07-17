@@ -67,7 +67,7 @@ const Login = () => {
             </div>
             <div className="submit-container">
                 <a href="/sign-up">Don't have an account yet? Click here</a>
-                <div className="submit" onClick={handleSubmit}>Submit</div>
+                <div className="submit-login" onClick={handleSubmit}>Submit</div>
             </div>
         </div>
     );

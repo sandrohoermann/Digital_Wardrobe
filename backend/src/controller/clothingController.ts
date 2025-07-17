@@ -3,7 +3,7 @@ import ClothingItem from "../model/ClothingItem";
 import logger from "../logger/logger";
 import mongoose from "mongoose";
 import { createClothingItemWithFactory } from "../factories/clothingItemFactory";
-import { clothingCategories } from "../constants/clothingCategories";
+import { CLOTHING_CATEGORIES } from "../constants/clothingCategories";
 import Outfit from "../model/Outfit";
 import { uploadImage } from "../utils/multerUploads";
 import { BadRequestError } from "../exceptions/badRequestError";
@@ -100,7 +100,7 @@ export const updateClothingItem = async (req: Request, res: Response) => {
             }
 
             // Restrict updates to fields of ClothingItem interface properties
-            const allowedUpdates = ["title", "imagePath", "inWardrobe", "category", "numWear", "size", "color", "fav"];
+            const allowedUpdates = ["name", "imagePath", "inWardrobe", "category", "numWear", "size", "color", "fav"];
             const updates = Object.keys(req.body);
 
 
@@ -113,7 +113,7 @@ export const updateClothingItem = async (req: Request, res: Response) => {
             }
 
             // Validate category
-            if (req.body.category && !clothingCategories.includes(req.body.category)) {
+            if (req.body.category && !CLOTHING_CATEGORIES.includes(req.body.category)) {
                 logger.error(`Invalid category: ${req.body.category}`);
                 res.status(400).json({ error: `Invalid category: ${req.body.category}` });
                 return;
@@ -180,7 +180,7 @@ export const getClothingItemById = async (req: Request, res: Response) => {
             return;
         }
 
-        logger.info(`Returning ClothingItem ${wantedItem.title}`);
+        logger.info(`Returning ClothingItem ${wantedItem.name}`);
         res.status(200).json(wantedItem);
 
     } catch (error) {
@@ -204,7 +204,7 @@ export const deleteClothingItem = async (req: Request, res: Response) => {
         // Check if Outfits in database are still using this ClothingItem
         const isItemUsed = await Outfit.exists({
             //$or checks if clothingId exists in at least one of the categories
-            $or: clothingCategories.map((category) => ({ //map creates list of conditions [{ tops: itemId }, { shoes: itemId }, ...]
+            $or: CLOTHING_CATEGORIES.map((category) => ({ //map creates list of conditions [{ tops: itemId }, { shoes: itemId }, ...]
                 [category]: clothingId
             }))
         });
@@ -228,7 +228,7 @@ export const deleteClothingItem = async (req: Request, res: Response) => {
         }
 
         //Item was deleted
-        res.status(200).json({ message: `Clothing item with id: ${clothingId} and  title: ${deletedItem.title} deleted successfully` });
+        res.status(200).json({ message: `Clothing item with id: ${clothingId} and  name: ${deletedItem.name} deleted successfully` });
 
     } catch (error) {
         logger.error(error, "Error deleting clothing item:");

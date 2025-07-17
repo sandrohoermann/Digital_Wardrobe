@@ -1,5 +1,5 @@
 
-import { clothingCategories } from '../constants/clothingCategories';
+import { CLOTHING_CATEGORIES } from '../constants/clothingCategories';
 import { BadRequestError } from '../exceptions/badRequestError';
 import { NotFoundError } from '../exceptions/notFoundError';
 import logger from '../logger/logger';
@@ -47,7 +47,7 @@ export const createOutfitWithFactory = async (data: Partial<IOutfit>) => {
   }
 
   // Check if all categories are given and if not create the missing ones with empty arrays
-  for (const category of clothingCategories) {
+  for (const category of CLOTHING_CATEGORIES) {
     if (!(category in outfitData)) {
       outfitData[category] = [];
 

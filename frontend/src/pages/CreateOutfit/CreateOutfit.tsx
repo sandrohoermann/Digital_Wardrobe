@@ -3,25 +3,22 @@ import TextBox from "../../components/TextBox/TextBox.tsx";
 import ClothesSlider from "../../components/ClothesSlider/ClothesSlider.tsx";
 import BlackLine from "../../components/BlackLine/BlackLine.tsx";
 import ComboxField from "../../components/ComboxField/ComboxField.tsx";
-import { useEffect, useState } from "react";
-import { createOutfit } from "../../api/OutfitApi.tsx";
-import { ClothingItem, getClothingItems } from "../../api/ClothingItemApi.tsx";
-import { ClothingCategory } from "../../../../backend/src/constants/clothingCategories.ts";
-import { getOutfitCategories, OutfitCategory } from "../../api/OutfitCategoryApi.tsx";
+import {useEffect, useState} from "react";
+import {createOutfit} from "../../api/OutfitApi.tsx";
+import {getClothingItems} from "../../api/ClothingItemApi.tsx";
+import {ClothingCategory} from "../../../../backend/src/constants/clothingCategories.ts";
+import {getOutfitCategories} from "../../api/OutfitCategoryApi.tsx";
 import {useWardrobeLiveUpdate} from "../../custom_hooks/wardrobeLiveUpdate.tsx";
+import { IOutfitCategory } from "../../interfaces/OutfitCategoryInterface.tsx";
+import { IClothingItem } from "../../interfaces/ClothingItemInterface.tsx";
 
 
 const CreateOutfit = () => {
-  const [selectedOutfitCategoryName, setSelectedOutfitCategoryName] =
-    useState<string>("");
-  const [outfitCategories, setOutfitCategories] = useState<OutfitCategory[]>(
-    []
-  );
+  const [selectedOutfitCategoryName, setSelectedOutfitCategoryName] = useState<string>("");
+  const [outfitCategories, setOutfitCategories] = useState<IOutfitCategory[]>([]);
   const [name, setName] = useState("");
-  const [selectedItems, setSelectedItems] = useState<{
-    [category in ClothingCategory]?: string[];
-  }>({});
-  const [clothingItems, setClothingItems] = useState<ClothingItem[]>([]);
+  const [selectedItems, setSelectedItems] = useState<{ [category in ClothingCategory]?: string[]; }>({});
+  const [clothingItems, setClothingItems] = useState<IClothingItem[]>([]);
 
     // Custom hook to handle live updates from the wardrobe
     useWardrobeLiveUpdate(setClothingItems);
@@ -54,7 +51,7 @@ const CreateOutfit = () => {
     }
 
     const selectedCategory = outfitCategories.find(
-      (c) => c.name === selectedOutfitCategoryName
+        (c) => c.name === selectedOutfitCategoryName
     );
 
     if (!selectedCategory) {

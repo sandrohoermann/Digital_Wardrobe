@@ -2,18 +2,11 @@ import React, {useState} from "react";
 import ClothesBox from "../ClothesBox/ClothesBox.tsx";
 import DeleteEditButton from "../DeleteEditButton/DeleteEditButton.tsx";
 import MyOutfits from "../../pages/MyWardrobe/MyOutfits.tsx";
+import { IClothingItem } from "../../interfaces/ClothingItemInterface.tsx";
 
-type ClothesItem = {
-    id: string;
-    title: string;
-    category: string;
-    imageUrl?: string;
-    status?: "in" | "out";
-
-};
 
 type ClothesSliderProps = {
-    items: ClothesItem[];
+    items: IClothingItem[];
     category: string;
     onSelectItem: (category: string, itemId: string) => void;
     selectedItemIds?: string[];
@@ -54,12 +47,14 @@ const OutfitSlider: React.FC<ClothesSliderProps> = ({items,}) => {
             <div className="slider-content">
                 {currentItems.map((item) => {
                     return(
-                    <div className="slider-item" key={item.id}>
+                    <div className="slider-item" key={item._id}>
 
                         <ClothesBox
-                            title={item.title}
+                            name={item.name}
                             category={item.category}
-                            status={item.status}
+                            inWardrobe={item.inWardrobe}
+                            imagePath={item.imagePath}
+                            fav={item.fav}
                         />
                     </div>
                 );
