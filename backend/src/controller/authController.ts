@@ -19,14 +19,14 @@
 import express from 'express';
 import { Request, Response } from "express";
 const authRouter = express.Router();
-import User from "../model/Users";
+import User from "../model/User";
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import validator from 'validator';
 import logger from '../logger/logger';
 import dotenv from 'dotenv';
 import {validTLDs} from '../constants/validTLDs';
-import { IUser } from '../model/Users';
+import { IUser } from '../model/User';
 
 // Load environment variables from .env file
 dotenv.config();

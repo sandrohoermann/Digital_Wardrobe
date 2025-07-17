@@ -4,10 +4,10 @@
  * Each test focuses on testing the model's behavior and validation logic, and default
  * value assignments in isolation.
  */
-import UserModel from '../../model/Users';
+import UserModel from '../../model/User';
 
 // Mock the User model to avoid database connections
-jest.mock('../../model/Users');
+jest.mock('../../model/User');
 
 beforeEach(() => {
     // Clear all mocks between tests to ensure test isolation
