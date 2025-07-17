@@ -26,4 +26,4 @@ RUN npm run build
 EXPOSE 3000
 
 # Start the server
-CMD ["node", "dist/index.js"]
+CMD ["node", "dist/server.js"]
