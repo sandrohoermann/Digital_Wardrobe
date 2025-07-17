@@ -16,5 +16,10 @@ module.exports = {
   collectCoverageFrom: [
     "src/**/*.ts",
     "!src/**/*.d.ts",
-  ]
+  ],
+  globals: {
+    'ts-jest': {
+      tsconfig: 'tsconfig.node.json' // hier auf deine node-tsconfig zeigen
+    }
+  }
 };
