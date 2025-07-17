@@ -1,3 +1,17 @@
+/**
+ * @file Outfit Controller - Handles CRUD operations for Outfit entities
+ * 
+ * This module provides Express route handlers for managing outfits in the digital wardrobe application.
+ * It includes functionality for creating, reading, updating, and deleting outfits with comprehensive validation
+ * and population of related entities (clothing items and categories).
+ * 
+ * Key features:
+ * - Factory pattern for outfit creation with validation
+ * - Population of clothing items and outfit categories for complete data responses
+ * - Validation of clothing item IDs and category references
+ * - Field restriction for updates to maintain data integrity
+ */
+
 import { Request, Response } from "express";
 import Outfit from "../model/Outfit";
 import logger from "../logger/logger";
@@ -11,6 +25,12 @@ import { validateClothingItemIds } from "../utils/validateClothingItemIds";
 import { ConflictError } from "../exceptions/conflictError";
 
 
+/**
+ * Creates a new Outfit using the factory pattern
+ * 
+ * This endpoint handles the creation of new outfits with built-in validation for clothing item IDs
+ * and outfit categories. It uses BadRequest, NotFound and Conflict error types for detailed error handling.
+ */
 export const createOutfit = async (req: Request, res: Response) => {
     try {
         const newOutfit = await createOutfitWithFactory(req.body);
@@ -42,6 +62,12 @@ export const createOutfit = async (req: Request, res: Response) => {
 
 
 
+/**
+ * Deletes an Outfit by ID with validation
+ * 
+ * This endpoint safely deletes an outfit after validating the ObjectId format and
+ * confirming the outfit exists.
+ */
 export const deleteOutfit = async (req: Request<{ outfitId: string }, {}, {}, {}>, res: Response): Promise<void> => {
     //read outfit id parameter from URL
 
@@ -88,7 +114,12 @@ export const deleteOutfit = async (req: Request<{ outfitId: string }, {}, {}, {}
     }
 };
 
-// Get all outfits, populate their fields and send them as JSON response
+/**
+ * Retrieves all Outfits with populated related entities
+ * 
+ * This endpoint fetches all outfits and populates both the outfit category and
+ * all clothing item categories to provide a complete outfit data response for the frontend.
+ */
 export const getOutfits = async (_: Request, res: Response) => {
     try {
 
@@ -107,7 +138,12 @@ export const getOutfits = async (_: Request, res: Response) => {
 };
 
 
-// Get a single Outfit by ID
+/**
+ * Retrieves a single Outfit by ID with populated related entities
+ * 
+ * This endpoint fetches a specific outfit by ID and populates both the outfit category
+ * and all clothing item categories. It validates the ObjectId format before querying.
+ */
 export const getOutfitById = async (req: Request, res: Response) => {
     try {
 
@@ -146,7 +182,13 @@ export const getOutfitById = async (req: Request, res: Response) => {
 };
 
 
-// Update an Outfit selected by ID
+/**
+ * Updates an existing Outfit by ID
+ * 
+ * This endpoint allows partial updates to outfits with extensive validation including
+ * field restrictions, outfit category existence checking, and clothing item ID validation.
+ * Updated outfits are returned with populated related entities.
+ */
 export const updateOutfit = async (req: Request, res: Response) => {
     try {
 
