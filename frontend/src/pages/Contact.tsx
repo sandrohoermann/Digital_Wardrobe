@@ -1,11 +1,20 @@
 import React from "react"
 import "./Contact.css"
+
+/**
+ * Contact.tsx
+ *
+ * A contact page for the Digital Wardrobe app.
+ * - Displays contact details, business hours, and social media links
+ */
 const Contact: React.FC = () => {
     return (
         <div className="contact-info">
+            {/* Page heading */}
             <h1> Contact Us</h1>
             <p>Have questions or just want to say hi? We'd love to hear from you!</p>
 
+            {/* Contact details section */}
             <div className="contact-details">
                 <p><strong>Email:</strong> hello@your-digital-wardrobe.com</p>
                 <p><strong>Phone:</strong> +1 (437) 6667154982</p>
@@ -20,6 +29,7 @@ const Contact: React.FC = () => {
                 </p>
             </div>
 
+            {/* Social media links */}
             <div className="social-links">
                 <h3>Follow us:</h3>
                 <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram: @MyDigitalWardrobe</a>
