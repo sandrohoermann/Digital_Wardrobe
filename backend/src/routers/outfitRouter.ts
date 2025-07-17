@@ -2,8 +2,6 @@ import express from "express";
 import {createOutfit, deleteOutfit, getOutfits, getOutfitById, updateOutfit } from "../controller/outfitController";
 
 
-
-
 const outfitRouter = express.Router();
 
 // endpoint for creating an Outfit
