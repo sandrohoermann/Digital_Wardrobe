@@ -8,11 +8,17 @@ import Outfit from "../model/Outfit";
 import { uploadImage } from "../utils/multerUploads";
 import { BadRequestError } from "../exceptions/badRequestError";
 import { deleteFile } from "../utils/multerDelete";
-//import {resolveImageUrl} from "../utils/resolveImageUrl";
 
 
 // Create a new ClothingItem and add to MongoDB database
 export const createClothingItem = async (req: Request, res: Response) => {
+
+    // Validation of required fields
+    if (!req.body.scannerId || !req.body.name || !req.body.category || !req.body.size || !req.body.color) {
+        logger.error("Request is missing required fields");
+        throw new BadRequestError("Missing required fields");
+    }
+
     uploadImage(req, res, async (err: any) => {
         if (err) {
             logger.error(err, "Multer error");
