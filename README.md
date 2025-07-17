@@ -18,12 +18,13 @@ To get a local instance of this project, navigate to the folder where you want t
 * Execute ```npm install``` to install all the dependencies needed within the frontend.
 * To start the frontend, execute ```npm run dev```.
 
-## Backend
+## Backend & Database
 
 * Navigate to ```/container``` in your project folder.
 * Execute ```npm install``` to install all the dependencies needed within the backend.
 * To start the backend, including the database, run ```docker compose up -d``` (For this, Docker Desktop need to be running).
 
+If you want to have mock Data in your database, drop all existing databases related to the project, navigate to ```/backend``` and run ```npm run seed```
 If you get an error, try creating a backend-docker.log in root/backend 
 
 ## Hardware
