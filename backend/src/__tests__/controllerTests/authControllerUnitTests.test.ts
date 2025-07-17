@@ -10,7 +10,7 @@
  */
 
 import { register, login } from '../../controller/authController';
-import User from '../../model/Users';
+import User from '../../model/User';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import validator from 'validator';
