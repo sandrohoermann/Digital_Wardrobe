@@ -8,6 +8,7 @@ import { setupWebSocket } from './websocket/webSocketServer';
 import swaggerDocs from './utils/swagger';
 import path from "path";
 import cookieParser from 'cookie-parser';
+import dotenv from 'dotenv';
 
 const app = express();
 
@@ -24,11 +25,16 @@ app.use(cookieParser());
 
 app.use(express.json());
 
-// this makes the files able to be accessed through : http://localhost:3000/uploads/<filename>
-//app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 // Serve upload images static files in the uploads directory
-app.use("/uploads", express.static(path.join(__dirname, "..", "uploads")));
+app.use("/uploads", express.static(path.join(__dirname, "..", "uploads"))); // this makes the files able to be accessed through : http://localhost:3000/uploads/<filename>
+
+// this sets the correct enviroment for the integration Tests or the normal one if we dont want to test
+const envPath =
+    process.env.NODE_ENV === 'test'
+        ? path.resolve(__dirname, '../.env.test')
+        : path.resolve(__dirname, '../.env');
+dotenv.config({ path: envPath });
 
 // Serve test images static files in the db/init/images directory
 // this is because the index.ts file is compiled to the dist folder, so we need to go up one level
