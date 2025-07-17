@@ -110,7 +110,7 @@ export const deleteOutfit = async (req: Request<{ outfitId: string }, {}, {}, {}
 
         logger.error(error, "Error deleting outfit");
 
-        res.status(500).send("Internal server error");
+        res.status(500).json(("Internal server error"));
     }
 };
 
