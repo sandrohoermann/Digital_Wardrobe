@@ -19,7 +19,7 @@ import validator from 'validator';
 process.env.JWT_SECRET = 'testsecret';
 
 // Mock external modules and dependencies
-jest.mock('../../model/Users');
+jest.mock('../../model/User');
 jest.mock('bcryptjs');
 jest.mock('jsonwebtoken');
 jest.mock('validator');
@@ -125,7 +125,7 @@ describe('authController register', () => {
         // Expect cookie, status, and response after successful registration
         expect(res.cookie).toHaveBeenCalledWith("token", "token", expect.any(Object));
         expect(res.status).toHaveBeenCalledWith(201);
-        expect(res.json).toHaveBeenCalledWith({ name: 'Test', email: 'test@example.com' });
+        expect(res.json).toHaveBeenCalledWith({ _id: '123', name: 'Test', email: 'test@example.com' });
     });
 });
 
@@ -180,6 +180,6 @@ describe('authController login', () => {
         // Expect successful login and token set in cookie
         expect(res.cookie).toHaveBeenCalledWith("token", "token", expect.any(Object));
         expect(res.status).toHaveBeenCalledWith(200);
-        expect(res.json).toHaveBeenCalledWith({ name: 'Test', email: 'test@example.com' });
+        expect(res.json).toHaveBeenCalledWith({ _id: '123', name: 'Test', email: 'test@example.com' });
     });
 });
