@@ -82,7 +82,7 @@ clothingRouter.get("/getClothingItems", getClothingItems);
  *         multipart/form-data:
  *           schema:
  *              allOf:
- *                  - $ref: '#/components/schemas/ClothingItemRequest'
+ *                  - $ref: '#/components/schemas/ClothingItemUpdateRequest'
  *     responses:
  *       200:
  *         description: ClothingItem successfully updated
