@@ -12,5 +12,5 @@
       {
         "path": "./backend/tsconfig.node.json"
       }
-    ],
+    ]
 }
