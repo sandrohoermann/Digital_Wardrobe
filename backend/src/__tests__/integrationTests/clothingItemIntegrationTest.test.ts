@@ -3,6 +3,7 @@ import mongoose from 'mongoose';
 import app from '../../index';
 import ClothingItem from '../../model/ClothingItem';
 import { MongoMemoryServer } from 'mongodb-memory-server';
+import path from "path";
 
 
 // Memory server setup and delete after use
@@ -44,7 +45,7 @@ describe('ClothingItem CRUD Integration', () => {
             .field('inWardrobe', 'true')
             .field('numWear', '1')
             .field('fav', 'false')
-            .attach('imagePath', 'src/db/init/images/beanie_001.png');
+            .attach('imagePath', path.join(__dirname, '../testImages/test.jpg'));
 
         expect(res.status).toBe(201);
         expect(res.body.item.name).toBe('New');
