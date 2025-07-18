@@ -4,13 +4,13 @@
     "allowSyntheticDefaultImports": true,
     "module": "commonjs"
   },
-    "files": [],
-    "references": [
-      {
-        "path": "./frontend/tsconfig.app.json"
-      },
-      {
-        "path": "./backend/tsconfig.node.json"
-      }
-    ]
+  "files": [],
+  "references": [
+    {
+      "path": "./frontend/tsconfig.app.json"
+    },
+    {
+      "path": "./backend/tsconfig.node.json"
+    }
+  ]
 }
