@@ -45,7 +45,7 @@ In order to make testing the functionality of the hardware easier, we decided to
 
 ### Using the actual Hardware
 
-####Requirements:
+#### Requirements:
 
 * Raspberry Pi 4 Model B (including SD-Card)
 * [RC522 RFID scanner module](https://www.amazon.de/AZDelivery-Reader-Arduino-Raspberry-gratis/dp/B01M28JAAZ/ref=sr_1_2?dib=eyJ2IjoiMSJ9.fikz84z6EyQCV1V28zfe8FgZvHpnKgq0my8oFhKINkQ5tbkxJ4WsBUxSpYk8-MxL3TRKp9VYryifAgnmG_U2felJvJcG8FDYGSauS--mQqk_ZRFm-ISemE48hrerfXZ6SVWeoODt9el9uy-l0ucD4MKPywK3M0jXUHCQiuX0-_JOGSgMDC-rWZoxNun2z6nhvlUHKMSjQ-QvVmwo37KsuuyUebsLVgr776bQpXscN3c.xNcjzkgCDMBKcAmPDo_ZTNLUcI7dSUYqSwmWlQE5DCk&dib_tag=se&keywords=RFID%2BRC522%2Bmodule&qid=1744209051&sr=8-2&th=1)
