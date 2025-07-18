@@ -1,4 +1,5 @@
 /**
+ * @file
  * Defines the Outfit model for MongoDB using Mongoose.
  * 
  * Key Features:
@@ -23,12 +24,15 @@ type CategoryFieldsForOutfit = {
 };
 
 
-// Represents an Outfit document in MongoDB
+/**
+ * Interface for an Outfit document in MongoDB.
+ * Extends mongoose.Document and includes all category fields.
+ */
 export interface IOutfit extends Document, CategoryFieldsForOutfit {
     _id: Types.ObjectId;
     name: string;
     fav: boolean;
-    outfitCategory: Types.ObjectId;
+    outfitCategory: Types.ObjectId; // Reference to OutfitCategory
 };
 
 
