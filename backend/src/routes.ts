@@ -1,3 +1,6 @@
+/**
+ * This file is meant to handle all the routing between endpoints and such
+ */
 import express from "express";
 import clothingRouter from "./routers/clothingRouter";
 import authRouter from "./routers/authRouter";

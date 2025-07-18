@@ -5,7 +5,12 @@ import path from "path";
 import cookieParser from 'cookie-parser';
 import dotenv from 'dotenv';
 
-// this sets the correct environment for the integration Tests or the normal one if we don't want to test
+/**
+ * This file is one of the most integral of the entire project since it sets every middleware, util, routes and API setting.
+ * These settings will then be used to build, run and maintain the environment.
+ */
+
+// this sets the correct environment for the tests or the normal one if we don't want to test
 const envPath =
     process.env.NODE_ENV === 'test'
         ? path.resolve(__dirname, '../.env.test')

@@ -31,6 +31,7 @@ import { deleteFile } from "../utils/multerDelete";
  * for item creation with built-in validation.
  */
 export const createClothingItem = async (req: Request, res: Response) => {
+    // uploadImage refers to util Function for multer file storage
     uploadImage(req, res, async (err: any) => {
         if (err) {
             logger.error(err, "Multer error");

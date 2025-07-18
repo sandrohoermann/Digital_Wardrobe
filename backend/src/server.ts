@@ -1,3 +1,9 @@
+/**
+ * This file is one of the most integral of the entire project since it's the one that is initialized on the npm start route.
+ * On start this imports all the important presets from index.ts and checks whether we are in the test env or not.
+ * Depending on this check it either starts the servers and the database or not.
+ */
+
 import { createServer } from 'http';
 import app from './index';
 import mongoose from 'mongoose';
