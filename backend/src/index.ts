@@ -1,14 +1,15 @@
+/**
+ * @file
+ * This file is one of the most integral of the entire project since it sets every middleware, util, routes and API setting.
+ * These settings will then be used to build, run and maintain the environment.
+ */
+
 import express from 'express';
 import cors from 'cors';
 import router from './routes';
 import path from "path";
 import cookieParser from 'cookie-parser';
 import dotenv from 'dotenv';
-
-/**
- * This file is one of the most integral of the entire project since it sets every middleware, util, routes and API setting.
- * These settings will then be used to build, run and maintain the environment.
- */
 
 // this sets the correct environment for the tests or the normal one if we don't want to test
 const envPath =
