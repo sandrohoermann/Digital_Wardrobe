@@ -5,12 +5,17 @@
  *     ClothingItemRequest:
  *       type: object
  *       required:
+ *         - scannerId
  *         - name
  *         - imagePath
  *         - category
  *         - size
  *         - color
  *       properties:
+ *         scannerId:
+ *           type: string
+ *           description: Unique scanner identifier for the clothing item
+ *           example: "934726105983"
  *         name:
  *           type: string
  *           example: "jeans_001"
@@ -42,6 +47,7 @@
  *       type: object
  *       required:
  *         - _id
+ *         - scannerId
  *         - name
  *         - imagePath
  *         - inWardrobe
@@ -55,6 +61,10 @@
  *           type: string
  *           description: Unique identifier for the clothing item (MongoDB ObjectId)
  *           example: "6831daae0555f95357cc684f"
+ *         scannerId:
+ *           type: string
+ *           description: Unique scanner identifier for the clothing item
+ *           example: "934726105983"
  *         name:
  *           type: string
  *           example: "jeans_001"

@@ -60,6 +60,7 @@ rl.on('line', async (line) => {
 
   } else if (input === '2') {
     try {
+      // find a clothing item in the database and send its scannerId
       const item = await ClothingItem.findOne({});
       if (item) {
         logger.info(`sending clothingItem-ID: ${item.scannerId}`);

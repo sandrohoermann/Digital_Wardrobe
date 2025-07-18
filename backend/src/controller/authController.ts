@@ -1,5 +1,5 @@
 /**
- * Authentication Controller
+ * @file Authentication Controller
  * 
  * This module handles user authentication operations including:
  * - User registration with validation and security checks
@@ -19,14 +19,14 @@
 import express from 'express';
 import { Request, Response } from "express";
 const authRouter = express.Router();
-import User from "../model/Users";
+import User from "../model/User";
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import validator from 'validator';
 import logger from '../logger/logger';
 import dotenv from 'dotenv';
 import {validTLDs} from '../constants/validTLDs';
-import { IUser } from '../model/Users';
+import { IUser } from '../model/User';
 
 // Load environment variables from .env file
 dotenv.config();
@@ -150,6 +150,7 @@ export const register = async (req: Request, res: Response) => {
             })
             .status(201)
             .json({
+                _id: userSaved._id,
                 name: userSaved.name,
                 email: userSaved.email,
             });
@@ -215,6 +216,7 @@ export const login = async (req: Request, res: Response) =>{
             })
             .status(200)
             .json({
+                _id: loginUser._id,
                 name: loginUser.name,
                 email: loginUser.email,
             });
@@ -222,8 +224,8 @@ export const login = async (req: Request, res: Response) =>{
     }catch(error){
         logger.error(error, "Error logging in");
         res.status(500).json({
-            status: "500 Internal Server Error",
-            message: "500 Internal Server Error, User not logged in",
+            status: "Internal Server Error",
+            message: "Internal Server Error",
         });
     }
 }
