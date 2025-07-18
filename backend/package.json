@@ -4,7 +4,7 @@
   "description": "Backend für digital wardrobe projekt",
   "main": "index.js",
   "scripts": {
-    "test": "jest",
+    "test": "jest --coverage",
     "seed": "ts-node src/db/init/seed.ts",
     "build": "tsc",
     "start": "npx tsx src/index.ts"
@@ -49,6 +49,7 @@
     "@types/ws": "^8.18.1",
     "jest": "^29.7.0",
     "mongodb-memory-server": "^10.1.4",
+    "jest-junit": "^16.0.0",
     "pino-pretty": "^13.0.0",
     "ts-jest": "^29.1.2",
     "typescript": "^5.8.3"

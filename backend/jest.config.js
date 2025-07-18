@@ -2,6 +2,11 @@
 module.exports = {
   preset: "ts-jest",
   testEnvironment: "node",
+  globals: {
+    "ts-jest": {
+      tsconfig: "tsconfig.node.json"
+    }
+  },
   maxWorkers: 1,
   forceExit: true,
   clearMocks: true,
@@ -16,6 +21,16 @@ module.exports = {
   collectCoverageFrom: [
     "src/**/*.ts",
     "!src/**/*.d.ts",
+  ],
+  reporters: [
+    "default",
+    [
+      "jest-junit",
+      {
+        outputDirectory: ".",
+        outputName: "junit.xml"
+      }
+    ]
   ],
   globals: {
     'ts-jest': {
