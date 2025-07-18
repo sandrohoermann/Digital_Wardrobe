@@ -1,6 +1,6 @@
 import {BrowserRouter, Route, Routes} from "react-router-dom";
 import AddClothes from "./pages/AddClothes.tsx";
-import Contact from "./pages/Contact.tsx";
+import Contact from "./pages/Contact/Contact.tsx";
 import CreateOutfit from "./pages/CreateOutfit/CreateOutfit.tsx"
 import Home from "./pages/Home/Home.tsx";
 import LoginView from "./pages/LoginView.tsx";
