@@ -38,18 +38,37 @@ Please note that the backend needs to be running in order for the scanner to be 
 
 In order to make testing the functionality of the hardware easier, we decided to create a mock scanner, acting like the real hardware part.
 
-### Using the mock scanner
+### Using the mock scanner (Recommended)
 
 * Navigate to /backend/src/mock_scanner/mockWebsocketScanner.ts within the project folder.
 * Follow the instructions given in the beginning of the file.
 
 ### Using the actual Hardware
 
-In order to be able to test the Hardware from anywhere, we decided to use the ZeroTier VPN. For the Hardware to be able to connect to the backend, a profile within the ZeroTier to the network. If you want to try it this way,
+####Requirements:
+
+* Raspberry Pi 4 Model B (including SD-Card)
+* [RC522 RFID scanner module](https://www.amazon.de/AZDelivery-Reader-Arduino-Raspberry-gratis/dp/B01M28JAAZ/ref=sr_1_2?dib=eyJ2IjoiMSJ9.fikz84z6EyQCV1V28zfe8FgZvHpnKgq0my8oFhKINkQ5tbkxJ4WsBUxSpYk8-MxL3TRKp9VYryifAgnmG_U2felJvJcG8FDYGSauS--mQqk_ZRFm-ISemE48hrerfXZ6SVWeoODt9el9uy-l0ucD4MKPywK3M0jXUHCQiuX0-_JOGSgMDC-rWZoxNun2z6nhvlUHKMSjQ-QvVmwo37KsuuyUebsLVgr776bQpXscN3c.xNcjzkgCDMBKcAmPDo_ZTNLUcI7dSUYqSwmWlQE5DCk&dib_tag=se&keywords=RFID%2BRC522%2Bmodule&qid=1744209051&sr=8-2&th=1)
+* Jumper cables (for connecting the scanner module to the raspi)
+
+#### Setting up the Raspberry Pi
+* Flash Raspberry Pi OS (64-Bit) onto the SD-Card
+* Insert the SD-Card into the Raspberry Pi
+* Clone this project onto the Raspberry Pi and open it in your preferred IDE
+
+{% In order to be able to test the Hardware from anywhere, we decided to use the ZeroTier VPN. For the Hardware to be able to connect to the backend, you need to create a profile within the ZeroTier to the network. If you want to try it this way,
 * Please download [Zerotier](https://www.zerotier.com/download/) on the Pi and connect to the Network with the ID ```db64858fed15466a```.
 * Please download [Zerotier](https://www.zerotier.com/download/) on the computer you are running your backend on and connect to the Network with the ID ```db64858fed15466a```.
 * Then, write a mail to vs118@hdm-stuttgart.de in order to be unlocked as a network member.
 
-You will then receive a mail with your dedicated IP address which you need to insert into /hardware/scannerClient.py, line 37.
+You will then receive a mail with your dedicated IP address which you need to insert into /hardware/scannerClient.py, line 37. %}
+
+
+* Navigate to the /hardware folder
+* Create a virtual environment, using ```python -m venv venv```
+* Install the necessary dependencies, using pip
+* Start the script on your Raspberry Pi
+
+
 
 If you have concerns, regarding the safety of your devices within the VPN, you can of course also create your own VPN Network.
