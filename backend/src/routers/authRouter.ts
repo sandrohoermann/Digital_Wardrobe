@@ -9,6 +9,7 @@ authRouter.post("/register", register);
 //endpoint for testing the auth route
 authRouter.get("/test", test);
 
+//endpoint for login
 authRouter.post("/login", login);
 
 export default authRouter;
