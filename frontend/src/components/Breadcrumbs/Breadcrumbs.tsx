@@ -1,6 +1,13 @@
 import {Link, useLocation} from "react-router-dom";
 import "./Breadcrumbs.css"
+/**
+ * Breadcrumbs.tsx
+ *
+ * This component renders a breadcrumb navigation based on the current URL.
+ * It helps users understand their location within the app and navigate back to parent pages.
+ */
 
+// Map of available routes and their labels and parents
 const BreadcrumbMap: Record<string, { label: string; parent?: string }> = {
     "/MyWardrobe": {label: "My Wardrobe"},
     "/MyOutfits": {label: "My Outfits", parent: "/MyWardrobe"},
@@ -37,10 +44,10 @@ const Breadcrumbs = () => {
             {breadcrumbItems.map((item, index) => (
                 <span key={item.path}>
           {" > "}
-                    {index === breadcrumbItems.length - 1 ? (
-                        <span>{item.label}</span>
+                    {index === breadcrumbItems.length - 1 ? ( //is last Breadcrumb element ?
+                        <span>{item.label}</span> //last Element not able to klick on it
                     ) : (
-                        <Link className="underline-link" to={item.path}>{item.label}</Link>
+                        <Link className="underline-link" to={item.path}>{item.label}</Link> // everything before is clickable
                     )}
         </span>
             ))}

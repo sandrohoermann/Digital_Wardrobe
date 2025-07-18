@@ -1,3 +1,15 @@
+/**
+ * @file Outfit Category Controller - Handles CRUD operations for OutfitCategory entities
+ * 
+ * This module provides Express route handlers for managing outfit categories in the digital wardrobe application.
+ * It includes functionality for creating, reading, updating, and deleting outfit categories with comprehensive validation.
+ * 
+ * Key features:
+ * - Factory pattern for category creation with validation
+ * - Dependency checking before deletion (prevents deletion if category is used in outfits)
+ * - Field restriction for updates to maintain data integrity
+*/
+
 import { Request, Response } from "express";
 import mongoose from "mongoose";
 import logger from "../logger/logger";
@@ -7,7 +19,12 @@ import { createOutfitCategoryWithFactory } from "../factories/outfitCategoryFact
 import { BadRequestError } from "../exceptions/badRequestError";
 
 
-// Create an OutfitCategory 
+/**
+ * Creates a new OutfitCategory using the factory pattern
+ * 
+ * This endpoint handles the creation of new outfit categories with built-in validation
+ * through the factory pattern.
+ */
 export const createOutfitCategory = async (req: Request, res: Response) => {
     try {
         const newItem = await createOutfitCategoryWithFactory(req.body);
@@ -24,7 +41,11 @@ export const createOutfitCategory = async (req: Request, res: Response) => {
 };
 
 
-// Get all OutfitCategories 
+/**
+ * Retrieves all OutfitCategories from the database
+ * 
+ * This endpoint fetches all outfit categories available in the database.
+ */
 export const getOutfitCategories = async (_: Request, res: Response) => {
     try {
 
@@ -40,7 +61,13 @@ export const getOutfitCategories = async (_: Request, res: Response) => {
 };
 
 
-// Update an OutfitCategory selected by ID
+/**
+ * Updates an existing OutfitCategory by ID
+ * 
+ * This endpoint allows partial updates to outfit categories but restricts which fields
+ * can be modified. Only name and description fields are allowed to be updated, while
+ * dateCreated must remain unchanged to preserve audit trail.
+ */
 export const updateOutfitCategory = async (req: Request, res: Response) => {
     try {
 
@@ -93,7 +120,12 @@ export const updateOutfitCategory = async (req: Request, res: Response) => {
 };
 
 
-// Get a single Outfitcategory by ID
+/**
+ * Retrieves a single OutfitCategory by its MongoDB ObjectId
+ * 
+ * This endpoint fetches a specific outfit category by ID.
+ * It validates the ObjectId format before attempting the database query.
+ */
 export const getOutfitCategoryById = async (req: Request, res: Response) => {
     try {
         const { outfitCategoryId } = req.params;
@@ -123,7 +155,12 @@ export const getOutfitCategoryById = async (req: Request, res: Response) => {
 };
 
 
-// Delete an OutfitCategory by ID
+/**
+ * Deletes an OutfitCategory by ID with dependency validation
+ * 
+ * This endpoint safely deletes an outfit category after checking that it's not being used
+ * by any existing outfits.
+ */
 export const deleteOutfitCategory = async (req: Request, res: Response) => {
     try {
 

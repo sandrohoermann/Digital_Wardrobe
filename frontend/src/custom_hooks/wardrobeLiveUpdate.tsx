@@ -1,7 +1,7 @@
 import { useEffect } from "react";
-import { ClothingItem } from "../api/ClothingItemApi";
+import { IClothingItem } from "../interfaces/ClothingItemInterface";
 
-type SetClothingItems = React.Dispatch<React.SetStateAction<ClothingItem[]>>;
+type SetClothingItems = React.Dispatch<React.SetStateAction<IClothingItem[]>>;
 
 export function useWardrobeLiveUpdate(setClothingItems: SetClothingItems) {
     useEffect(() => {
