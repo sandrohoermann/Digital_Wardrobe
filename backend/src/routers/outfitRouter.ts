@@ -2,8 +2,6 @@ import express from "express";
 import {createOutfit, deleteOutfit, getOutfits, getOutfitById, updateOutfit } from "../controller/outfitController";
 
 
-
-
 const outfitRouter = express.Router();
 
 // endpoint for creating an Outfit
@@ -35,12 +33,44 @@ const outfitRouter = express.Router();
  *                   $ref: '#/components/schemas/OutfitResponse'
  *       400:
  *         description: Validation Error (Invalid input, Disallowed fields in update request, Invalid ObjectIDs, Duplicate ClothingItem IDs, ClothingItem added to invalid category)
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ *                   example: "Missing required fields: 'name' and/or 'outfitCategory'"
  *       404:
- *         description: Not Found Error (Outfit, OutfitCategory, ClothingItems not in database)
+ *         description: Not Found Error (OutfitCategory, ClothingItems not in database)
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ *                   example: "outfitCategory not found in database"
  *       409:
  *         description: Conflict Error (Outfit name already exists)
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ *                   example: "Outfit name already exists"
  *       500:
  *         description: Internal server error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ *                   example: "Internal server error"
  */
 outfitRouter.post("/createOutfit", createOutfit);
 
@@ -63,6 +93,14 @@ outfitRouter.post("/createOutfit", createOutfit);
  *                 $ref: '#/components/schemas/OutfitResponse'
  *       500:
  *         description: Internal server error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ *                   example: "Internal server error"
  */
 outfitRouter.get("/getOutfits", getOutfits);
 
@@ -100,10 +138,34 @@ outfitRouter.get("/getOutfits", getOutfits);
  *                   $ref: '#/components/schemas/OutfitResponse'
  *       400:
  *         description: Validation Error (Invalid input, Disallowed fields in update request, Invalid ObjectIDs, Duplicate ClothingItem IDs, ClothingItem added to invalid category)
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ *                   example: "Invalid Outfit ObjectID format"
  *       404:
  *         description: Not Found Error (Outfit, OutfitCategory, ClothingItems not in database)
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ *                   example: "Outfit not found"
  *       500:
  *         description: Internal server error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ *                   example: "Internal server error"
  */
 outfitRouter.patch("/:outfitId", updateOutfit);
 
@@ -132,10 +194,34 @@ outfitRouter.patch("/:outfitId", updateOutfit);
  *               $ref: '#/components/schemas/OutfitResponse'
  *       400:
  *         description: Invalid outfitId format
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ *                   example: "Invalid Outfit ID format"
  *       404:
  *         description: Outfit not found
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ *                   example: "Outfit not found"
  *       500:
  *         description: Internal server error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ *                   example: "Internal server error"
  */
 outfitRouter.get("/:outfitId", getOutfitById);
 
@@ -168,10 +254,34 @@ outfitRouter.get("/:outfitId", getOutfitById);
  *                   example: "Outfit with id: 6831f67633bba305647356b3 and name: Green Party Look deleted successfully"
  *       400:
  *         description: Invalid outfitId format
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ *                   example: "Invalid Outfit ID"
  *       404:
  *         description: Outfit not found
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: "Outfit not found! Aborting deleting process"
  *       500:
  *         description: Internal server error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ *                   example: "Internal server error"
  */
 outfitRouter.delete("/:outfitId", deleteOutfit);
 

@@ -24,8 +24,6 @@ app.use(cookieParser());
 
 app.use(express.json());
 
-// this makes the files able to be accessed through : http://localhost:3000/uploads/<filename>
-//app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 // Serve upload images static files in the uploads directory
 app.use("/uploads", express.static(path.join(__dirname, "..", "uploads")));

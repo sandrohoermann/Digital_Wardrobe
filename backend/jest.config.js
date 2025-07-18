@@ -31,5 +31,10 @@ module.exports = {
         outputName: "junit.xml"
       }
     ]
-  ]
+  ],
+  globals: {
+    'ts-jest': {
+      tsconfig: 'tsconfig.node.json' // hier auf deine node-tsconfig zeigen
+    }
+  }
 };

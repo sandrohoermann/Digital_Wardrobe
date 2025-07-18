@@ -1,9 +1,23 @@
+/**
+ * @file Clothing Item Factory - Factory pattern implementation for ClothingItem creation
+ */
+
 import { BadRequestError } from '../exceptions/badRequestError';
 import logger from '../logger/logger';
 import ClothingItem, { IClothingItem } from '../model/ClothingItem';
 import { CLOTHING_CATEGORIES } from '../constants/clothingCategories';
 
-
+/**
+ * Creates a new ClothingItem with validation and default values
+ * 
+ * This factory function handles the creation of clothing items with comprehensive validation
+ * and automatic assignment of default values for optional fields. It validates required fields,
+ * ensures category validity, and creates the database document.
+ * 
+ * @param data - Partial ClothingItem data (required fields: scannerId, name, imagePath, category, size, color)
+ * @returns Promise<IClothingItem> - The created and saved clothing item
+ * @throws BadRequestError - When required fields are missing or category is invalid
+ */
 export const createClothingItemWithFactory = async (data: Partial<IClothingItem>) => { //Partial<ClothingItem, so the not required fields do not have to be filled
 
     // Default values 
