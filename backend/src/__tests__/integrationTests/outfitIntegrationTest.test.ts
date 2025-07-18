@@ -81,6 +81,33 @@ describe('Outfit CRUD', () => {
         expect(res.status).toBe(201);
         expect(res.body.item.name).toBe('Summer Fit');
     });
+    // An Error test for missing required Fields
+    it ('should get an error 400', async () => {
+        const res = await request(app)
+            .post('/api1/outfit/createOutfit') // Make sure this matches your route
+            .send({
+                // Missing: name, outfitCategory, top, bottom
+                fav: false,
+            });
+
+        expect(res.status).toBe(400);
+        expect(res.body).toHaveProperty('error');
+    })
+    // checks for an invalid ObjectID
+    it('should return 400 for invalid ObjectId in outfitCategory', async () => {
+        const res = await request(app)
+            .post('/api1/outfit/createOutfit')
+            .send({
+                name: 'Broken Fit',
+                fav: false,
+                outfitCategory: 'not-a-valid-id',
+                top: ['1234'],
+                bottom: ['5678'],
+            });
+
+        expect(res.status).toBe(400);
+        expect(res.body).toHaveProperty('error');
+    });
     // actual get test
     it('should get all outfits', async () => {
         const outfit = new Outfit({
