@@ -1,7 +1,14 @@
 const BASE_URL = "http://localhost:3000/api1/outfit-category";
 
 
-
+/**
+ * Sends a new outfit category to the backend for creation.
+ * Accepts a name and optional description.
+ *
+ * @param category - Object with name and description fields for the new category
+ * @returns The newly created OutfitCategory object
+ * @throws Error if the response is not OK or has unexpected content type
+ */
 export const createOutfitCategory = async (category: { name: string; description: string }) => {
     const response = await fetch(`${BASE_URL}/createOutfitCategory`, {
         method: "POST",
@@ -29,6 +36,12 @@ export const createOutfitCategory = async (category: { name: string; description
     }
 };
 
+/**
+ * Fetches all available outfit categories from the backend.
+ *
+ * @returns Array of OutfitCategory objects
+ * @throws Error if request fails or response is not JSON
+ */
 
 export const getOutfitCategories = async () => {
     
@@ -54,6 +67,15 @@ export const getOutfitCategories = async () => {
     }
 };
 
+/**
+ * Updates an existing outfit category by its ID.
+ * Accepts new name and description fields.
+ *
+ * @param outfitCategoryId - The MongoDB ID of the category to update
+ * @param categoryData - Object containing updated name and/or description
+ * @returns The updated OutfitCategory object
+ * @throws Error if the update fails or response is malformed
+ */
 
 export const updateOutfitCategory = async (
     outfitCategoryId: string,
@@ -89,6 +111,15 @@ export const updateOutfitCategory = async (
     }
 };
 
+
+/**
+ * Deletes an outfit category by its ID.
+ * Includes robust handling for both JSON and non-JSON error responses.
+ *
+ * @param outfitCategoryId - The ID of the outfit category to delete
+ * @returns The backend response (typically confirmation)
+ * @throws Error if deletion fails or response format is invalid
+ */
 
 export const deleteOutfitCategory = async (outfitCategoryId: string) => {
 

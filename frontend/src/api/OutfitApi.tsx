@@ -3,6 +3,11 @@ import { IOutfit, IOutfitOnlyId } from "../interfaces/OutfitInterface";
 
 const BASE_URL = "http://localhost:3000/api1/outfit";
 
+
+/**
+ * Fetches all outfits from the backend.
+ * Returns a Promise resolving to an array of Outfit objects.
+ */
 export const getOutfits = async (): Promise<IOutfit[]> => {
   const response = await fetch(`${BASE_URL}/getOutfits`, {
     method: "GET",
@@ -17,6 +22,13 @@ export const getOutfits = async (): Promise<IOutfit[]> => {
   return await message;
 };
 
+/**
+ * Sends a new outfit to the backend for creation.
+ * Requires all fields except `_id` (which will be generated server-side).
+ *
+ * @param outfitData - Object containing outfit name, categories, and selected item IDs.
+ * @returns The newly created Outfit.
+ */
 export const createOutfit = async (
   outfitData: Omit<IOutfitOnlyId, "_id">
 ): Promise<IOutfitOnlyId> => {
@@ -36,6 +48,15 @@ export const createOutfit = async (
   return result.item as IOutfitOnlyId;
 };
 
+/**
+ * Updates an existing outfit by ID.
+ * Only fields from the allowed list (including all clothing categories) are accepted.
+ * Validates input types before sending the request.
+ *
+ * @param outfitId - MongoDB ID of the outfit to update.
+ * @param updateData - Object with updated fields (e.g. name, fav, or category arrays).
+ * @returns The updated outfit.
+ */
 export const updateOutfit = async (
   outfitId: string,
   updateData: Record<string, any>
@@ -89,6 +110,15 @@ export const updateOutfit = async (
     throw error;
   }
 };
+
+
+/**
+ * Deletes an outfit by its ID.
+ * Logs and handles both JSON and non-JSON error responses for robustness.
+ *
+ * @param _id - MongoDB ID of the outfit to delete.
+ * @returns Backend response or error message.
+ */
 
 export const deleteOutfit = async (_id: string) => {
   const res = await fetch(`${BASE_URL}/${_id}`, {

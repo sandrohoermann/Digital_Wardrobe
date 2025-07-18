@@ -3,6 +3,13 @@ import { IClothingItem } from "../interfaces/ClothingItemInterface";
 
 type SetClothingItems = React.Dispatch<React.SetStateAction<IClothingItem[]>>;
 
+/**
+ * Custom React hook that listens for "wardrobeUpdate" events
+ * on the `window` object and updates the clothing items state accordingly.
+ *
+ * @param setClothingItems - React state setter for clothing items
+ */
+
 export function useWardrobeLiveUpdate(setClothingItems: SetClothingItems) {
     useEffect(() => {
         function handleWardrobeUpdate(event: Event) {
