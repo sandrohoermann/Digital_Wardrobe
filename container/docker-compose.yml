@@ -17,6 +17,7 @@ services:
       - ../backend/src/db/init/images:/app/src/db/init/images
       - ../backend/uploads:/app/uploads
       - ../backend/backend-docker.log:/app/backend-docker.log
+      - ../backend/.env.test:/app/.env.test
 
 
   mongodb:

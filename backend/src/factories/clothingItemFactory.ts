@@ -28,18 +28,17 @@ export const createClothingItemWithFactory = async (data: Partial<IClothingItem>
         ...data,
     };
 
-    // Validation of required fields
-
+    // double check of required fields (including image path)
     if (!itemData.scannerId || !itemData.name || !itemData.imagePath || !itemData.category || !itemData.size || !itemData.color) {
         logger.error("Request is missing required fields");
         throw new BadRequestError("Missing required fields");
-    };
+    }
 
     // Validate category (needs to be included in clothingCategories constant)
     if (!CLOTHING_CATEGORIES.includes(itemData.category)) {
         logger.error(`Invalid category: ${itemData.category}`);
         throw new BadRequestError(`Invalid category: ${itemData.category}`);
-    };
+    }
 
     // Create and save new clothingItem document
     const newItem = new ClothingItem(itemData);

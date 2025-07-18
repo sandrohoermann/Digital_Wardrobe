@@ -74,12 +74,6 @@ export const createOutfitWithFactory = async (data: Partial<IOutfit>) => {
       await validateClothingItemIds(outfitData[category], category);
     }
   }
-
-  //to ensure that the fav option is a boolean
-  if (typeof outfitData.fav === 'string') {
-    outfitData.fav = outfitData.fav === 'true';
-  }
-
   const newOutfit = new Outfit(outfitData);
   await newOutfit.save();
 

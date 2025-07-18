@@ -97,7 +97,7 @@ export function setupWebSocket(server: Server): void {
         });
       } else {
         logger.warn(`Received message from ${type} that is not a scanner ID: ${message.toString()}`);
-      };
+      }
     });
     
 
