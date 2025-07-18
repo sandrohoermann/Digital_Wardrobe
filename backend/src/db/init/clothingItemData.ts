@@ -1,10 +1,16 @@
+/**
+ * @file
+ * Contains seed data for the ClothingItem collection.
+ * Each object represents a clothing item with a unique ObjectId, scannerId, name, image path, and other attributes.
+ * Used for populating the database with initial clothing items.
+ */
 import { Types } from "mongoose";
 
 export const clothingItemSeedData = [
   {
     _id: new Types.ObjectId("6831daae0555f95357cc684c"),
     scannerId: "934726105983",
-    title: 'tank_top_001',
+    name: 'tank_top_001',
     imagePath: 'src/db/init/images/tank_top_001.png',
     inWardrobe: true,
     category: 'top',
@@ -16,7 +22,7 @@ export const clothingItemSeedData = [
   {
     _id: new Types.ObjectId("6831daae0555f95357cc684f"),
     scannerId: "205841739582",
-    title: 'jeans_001',
+    name: 'jeans_001',
     imagePath: 'src/db/init/images/jeans_001.png',
     inWardrobe: true,
     category: 'bottom',
@@ -28,7 +34,7 @@ export const clothingItemSeedData = [
   {
     _id: new Types.ObjectId("6831daae0555f95357cc6853"),
     scannerId: "617394820145",
-    title: 'shirt_001',
+    name: 'shirt_001',
     imagePath: 'src/db/init/images/shirt_001.png',
     inWardrobe: false,
     category: 'top',
@@ -40,7 +46,7 @@ export const clothingItemSeedData = [
   {
     _id: new Types.ObjectId("6831daae0555f95357cc6856"),
     scannerId: "908215746320",
-    title: 'kitten_heels_001',
+    name: 'kitten_heels_001',
     imagePath: 'src/db/init/images/kitten_heels_001.png',
     inWardrobe: true,
     category: 'shoes',
@@ -52,7 +58,7 @@ export const clothingItemSeedData = [
   {
     _id: new Types.ObjectId("6831daae0555f95357cc6859"),
     scannerId: "390572816493",
-    title: 'beanie_001',
+    name: 'beanie_001',
     imagePath: 'src/db/init/images/beanie_001.png',
     inWardrobe: true,
     category: 'headwear',
@@ -64,7 +70,7 @@ export const clothingItemSeedData = [
   {
     _id: new Types.ObjectId("6831daae0555f95357cc685c"),
     scannerId: "823165709413",
-    title: 'leggings_001',
+    name: 'leggings_001',
     imagePath: 'src/db/init/images/leggings_001.png',
     inWardrobe: false,
     category: 'tights',
@@ -76,7 +82,7 @@ export const clothingItemSeedData = [
   {
     _id: new Types.ObjectId("6831daaf0555f95357cc685f"),
     scannerId: "742806513297",
-    title: 'dress_001',
+    name: 'dress_001',
     imagePath: 'src/db/init/images/dress_001.png',
     inWardrobe: true,
     category: 'onePiece',
@@ -88,7 +94,7 @@ export const clothingItemSeedData = [
   {
     _id: new Types.ObjectId("6831daaf0555f95357cc6862"),
     scannerId: "521698703418",
-    title: 'sandals_001',
+    name: 'sandals_001',
     imagePath: 'src/db/init/images/sandals_001.png',
     inWardrobe: true,
     category: 'shoes',
@@ -100,7 +106,7 @@ export const clothingItemSeedData = [
   {
     _id: new Types.ObjectId("6831daaf0555f95357cc6865"),
     scannerId: "137602894530",
-    title: 'sunglasses_001',
+    name: 'sunglasses_001',
     imagePath: 'src/db/init/images/sunglasses_001.png',
     inWardrobe: true,
     category: 'accessories',
@@ -112,7 +118,7 @@ export const clothingItemSeedData = [
   {
     _id: new Types.ObjectId("6831daaf0555f95357cc6868"),
     scannerId: "804716293580",
-    title: 'hoodie_001',
+    name: 'hoodie_001',
     imagePath: 'src/db/init/images/hoodie_001.png',
     inWardrobe: false,
     category: 'top',
@@ -124,7 +130,7 @@ export const clothingItemSeedData = [
   {
     _id: new Types.ObjectId("6831daaf0555f95357cc686b"),
     scannerId: "296104837615",
-    title: 'trousers_001',
+    name: 'trousers_001',
     imagePath: 'src/db/init/images/trousers_001.png',
     inWardrobe: true,
     category: 'bottom',
@@ -136,7 +142,7 @@ export const clothingItemSeedData = [
   {
     _id: new Types.ObjectId("6831daaf0555f95357cc686e"),
     scannerId: "160473829541",
-    title: 'beret_001',
+    name: 'beret_001',
     imagePath: 'src/db/init/images/beret_001.png',
     inWardrobe: true,
     category: 'headwear',
@@ -148,7 +154,7 @@ export const clothingItemSeedData = [
   {
     _id: new Types.ObjectId("6831daaf0555f95357cc6871"),
     scannerId: "679382015347",
-    title: 'scarf_001',
+    name: 'scarf_001',
     imagePath: 'src/db/init/images/scarf_001.png',
     inWardrobe: false,
     category: 'accessories',
@@ -160,7 +166,7 @@ export const clothingItemSeedData = [
   {
     _id: new Types.ObjectId("6831daaf0555f95357cc6874"),
     scannerId: "541709382165",
-    title: 'coat_001',
+    name: 'coat_001',
     imagePath: 'src/db/init/images/coat_001.png',
     inWardrobe: true,
     category: 'top',
@@ -172,7 +178,7 @@ export const clothingItemSeedData = [
   {
     _id: new Types.ObjectId("6831daaf0555f95357cc6877"),
     scannerId: "702481639520",
-    title: 'skirt_001',
+    name: 'skirt_001',
     imagePath: 'src/db/init/images/skirt_001.png',
     inWardrobe: false,
     category: 'bottom',
@@ -184,7 +190,7 @@ export const clothingItemSeedData = [
   {
     _id: new Types.ObjectId("6831daaf0555f95357cc687a"),
     scannerId: "937205816430",
-    title: 'dress_002',
+    name: 'dress_002',
     imagePath: 'src/db/init/images/dress_002.png',
     inWardrobe: true,
     category: 'onePiece',
@@ -196,7 +202,7 @@ export const clothingItemSeedData = [
   {
     _id: new Types.ObjectId("6831daaf0555f95357cc687d"),
     scannerId: "483716205931",
-    title: 'boots_001',
+    name: 'boots_001',
     imagePath: 'src/db/init/images/boots_001.png',
     inWardrobe: true,
     category: 'shoes',
@@ -208,7 +214,7 @@ export const clothingItemSeedData = [
   {
     _id: new Types.ObjectId("6831daaf0555f95357cc6880"),
     scannerId: "219840376154",
-    title: 'belt_001',
+    name: 'belt_001',
     imagePath: 'src/db/init/images/belt_001.png',
     inWardrobe: false,
     category: 'accessories',
@@ -220,7 +226,7 @@ export const clothingItemSeedData = [
   {
     _id: new Types.ObjectId("6831daaf0555f95357cc6883"),
     scannerId: "806492315708",
-    title: 'headband_001',
+    name: 'headband_001',
     imagePath: 'src/db/init/images/headband_001.png',
     inWardrobe: true,
     category: 'headwear',
@@ -232,7 +238,7 @@ export const clothingItemSeedData = [
   {
     _id: new Types.ObjectId("6831daaf0555f95357cc6886"),
     scannerId: "964203175890",
-    title: 'overalls_001',
+    name: 'overalls_001',
     imagePath: 'src/db/init/images/overalls_001.png',
     inWardrobe: true,
     category: 'onePiece',
@@ -244,7 +250,7 @@ export const clothingItemSeedData = [
   {
     _id: new Types.ObjectId("6831daaf0555f95357cc6889"),
     scannerId: "315827604918",
-    title: 'tights_001',
+    name: 'tights_001',
     imagePath: 'src/db/init/images/tights_001.png',
     inWardrobe: true,
     category: 'tights',
@@ -256,7 +262,7 @@ export const clothingItemSeedData = [
   {
     _id: new Types.ObjectId("6831daaf0555f95357cc688c"),
     scannerId: "753024186093",
-    title: 'flip_flops_001',
+    name: 'flip_flops_001',
     imagePath: 'src/db/init/images/flip_flops_001.png',
     inWardrobe: false,
     category: 'shoes',
@@ -268,7 +274,7 @@ export const clothingItemSeedData = [
   {
     _id: new Types.ObjectId("6831daaf0555f95357cc688f"),
     scannerId: "130496720538",
-    title: 'cardigan_001',
+    name: 'cardigan_001',
     imagePath: 'src/db/init/images/cardigan_001.png',
     inWardrobe: true,
     category: 'top',
@@ -280,7 +286,7 @@ export const clothingItemSeedData = [
   {
     _id: new Types.ObjectId("6831daaf0555f95357cc6892"),
     scannerId: "506278491320",
-    title: 'necklace_001',
+    name: 'necklace_001',
     imagePath: 'src/db/init/images/necklace_001.png',
     inWardrobe: false,
     category: 'accessories',
@@ -292,7 +298,7 @@ export const clothingItemSeedData = [
   {
     _id: new Types.ObjectId("6831daaf0555f95357cc6895"),
     scannerId: "218960435872",
-    title: 'shorts_001',
+    name: 'shorts_001',
     imagePath: 'src/db/init/images/shorts_001.png',
     inWardrobe: true,
     category: 'bottom',
@@ -304,7 +310,7 @@ export const clothingItemSeedData = [
   {
     _id: new Types.ObjectId("6831daaf0555f95357cc6898"),
     scannerId: "184260953701",
-    title: 'sun_hat_001',
+    name: 'sun_hat_001',
     imagePath: 'src/db/init/images/sun_hat_001.png',
     inWardrobe: true,
     category: 'headwear',
@@ -316,7 +322,7 @@ export const clothingItemSeedData = [
   {
     _id: new Types.ObjectId("6831daaf0555f95357cc689b"),
     scannerId: "943186027514",
-    title: 'sweater_001',
+    name: 'sweater_001',
     imagePath: 'src/db/init/images/sweater_001.png',
     inWardrobe: true,
     category: 'top',
@@ -328,7 +334,7 @@ export const clothingItemSeedData = [
   {
     _id: new Types.ObjectId("6831daaf0555f95357cc689e"),
     scannerId: "390172864051",
-    title: 'blouse_001',
+    name: 'blouse_001',
     imagePath: 'src/db/init/images/blouse_001.png',
     inWardrobe: false,
     category: 'top',
@@ -340,7 +346,7 @@ export const clothingItemSeedData = [
   {
     _id: new Types.ObjectId("6831daaf0555f95357cc68a1"),
     scannerId: "682917430156",
-    title: 'sneakers_001',
+    name: 'sneakers_001',
     imagePath: 'src/db/init/images/sneakers_001.png',
     inWardrobe: true,
     category: 'shoes',

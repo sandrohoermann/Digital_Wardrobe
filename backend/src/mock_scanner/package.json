@@ -1,11 +1,10 @@
 {
   "name": "mock_api",
   "version": "1.0.0",
-  "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "tsc websocketMockApi.ts && node websocketMockApi.js"
-  }, 
+    "start": "ts-node mockWebsocketScanner.ts"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -17,6 +16,7 @@
   "devDependencies": {
     "@types/node": "^22.15.3",
     "@types/ws": "^8.18.1",
+    "ts-node": "^10.9.2",
     "typescript": "^5.8.3"
   }
 }
