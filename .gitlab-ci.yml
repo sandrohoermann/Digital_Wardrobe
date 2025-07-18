@@ -1,0 +1,44 @@
+image: node:22
+
+cache:
+  key: ${CI_COMMIT_REF_SLUG}
+  paths:
+    - backend/node_modules/
+
+stages:
+  - build
+  - test
+ 
+# This job builds the backend application.
+build-backend:
+  stage: build
+  script:
+    - cd backend
+    - npm ci
+    - npm run build
+  # builds backend only if the branch name contains 'backend' to save resources and avoid unnecessary builds
+  rules:
+    - if: '$CI_COMMIT_REF_NAME =~ /backend/'
+      when: always
+    - when: never
+
+# This job runs tests for the backend application.
+test-backend:
+  stage: test
+  script:
+    - cd backend
+    - mkdir uploads
+    - npm ci
+    - npm test
+  # runs tests for backend only if the branch name contains 'backend' to save resources and avoid unnecessary tests
+  rules:
+    - if: '$CI_COMMIT_REF_NAME =~ /backend/'
+      when: always
+    - when: never
+  artifacts:
+    when: always
+    reports:
+      junit: backend/junit.xml
+    paths:
+      - backend/coverage/
+      - backend/junit.xml

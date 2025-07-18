@@ -2,6 +2,11 @@ import * as fs from "node:fs";
 import path from "path";
 import logger from "../logger/logger";
 
+/**
+ * This util uses the Multer Library to locally delete the upload Files after they have been deleted by the logic.
+ * It first takes the full Path, then hardcodes the correct directory where to get the file from.
+ */
+
 export const deleteFile = (filePath: string) => {
     const filename = path.basename(filePath); // gets the full name of the Path
     const absolutePath = path.join("/app/uploads", filename); // hardcodes the correct root-directory ("app/uploads")

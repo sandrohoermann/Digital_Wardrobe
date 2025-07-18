@@ -1,98 +1,106 @@
-// Import required modules
+/**
+ * @file Authentication Controller
+ * 
+ * This module handles user authentication operations including:
+ * - User registration with validation and security checks
+ * - User login with email/password verification
+ * - JWT token generation and cookie management
+ * - Password hashing using bcrypt
+ * - Email validation with custom TLD restrictions
+ * 
+ * Security Features:
+ * - Strong password requirements
+ * - Email domain whitelist validation
+ * - Password hashing with salt
+ * - HTTP-only cookies for token storage
+ * - Generic error messages to prevent user enumeration
+ */
+
 import express from 'express';
 import { Request, Response } from "express";
 const authRouter = express.Router();
-import User from "../model/Users";
+import User from "../model/User";
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import validator from 'validator';
 import logger from '../logger/logger';
 import dotenv from 'dotenv';
-import { Document } from 'mongoose';
-import { validTLDs } from '../constants/validTLDs';
+import {validTLDs} from '../constants/validTLDs';
+import { IUser } from '../model/User';
 
-dotenv.config(); // Load environment variables from .env file
+// Load environment variables from .env file
+dotenv.config();
 
-// Interface to define the expected shape of a User document
-interface UserType extends Document {
-    name: string;
-    email: string;
-    password: string;
-}
 
-// Test endpoint to check if the route/controller is working
+/**
+ * Test endpoint to verify API connectivity
+ */
 export const test = async (_: Request, res: Response) => {
     try {
         res.status(200).json({ message: 'Test successful!' });
     } catch (error) {
-        console.error(error);
-        res.status(500).send('Error occured!');
+        logger.error(error, "Error occured");
+        res.status(500).send('Error occured');
     }
 }
 
 /**
- * Helper function to create a signed JWT token containing the user ID.
- *
- * - The JWT (JSON Web Token) is created using a secret key (`JWT_SECRET`)
- *   that should be stored securely in the `.env` file.
- * - The token contains the `_id` of the user in its payload.
- * - `expiresIn: "1d"` means the token is valid for 24 hours.
- *
- * JWT structure: Header (algorithm + type) + Payload (data) + Signature (hash)
+ * Creates a JWT token for user authentication
+ * Token expires in 1 day and contains the user's MongoDB ObjectId
+ * 
+ * @param _id - User's MongoDB ObjectId as string
+ * @returns Signed JWT token string
  */
-const createToken = (_id: string) => {
-    return jwt.sign(
-        { _id }, // Payload: only user ID
-        process.env.JWT_SECRET as string, // Secret used to sign token (stored in .env)
-        { expiresIn: "1d" } // Token will expire after 1 day
-    );
+const createToken = (_id : string) =>{
+    return jwt.sign({ _id },process.env.JWT_SECRET as string, {expiresIn : "1d" });
 }
 
 /**
- * Handles user registration
- *
- * Steps:
- * 1. Validate required fields
- * 2. Validate email format and domain TLD
- * 3. Validate password strength
- * 4. Check for existing user
- * 5. Hash password and save new user
- * 6. Create and return auth token in HTTP-only cookie
+ * User Registration Endpoint
+ * 
+ * Handles new user creation with comprehensive validation
+ * 
+ * @param req - Request object containing user registration data
+ * @param res - Response object
+ * @returns 201 with user data and auth cookie, or error response
  */
 export const register = async (req: Request, res: Response) => {
     try {
-        console.log("Registering user", req.body);
+        // Log registration attempt
+        logger.info("Registering user", req.body);
 
         const { name, email, password } = req.body;
 
-        // Check for required fields
+        // Ensure all mandatory fields are provided before proceeding
         if (!name || !email || !password) {
             logger.debug('Not all fields filled');
             res.status(400).send({ message: 'Please fill all fields' });
-            return;
+            return
         }
 
-        // Validate email structure
+        // Use validator library to check if email follows proper format (user@domain.tld)
         if (!validator.isEmail(email)) {
             logger.debug('Invalid email format');
             res.status(400).send({ message: 'Email is not valid' });
-            return;
+            return
         }
 
-        // Extract and validate domain TLD from email (e.g., ".de", ".org")
+        // Custom security check to only allow emails from approved domains
         try {
-            const domain = email.split("@")[1];
-            const tld = domain.split(".").pop();
+            const domain = email.split("@")[1]; // Extract domain part
+            const tld = domain.split(".").pop(); // Extract top-level domain
 
-            if (!tld || !validTLDs.includes(tld.toLowerCase()) || !email.includes("@")) {
-                res.status(400).send({ message: "Die Domain-Endung ist nicht erlaubt" });
+            // Check if TLD exists and is in our whitelist, also verify @ symbol exists
+            if(!tld || !validTLDs.includes(tld.toLowerCase()) || !email.includes("@")){
+                logger.error("This domain is not allowed");
+                res.status(400).send({ message: "This domain is not allowed" });
                 return;
             }
-        } catch (err) {
-            console.error("Error: " + err);
+        } catch(err){
+            logger.error("Error: " + err);
         }
 
-        // Enforce strong password policy using `validator` package
+        // Enforce strong password policy to enhance account security
         if (!validator.isStrongPassword(password)) {
             logger.debug('Weak password');
             res.status(400).send({
@@ -106,42 +114,43 @@ export const register = async (req: Request, res: Response) => {
             return;
         }
 
-        // Check if the user already exists in the database
+        // Prevent multiple accounts with the same email address
         const existingUser = await User.findOne({ email });
         if (existingUser) {
-            logger.debug('User already exists');
-            res.status(400).send({ message: 'This email is already taken' });
+            logger.info('User already exists');
+            res.status(409).send({ message: 'This email is already taken' });
             return;
         }
 
-        // Hash password using bcrypt
+        // Generate salt for password hashing
         const salt = await bcrypt.genSalt(10);
         const hashedPassword = await bcrypt.hash(password, salt);
 
-        // Create and save new user document
+        // Create new user document with hashed password
         const newUser = new User({
             name,
             email,
-            password: hashedPassword,
+            password: hashedPassword, // Store hashed password, never plaintext
         });
 
-        const userSaved = await newUser.save() as UserType;
-
-        // Create signed JWT token for the newly registered user
-        const token = createToken(String(userSaved._id));
+        const userSaved = await newUser.save() as IUser;
+        
+        // Generate JWT token for immediate authentication after registration
+        const token = createToken(userSaved._id.toString());
 
         logger.info('User created:', userSaved.email);
 
-        // Set cookie with token to authenticate the user in future requests
+        // Set secure HTTP-only cookie with JWT token
         res
             .cookie("token", token, {
-                httpOnly: true, // Can't be accessed via JavaScript (secure)
-                secure: process.env.NODE_ENV === "production", // Only secure in production
-                sameSite: "lax", // Prevent CSRF in most cases
-                maxAge: 1000 * 60 * 60 * 24, // Valid for 1 day
+                httpOnly: true,
+                secure: process.env.NODE_ENV === "production",
+                sameSite: "lax",
+                maxAge: 1000 * 60 * 60 * 24, // 1 day expiration
             })
             .status(201)
             .json({
+                _id: userSaved._id,
                 name: userSaved.name,
                 email: userSaved.email,
             });
@@ -152,73 +161,75 @@ export const register = async (req: Request, res: Response) => {
     }
 };
 
-/**
- * Handles user login
- *
- * Steps:
- * 1. Find user by email
- * 2. Compare passwords using bcrypt
- * 3. If valid, generate JWT and send it in HTTP-only cookie
- */
-export const login = async (req: Request, res: Response) => {
-    try {
-        const loginUser = await User.findOne({ email: req.body.email });
 
-        // If user does not exist
-        if (!loginUser) {
+/**
+ * User Login Endpoint
+ * 
+ * Handles user authentication with email and password
+ * 
+ * @param req - Request object containing login credentials (email, password)
+ * @param res - Response object
+ * @returns 200 with user data and auth cookie, or 401 for invalid credentials
+ */
+export const login = async (req: Request, res: Response) =>{
+    try{
+        // Find user by email address in database
+        const loginUser = await User.findOne({email: req.body.email});
+
+        if(!loginUser){
             res.status(401).json({
                 message: "Email or Password invalid",
-                status: "401 Not Found"
+                status: "401 Unauthorized"
             });
-            logger.debug("Email does not exist");
+            logger.info("Email does not exist");
             return;
         }
 
-        // Compare provided password with stored hash
+        // Use bcrypt to compare provided password with stored hash
         const validPassword = await bcrypt.compare(
-            req.body.password,
+            req.body.password, 
             loginUser.password
-        );
+        )
+
+        // Log the password attempt (WARNING: This should be removed in production!)
+        logger.info(req.body.password);
 
         if (!validPassword) {
-            res.status(400).json({
-                message: "Invalid password",
-                status: "400 Bad Request",
+            res.status(401).json({
+                message: "Email or Password invalid",
+                status: "401 Unauthorized",
             });
             logger.debug("Wrong password");
             return;
         }
 
-        // Create JWT token with user's ID if login is successful
-        const token = createToken(loginUser._id as string);
+        // Generate JWT token for authenticated user
+        const token = createToken(loginUser._id.toString());
 
-        /**
-         * Send token in HTTP-only cookie.
-         *
-         * - The token can be used for authentication on protected routes.
-         * - HTTP-only ensures it cannot be accessed via client-side JS, adding security.
-         * - This approach avoids storing tokens in localStorage/sessionStorage, reducing XSS risk.
-         */
+        // Configure secure cookie with authentication token
         res
             .cookie("token", token, {
-                httpOnly: true,
+                httpOnly: true, 
                 secure: process.env.NODE_ENV === "production",
                 sameSite: "lax",
                 maxAge: 1000 * 60 * 60 * 24,
             })
             .status(200)
             .json({
+                _id: loginUser._id,
                 name: loginUser.name,
                 email: loginUser.email,
             });
 
-    } catch (error) {
+    }catch(error){
         logger.error(error, "Error logging in");
         res.status(500).json({
-            status: "500 Internal Server Error",
-            message: "500 Internal Server Error, User not logged in",
+            status: "Internal Server Error",
+            message: "Internal Server Error",
         });
     }
-};
+}
+
+
 
 export default authRouter;

@@ -1,6 +1,6 @@
 export interface IOutfitCategory {
-    _id: string,
-    name: string,
-    dateCreated: Date,
-    description?: string,
+    _id: string;
+    name: string;
+    dateCreated: Date;
+    description?: string;
 }

@@ -14,6 +14,7 @@ const clientTypes = new Map<WebSocket, ClientType>();
 export function setupWebSocket(server: Server): void {
   const wss = new WebSocketServer({ server });
 
+  // When a client is trying to connect
   wss.on('connection', (ws: WebSocket, req) => {
     logger.info('New client is trying to connect');
     let clientType: ClientType | undefined;
@@ -22,6 +23,7 @@ export function setupWebSocket(server: Server): void {
       const { query } = parse(req.url!, true);
       const q = query.client;
 
+      // Check if the client type is 'scanner' or 'frontend'
       if (q === 'scanner' || q === 'frontend') {
         clientType = q;
         clientTypes.set(ws, clientType);
@@ -37,7 +39,8 @@ export function setupWebSocket(server: Server): void {
       ws.close();
       return;
     }
-
+    
+    // Adding the clent to the appropriate set
     if (clientType === 'scanner') {
       scanners.add(ws);
       logger.info('RFID scanner connected');
@@ -68,7 +71,7 @@ export function setupWebSocket(server: Server): void {
             if (!newInWardrobe) {
               update.$inc = { numWear: 1 };
             }
-
+            // update the item in the database
             await ClothingItem.updateOne({ _id: item._id }, update);
             inWardrobeStatus = newInWardrobe;
           }
@@ -78,6 +81,7 @@ export function setupWebSocket(server: Server): void {
           logger.error(err, 'DB-error while searching for scannerId');
         }
 
+        // Prepare the response object
         const response = {
           scannerID: scannerId,
           createClothingItem: !clothingItemExists,
@@ -93,7 +97,7 @@ export function setupWebSocket(server: Server): void {
         });
       } else {
         logger.warn(`Received message from ${type} that is not a scanner ID: ${message.toString()}`);
-      };
+      }
     });
     
 

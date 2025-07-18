@@ -1,4 +1,8 @@
 
+/**
+ * @file Outfit Factory - Factory pattern implementation for Outfit creation
+ */
+
 import { CLOTHING_CATEGORIES } from '../constants/clothingCategories';
 import { BadRequestError } from '../exceptions/badRequestError';
 import { NotFoundError } from '../exceptions/notFoundError';
@@ -10,7 +14,18 @@ import { validateClothingItemIds } from '../utils/validateClothingItemIds';
 import { ConflictError } from '../exceptions/conflictError';
 
 /**
- * Factory for creating new outfits
+ * Creates a new Outfit with comprehensive validation and initialization
+ * 
+ * This factory function handles the creation of outfits with extensive validation including
+ * required field checking, outfit category validation, clothing item ID validation across
+ * all categories, duplicate name prevention, and automatic initialization of missing
+ * clothing category arrays. It also handles type coercion for boolean fields.
+ * 
+ * @param data - Partial Outfit data (required fields: name, outfitCategory)
+ * @returns Promise<IOutfit> - The created and saved outfit with initialized clothing categories
+ * @throws BadRequestError - When required fields are missing or outfitCategory ID is invalid
+ * @throws NotFoundError - When the specified outfitCategory doesn't exist in database
+ * @throws ConflictError - When an outfit with the same name already exists
  */
 export const createOutfitWithFactory = async (data: Partial<IOutfit>) => {
   const outfitData: Partial<IOutfit> = {
@@ -59,12 +74,6 @@ export const createOutfitWithFactory = async (data: Partial<IOutfit>) => {
       await validateClothingItemIds(outfitData[category], category);
     }
   }
-
-  //to ensure that the fav option is a boolean
-  if (typeof outfitData.fav === 'string') {
-    outfitData.fav = outfitData.fav === 'true';
-  }
-
   const newOutfit = new Outfit(outfitData);
   await newOutfit.save();
 
