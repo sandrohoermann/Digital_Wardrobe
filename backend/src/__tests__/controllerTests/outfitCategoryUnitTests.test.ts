@@ -1,12 +1,12 @@
 /**
- * Jest unit tests for the Outfit Controller endpoints.
+ * Jest unit tests for the OutfitCategory Controller endpoints.
  *
  * This file tests all main controller endpoints:
- * - createOutfit
- * - getOutfits
- * - getOutfitById
- * - updateOutfit
- * - deleteOutfit
+ * - createOutfitCategory
+ * - getOutfitCategories
+ * - getOutfitCategoryById
+ * - updateOutfitCategory
+ * - deleteOutfitCategory
  *
  * Each test mocks Mongoose models and logger, and covers success and error scenarios.
  */
@@ -15,12 +15,12 @@ import {
     createOutfitCategory,
     getOutfitCategories,
     getOutfitCategoryById,
-    updateOutfitCategory
+    updateOutfitCategory,
+    deleteOutfitCategory
 } from '../../controller/outfitCategoryController';
 import OutfitCategory from '../../model/OutfitCategory';
 import {createOutfitCategoryWithFactory} from '../../factories/outfitCategoryFactory';
 import {BadRequestError} from "../../exceptions/badRequestError";
-//import Outfit from '../../model/Outfit';
 
 
 jest.mock('../../model/OutfitCategory');
@@ -225,6 +225,84 @@ describe('OutfitCategory Controller', () => {
             (OutfitCategory.findById as jest.Mock).mockRejectedValue(new Error('DB crash'));
 
             await getOutfitCategoryById(req, res);
+
+            expect(res.status).toHaveBeenCalledWith(500);
+            expect(res.json).toHaveBeenCalledWith({ error: "Internal server error" });
+        });
+    });
+    // deleteOutfitCategory-Tests
+    describe('deleteOutfitCategory', () => {
+        // Import Outfit model for dependency checking
+        const Outfit = require('../../model/Outfit').default;
+        
+        // Setting valid ID before each test
+        beforeEach(() => {
+            req.params = { outfitCategoryId: '60d0fe4f5311236168a109ca' };
+        });
+
+        // Invalid ID test
+        it('should return 400 for invalid ObjectID format', async () => {
+            req.params.outfitCategoryId = 'invalidid';
+            jest.spyOn(mongoose, 'isValidObjectId').mockReturnValue(false);
+
+            await deleteOutfitCategory(req, res);
+
+            expect(res.status).toHaveBeenCalledWith(400);
+            expect(res.json).toHaveBeenCalledWith({ error: "Invalid OutfitCategory ID" });
+        });
+
+        // Category still in use test
+        it('should return 400 if category is still used by outfits', async () => {
+            jest.spyOn(mongoose, 'isValidObjectId').mockReturnValue(true);
+            // Mock that category is still in use
+            (Outfit.exists as jest.Mock).mockResolvedValue({ _id: 'someOutfitId' });
+
+            await deleteOutfitCategory(req, res);
+
+            expect(Outfit.exists).toHaveBeenCalledWith({ outfitCategory: req.params.outfitCategoryId });
+            expect(res.status).toHaveBeenCalledWith(400);
+            expect(res.json).toHaveBeenCalledWith({ 
+                error: "Cannot delete this category: still used by outfits" 
+            });
+        });
+
+        // Category not found test
+        it('should return 404 if category not found', async () => {
+            jest.spyOn(mongoose, 'isValidObjectId').mockReturnValue(true);
+            (Outfit.exists as jest.Mock).mockResolvedValue(null); // Category not in use
+            (OutfitCategory.findByIdAndDelete as jest.Mock).mockResolvedValue(null); // Category not found
+
+            await deleteOutfitCategory(req, res);
+
+            expect(OutfitCategory.findByIdAndDelete).toHaveBeenCalledWith(req.params.outfitCategoryId);
+            expect(res.status).toHaveBeenCalledWith(404);
+            expect(res.json).toHaveBeenCalledWith({ error: "OutfitCategory not found" });
+        });
+
+        // Successful deletion test
+        it('should return 200 and confirmation message on successful deletion', async () => {
+            jest.spyOn(mongoose, 'isValidObjectId').mockReturnValue(true);
+            const deletedCategory = { _id: req.params.outfitCategoryId, name: 'TestCategory' };
+            (Outfit.exists as jest.Mock).mockResolvedValue(null); // Category not in use
+            (OutfitCategory.findByIdAndDelete as jest.Mock).mockResolvedValue(deletedCategory);
+
+            await deleteOutfitCategory(req, res);
+
+            expect(Outfit.exists).toHaveBeenCalledWith({ outfitCategory: req.params.outfitCategoryId });
+            expect(OutfitCategory.findByIdAndDelete).toHaveBeenCalledWith(req.params.outfitCategoryId);
+            expect(res.status).toHaveBeenCalledWith(200);
+            expect(res.json).toHaveBeenCalledWith({
+                message: expect.stringContaining('successfully deleted'),
+                deletedCategory: deletedCategory
+            });
+        });
+
+        // Server error test
+        it('should return 500 on server error', async () => {
+            jest.spyOn(mongoose, 'isValidObjectId').mockReturnValue(true);
+            (Outfit.exists as jest.Mock).mockRejectedValue(new Error('Database error'));
+
+            await deleteOutfitCategory(req, res);
 
             expect(res.status).toHaveBeenCalledWith(500);
             expect(res.json).toHaveBeenCalledWith({ error: "Internal server error" });

@@ -19,7 +19,7 @@ const AddClothes = () => {
   const [category, setCategory] = useState<ClothingCategory | "">("");
   const [size, setSize] = useState("");
   const [color, setColor] = useState("");
-  const [title, setTitle] = useState("");
+  const [name, setName] = useState("");
   const [image, setImage] = useState<File | null>(null);
 
   // Optional barcode passed via route parameter
@@ -57,8 +57,8 @@ const AddClothes = () => {
         <div className="clothes-selection-buttons">
           {/* Title field */}
           <div className="add-clothes-title">
-            <p>Title</p>
-            <TextBox value={title} onChange={setTitle} />
+            <p>Name</p>
+            <TextBox value={name} onChange={setName} />
           </div>
           {/* Category dropdown */}
           <div className="clothing-categories">
@@ -102,7 +102,7 @@ const AddClothes = () => {
 
                 try {
                   await createClothingItem({
-                    title,
+                    name,
                     scannerId: barcode || "",
                     category,
                     size,

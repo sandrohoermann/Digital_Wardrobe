@@ -1,14 +1,5 @@
 import express from "express";
-//import mongoose, {Types} from "mongoose";
-//import multer from "multer";
-//import path from "path";
-//import { v4 as uuidv4 } from "uuid";
-//import fs from "fs";
-
 import { createClothingItem, deleteClothingItem, getClothingItems, updateClothingItem, getClothingItemById } from "../controller/clothingController"
-
-
-
 
 
 const clothingRouter = express.Router();
@@ -43,8 +34,24 @@ const clothingRouter = express.Router();
  *                   $ref: '#/components/schemas/ClothingItemResponse'
  *       400:
  *         description: Bad request, possibly due to missing required fields or invalid data
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ *                   example: "Missing required fields"
  *       500:
  *         description: Internal server error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ *                   example: "Internal server error"
  */
 clothingRouter.post("/createClothingItem", createClothingItem);
 
@@ -67,6 +74,14 @@ clothingRouter.post("/createClothingItem", createClothingItem);
  *                 $ref: '#/components/schemas/ClothingItemResponse'
  *       500:
  *         description: Internal server error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: "Internal server error"
  */
 clothingRouter.get("/getClothingItems", getClothingItems);
 
@@ -91,7 +106,7 @@ clothingRouter.get("/getClothingItems", getClothingItems);
  *         multipart/form-data:
  *           schema:
  *              allOf:
- *                  - $ref: '#/components/schemas/ClothingItemRequest'
+ *                  - $ref: '#/components/schemas/ClothingItemUpdateRequest'
  *     responses:
  *       200:
  *         description: ClothingItem successfully updated
@@ -104,10 +119,34 @@ clothingRouter.get("/getClothingItems", getClothingItems);
  *                   $ref: '#/components/schemas/ClothingItemResponse'
  *       400:
  *         description: Invalid clothing ID format, disallowed update field or invalid clothing category
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: "Invalid ObjectId format"
  *       404:
  *         description: Clothing item not found
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: "Clothing item not found"
  *       500:
  *         description: Internal server error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: "Internal server error"
  */
 clothingRouter.patch("/:clothingId", updateClothingItem);
 
@@ -135,10 +174,34 @@ clothingRouter.patch("/:clothingId", updateClothingItem);
  *               $ref: '#/components/schemas/ClothingItemResponse'
  *       400:
  *         description: Invalid clothingId format
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: "Invalid ObjectId format"
  *       404:
  *         description: ClothingItem not found
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: "Clothing item not found"
  *       500:
  *         description: Internal server error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: "Internal server error"
  */
 clothingRouter.get("/:clothingId", getClothingItemById);
 
@@ -167,13 +230,37 @@ clothingRouter.get("/:clothingId", getClothingItemById);
  *               properties:
  *                 message:
  *                   type: string
- *                   example: "Clothing item with id: 6834659e918fb69d6ce7b1e2 and title: jeans_001 deleted successfully"
+ *                   example: "Clothing item with id: 6834659e918fb69d6ce7b1e2 and name: jeans_001 deleted successfully"
  *       400:
  *         description: Invalid clothingId or ClothingItem is still used in an outfit
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: "Cannot delete this clothing item: still used in at least one outfit."
  *       404:
  *         description: Clothing item not found
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: "Clothing item not found"
  *       500:
  *         description: Internal server error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: "Internal server error"
  */
 clothingRouter.delete("/:clothingId", deleteClothingItem);
 

@@ -1,7 +1,16 @@
 {
+  "compilerOptions": {
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "module": "commonjs"
+  },
   "files": [],
   "references": [
-    { "path": "./frontend/tsconfig.app.json" },
-    { "path": "./backend/tsconfig.node.json" }
+    {
+      "path": "./frontend/tsconfig.app.json"
+    },
+    {
+      "path": "./backend/tsconfig.node.json"
+    }
   ]
 }

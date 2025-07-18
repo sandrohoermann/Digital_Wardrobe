@@ -53,7 +53,7 @@ const Home = () => {
           {randomClothingItems.map((item, index) => (
             <div className="outfit-box" key={index}>
               <ClothesBox
-                title={item.title}
+                name={item.name}
                 category={item.category}
                 inWardrobe={item.inWardrobe}
                 imagePath={item.imagePath}

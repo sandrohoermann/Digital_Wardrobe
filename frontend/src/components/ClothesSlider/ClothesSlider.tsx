@@ -77,7 +77,7 @@ const ClothesSlider: React.FC<ClothesSliderProps> = ({
             >
               {/* Render clothing item */}
               <ClothesBox
-                title={item.title}
+                name={item.name}
                 category={item.category}
                 inWardrobe={item.inWardrobe}
                 fav={item.fav}
