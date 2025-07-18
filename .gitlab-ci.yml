@@ -27,6 +27,7 @@ test-backend:
   stage: test
   script:
     - cd backend
+    - mkdir uploads
     - npm ci
     - npm test
   # runs tests for backend only if the branch name contains 'backend' to save resources and avoid unnecessary tests
