@@ -1,3 +1,17 @@
+/**
+ * @file Clothing Controller - Handles CRUD operations for ClothingItem entities
+ *
+ * This module provides Express route handlers for managing clothing items in the digital wardrobe application.
+ * It includes functionality for creating, reading, updating, and deleting clothing items, with integrated
+ * file upload handling via multer and comprehensive validation.
+ *
+ * Key features:
+ * - Image upload and management using multer
+ * - Factory pattern for item creation with validation
+ * - Dependency checking before deletion (prevents deletion if item is used in outfits)
+ * - URL transformation for serving images to frontend
+ */
+
 import { Request, Response } from "express";
 import ClothingItem from "../model/ClothingItem";
 import logger from "../logger/logger";
@@ -9,14 +23,20 @@ import { uploadImage } from "../utils/multerUploads";
 import { BadRequestError } from "../exceptions/badRequestError";
 import { deleteFile } from "../utils/multerDelete";
 
-
-// Create a new ClothingItem and add to MongoDB database
+/**
+ * Creates a new ClothingItem with image upload functionality
+ *
+ * This endpoint handles the creation of new clothing items with required image upload.
+ * The function uses multer middleware for file upload handling and the factory pattern
+ * for item creation with built-in validation.
+ */
 export const createClothingItem = async (req: Request, res: Response) => {
     uploadImage(req, res, async (err: any) => {
         if (err) {
             logger.error(err, "Multer error");
-            return res.status(400).json({error: "File upload failed"});
+            return res.status(400).json({ error: "File upload failed" });
         }
+
         try {
             if (!req.file) {
                 res.status(400).json({ error: "Image file is required" });
@@ -27,7 +47,7 @@ export const createClothingItem = async (req: Request, res: Response) => {
                 imagePath: `uploads/${req.file.filename}`, // setting the actual stored file path instead of an imageString
             };
             const newItem = await createClothingItemWithFactory(itemData);
-         res.status(201).json({ message: "New clothing item created", item: newItem });
+            res.status(201).json({ message: "New clothing item created", item: newItem });
 
         } catch (error) {
 
@@ -40,10 +60,15 @@ export const createClothingItem = async (req: Request, res: Response) => {
             res.status(500).json({ error: "Internal server error" });
         }
     });
+
 };
 
-
-// Get all ClothingItems and send them as a JSON response
+/**
+ * Retrieves all ClothingItems from the database
+ *
+ * This endpoint fetches all clothing items and transforms their image paths to full URLs
+ * for frontend usage.
+ */
 export const getClothingItems = async (_: Request, res: Response) => {
     try {
 
@@ -69,9 +94,13 @@ export const getClothingItems = async (_: Request, res: Response) => {
 };
 
 
-// Update a ClothingItem selected by ID
-
-
+/**
+ * Updates an existing ClothingItem by ID with optional image replacement
+ *
+ * This endpoint allows partial updates to clothing items with optional image upload.
+ * It validates the ObjectId format, restricts updates to allowed fields, and handles
+ * image file replacement by deleting the old image and storing the new one.
+ */
 export const updateClothingItem = async (req: Request, res: Response) => {
     uploadImage(req, res, async (err: any) => {
         if (err) {
@@ -153,7 +182,12 @@ export const updateClothingItem = async (req: Request, res: Response) => {
 };
 
 
-// Get a single ClothingItem by ID
+/**
+ * Retrieves a single ClothingItem by its MongoDB ObjectId
+ *
+ * This endpoint fetches a specific clothing item and transforms its image path to a full URL
+ * for frontend usage. It validates the ObjectId format before attempting the database query.
+ */
 export const getClothingItemById = async (req: Request, res: Response) => {
     try {
         const { clothingId } = req.params;
@@ -187,7 +221,13 @@ export const getClothingItemById = async (req: Request, res: Response) => {
     }
 };
 
-// Delete a ClothingItem by ID
+/**
+ * Deletes a ClothingItem by ID with dependency validation
+ *
+ * This endpoint safely deletes a clothing item after checking that it's not being used
+ * in any existing outfits. It also handles cleanup of the associated image file from
+ * the filesystem.
+ */
 export const deleteClothingItem = async (req: Request, res: Response) => {
     try {
         const { clothingId } = req.params;

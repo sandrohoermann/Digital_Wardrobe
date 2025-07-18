@@ -464,7 +464,7 @@ describe('Outfit Controller', () => {
             await deleteOutfit(req, res);
 
             expect(res.status).toHaveBeenCalledWith(500);
-            expect(res.send).toHaveBeenCalledWith("Internal server error");
+            expect(res.json).toHaveBeenCalledWith("Internal server error");
         });
     });
 });
