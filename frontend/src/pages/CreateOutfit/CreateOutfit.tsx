@@ -11,8 +11,14 @@ import {getOutfitCategories} from "../../api/OutfitCategoryApi.tsx";
 import {useWardrobeLiveUpdate} from "../../custom_hooks/wardrobeLiveUpdate.tsx";
 import { IOutfitCategory } from "../../interfaces/OutfitCategoryInterface.tsx";
 import { IClothingItem } from "../../interfaces/ClothingItemInterface.tsx";
-
-
+/**
+ * CreateOutfit.tsx
+ *
+ * Page for creating a new outfit.
+ * - Allows users to select items from each clothing category
+ * - Submits the outfit with title and category to the backend
+ * - Uses live wardrobe updates via custom hook
+ */
 const CreateOutfit = () => {
   const [selectedOutfitCategoryName, setSelectedOutfitCategoryName] = useState<string>("");
   const [outfitCategories, setOutfitCategories] = useState<IOutfitCategory[]>([]);
@@ -23,6 +29,7 @@ const CreateOutfit = () => {
     // Custom hook to handle live updates from the wardrobe
     useWardrobeLiveUpdate(setClothingItems);
 
+  // Load clothing items and outfit categories on mount
     useEffect(() => {
     const fetchData = async () => {
       try {
@@ -40,6 +47,7 @@ const CreateOutfit = () => {
     fetchData();
   }, []);
 
+  // Handle submission of the outfit form
   const handleSubmit = async () => {
     if (!name) {
       alert("Please insert a title");
@@ -80,6 +88,7 @@ const CreateOutfit = () => {
     }
   };
 
+  // Toggles selection for a given clothing item
   const handleSelectItem = (category: ClothingCategory, itemId: string) => {
     setSelectedItems((prev) => {
       const currentItems = prev[category] || [];
@@ -93,7 +102,7 @@ const CreateOutfit = () => {
     });
   };
 
-  //filter fetches clothes
+  //filter fetches clothing items by category
   const top = clothingItems.filter((item) => item.category === "top");
   const bottom = clothingItems.filter((item) => item.category === "bottom");
   const onePiece = clothingItems.filter((item) => item.category === "onePiece");
@@ -111,11 +120,13 @@ const CreateOutfit = () => {
         <h2>Click on the items to select</h2>
       </div>
       <div className="outline-box-create-outfit">
+        {/* Title input */}
         <div className="add-title">
           <h3>Title of your outfit</h3>
           <TextBox value={name} onChange={setName} placeholder={"Your title"} />
           <BlackLine />
         </div>
+        {/* Outfit category selector */}
         <div className="outfit-category-create-outfit">
           <h3>Outfit category</h3>
           <ComboxField
@@ -126,6 +137,7 @@ const CreateOutfit = () => {
           />
         </div>
         <BlackLine />
+        {/* Sliders for each clothing category */}
         <div className="slider-style-create-outfit">
           <h3>Select top</h3>
           {(() => {
@@ -252,6 +264,7 @@ const CreateOutfit = () => {
           })()}
         </div>
         <BlackLine />
+        {/* Submit button */}
         <div className="submit-button">
           <button className="submit" onClick={handleSubmit}>
             Submit
