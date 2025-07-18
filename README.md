@@ -1,5 +1,7 @@
 This README provides a guide on how to setup this project properly. For further information about the project, take a look at the [Wiki](https://gitlab.mi.hdm-stuttgart.de/se3-projekt/digital-wardrobe/-/wikis/home).
 
+
+
 # Setting up the project
 
 ## Requirements
@@ -17,6 +19,8 @@ To get a local instance of this project, navigate to the folder where you want t
 * Navigate to the ```/frontend``` folder within the project.
 * Execute ```npm install``` to install all the dependencies needed within the frontend.
 * To start the frontend, execute ```npm run dev```.
+
+> When you're on the Website, you first have to sign up in order to be able to see the clothing items. For this, click on the "User Icon" in the top right corner and sign up or log yourself in.
 
 ## Backend & Database
 
