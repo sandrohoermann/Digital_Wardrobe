@@ -13,13 +13,12 @@
  *   - 'checkInClothingItem' → responds with a clothing item ID from the database.
  * 
  * How to use:
- * 1. Start the client. (navigate to the mock_scanner folder within the console and run 'ts-node .\mockWebsocketScanner.ts')
- * 2. Enter '1' to send a new ID to the server.
- * 3. Enter '2' to send a clothing item ID from the database. 
- * 4. Enter '3' to close the client.
- * 5. Enter any other input to send it to the server.
- * 
- * Please note, that the dependencies 'ws', 'readline', and 'mongoose' must be installed.
+ * 1. Navigate to the /mock_scanner folder within the console and run 'npm install' to install dependencies.
+ * 2. Start the client by running 'npm start'.
+ * 3. Enter '1' to send a new ID to the server.
+ * 4. Enter '2' to send a clothing item ID from the database. 
+ * 5. Enter '3' to close the client.
+ * 6. Enter any other input to send it to the server.
  **/
 
 import { WebSocket } from 'ws';
