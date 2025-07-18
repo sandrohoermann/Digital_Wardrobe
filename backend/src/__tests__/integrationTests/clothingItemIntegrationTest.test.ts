@@ -3,7 +3,6 @@ import mongoose from 'mongoose';
 import app from '../../index';
 import ClothingItem from '../../model/ClothingItem';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import path from "path";
 
 
 // Memory server setup and delete after use
@@ -45,7 +44,7 @@ describe('ClothingItem CRUD Integration', () => {
             .field('inWardrobe', 'true')
             .field('numWear', '1')
             .field('fav', 'false')
-            .attach('imagePath', path.resolve(__dirname, '../../db/init/images/belt_001.jpg'));
+            .attach('imagePath', 'src/db/init/images/beanie_001.png');
 
         expect(res.status).toBe(201);
         expect(res.body.item.name).toBe('New');
@@ -78,5 +77,36 @@ describe('ClothingItem CRUD Integration', () => {
 
         const deleted = await ClothingItem.findById(item._id);
         expect(deleted).toBeNull();
+    });
+
+    it('returns 400 if required fields are missing', async () => {
+        const res = await request(app)
+            .post('/api1/clothing-items/createClothingItem')
+            .field('scannerId', '1234567891019')
+            // missing: name, category, size, color, image
+            .attach('imagePath', 'src/db/init/images/beanie_001.png');
+
+        expect(res.status).toBe(400);
+        expect(res.body.error).toBeDefined();
+    });
+
+    it('returns 404 if item to update does not exist', async () => {
+        const nonExistentId = new mongoose.Types.ObjectId();
+
+        const res = await request(app)
+            .patch(`/api1/clothing-items/${nonExistentId}`)
+            .send({ color: 'pink' });
+
+        expect(res.status).toBe(404);
+        expect(res.body.error || res.body.message).toBeDefined();
+    });
+
+    it('returns 404 if item to delete does not exist', async () => {
+        const nonExistentId = new mongoose.Types.ObjectId();
+
+        const res = await request(app).delete(`/api1/clothing-items/${nonExistentId}`);
+
+        expect(res.status).toBe(404);
+        expect(res.body.error || res.body.message).toBeDefined();
     });
 });
