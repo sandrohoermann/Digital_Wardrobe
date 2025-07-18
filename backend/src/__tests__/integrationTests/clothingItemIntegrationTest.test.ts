@@ -45,7 +45,7 @@ describe('ClothingItem CRUD Integration', () => {
             .field('inWardrobe', 'true')
             .field('numWear', '1')
             .field('fav', 'false')
-            .attach('imagePath', path.join(__dirname, '../testImages/test.jpg'));
+            .attach('imagePath', path.resolve(__dirname, '../../db/init/images/belt_001.jpg'));
 
         expect(res.status).toBe(201);
         expect(res.body.item.name).toBe('New');
