@@ -55,6 +55,7 @@ In order to make testing the functionality of the hardware easier, we decided to
 * Flash Raspberry Pi OS (64-Bit) onto the SD-Card
 * Insert the SD-Card into the Raspberry Pi
 * Clone this project onto the Raspberry Pi and open it in your preferred IDE
+* Connect the scanner to your Raspberry Pi (Further information regarding the hardware setup can be read [here](https://www.az-delivery.de/en/products/rfid-kit-kostenfreies-e-book))
 
 > In order to be able to test the Hardware from anywhere, we decided to use the ZeroTier VPN. For the Hardware to be
 > able to connect to the backend, you need to create a profile within the ZeroTier to the network. If you want to try it 
