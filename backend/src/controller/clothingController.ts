@@ -12,40 +12,34 @@ import { deleteFile } from "../utils/multerDelete";
 
 // Create a new ClothingItem and add to MongoDB database
 export const createClothingItem = async (req: Request, res: Response) => {
-    // Validation of required fields
-    /*if (!req.body.scannerId || !req.body.name || !req.body.category || !req.body.size || !req.body.color) {
-        logger.error("Request is missing required fields");
-        throw new BadRequestError("Missing required fields");
-    }*/
     uploadImage(req, res, async (err: any) => {
         if (err) {
             logger.error(err, "Multer error");
             return res.status(400).json({error: "File upload failed"});
         }
+        try {
+            if (!req.file) {
+                res.status(400).json({ error: "Image file is required" });
+                return;
+            }
+            const itemData = {
+                ...req.body,    // the normal body of the Item as defined through the factory
+                imagePath: `uploads/${req.file.filename}`, // setting the actual stored file path instead of an imageString
+            };
+            const newItem = await createClothingItemWithFactory(itemData);
+         res.status(201).json({ message: "New clothing item created", item: newItem });
+
+        } catch (error) {
+
+            if (error instanceof BadRequestError) {
+                logger.error(error, "Validation error");
+                res.status(400).json({ error: error.message });
+                return;
+            }
+            logger.error(error, "Error uploading clothing item:");
+            res.status(500).json({ error: "Internal server error" });
+        }
     });
-
-    try {
-        if (!req.file) {
-            res.status(400).json({ error: "Image file is required" });
-            return;
-        }
-        const itemData = {
-            ...req.body,    // the normal body of the Item as defined through the factory
-            imagePath: `uploads/${req.file.filename}`, // setting the actual stored file path instead of an imageString
-        };
-        const newItem = await createClothingItemWithFactory(itemData);
-        res.status(201).json({ message: "New clothing item created", item: newItem });
-
-    } catch (error) {
-
-        if (error instanceof BadRequestError) {
-            logger.error(error, "Validation error");
-            res.status(400).json({ error: error.message });
-            return;
-        }
-        logger.error(error, "Error uploading clothing item:");
-        res.status(500).json({ error: "Internal server error" });
-    }
 };
 
 

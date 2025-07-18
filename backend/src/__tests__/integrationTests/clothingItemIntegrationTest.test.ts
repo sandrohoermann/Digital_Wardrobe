@@ -2,21 +2,34 @@ import request from 'supertest';
 import mongoose from 'mongoose';
 import app from '../../index';
 import ClothingItem from '../../model/ClothingItem';
+import { MongoMemoryServer } from 'mongodb-memory-server';
 
 
-const mongoUrl = process.env.MONGO_URL || 'mongodb://blabla:password@localhost:27017/myWardrobe?authSource=admin';
+// Memory server setup and delete after use
+let mongoServer: MongoMemoryServer;
 
 beforeAll(async () => {
-    await mongoose.connect(mongoUrl);
-});
-
-afterAll(async () => {
-    await mongoose.connection.close();
+    mongoServer = await MongoMemoryServer.create();
+    const uri = mongoServer.getUri();
+    await mongoose.connect(uri);
 });
 
 afterEach(async () => {
-    await ClothingItem.deleteMany({});
+    if (!mongoose.connection.db) {
+        console.warn('Skipping cleanup: No database connection.');
+        return;
+    }
+    const collections = await mongoose.connection.db.collections();
+    for (const collection of collections) {
+        await collection.deleteMany({});
+    }
 });
+
+afterAll(async () => {
+    await mongoose.disconnect();
+    await mongoServer.stop();
+});
+
 
 describe('ClothingItem CRUD Integration', () => {
 
@@ -24,21 +37,21 @@ describe('ClothingItem CRUD Integration', () => {
         const res = await request(app)
             .post('/api1/clothing-items/createClothingItem')
             .field('name', 'New')
-            .field('scannerId', 'abc0000')
+            .field('scannerId', '1234567891019')
             .field('category', 'top')
             .field('color', 'green')
             .field('size', 'L')
             .field('inWardrobe', 'true')
             .field('numWear', '1')
             .field('fav', 'false')
-            .field('imagePath', 'uploads/v.jpg');
+            .attach('imagePath', 'src/db/init/images/beanie_001.png');
 
         expect(res.status).toBe(201);
         expect(res.body.item.name).toBe('New');
     });
 
     it('reads all clothing items', async () => {
-        await ClothingItem.create({ name: 'Test', scannerId: 'abc123', category: 'top', color: 'red', size: 'L', inWardrobe: true, numWear: 1, fav: false, imagePath: 'uploads/x.jpg' });
+        await ClothingItem.create({ name: 'Test', scannerId: '1234567891011', category: 'top', color: 'red', size: 'L', inWardrobe: true, numWear: 1, fav: false, imagePath: 'uploads/x.jpg' });
 
         const res = await request(app).get('/api1/clothing-items/getClothingItems');
         expect(res.status).toBe(200);
@@ -46,7 +59,7 @@ describe('ClothingItem CRUD Integration', () => {
     });
 
     it('updates a clothing item', async () => {
-        const item = await ClothingItem.create({ name: 'Old', scannerId: 'abc456', category: 'top', color: 'green', size: 'L', inWardrobe: true, numWear: 1, fav: false, imagePath: 'uploads/y.jpg' });
+        const item = await ClothingItem.create({ name: 'Old', scannerId: '123467890123', category: 'top', color: 'green', size: 'L', inWardrobe: true, numWear: 1, fav: false, imagePath: 'uploads/y.jpg' });
 
         const res = await request(app)
             .patch(`/api1/clothing-items/${item._id}`)
@@ -57,7 +70,7 @@ describe('ClothingItem CRUD Integration', () => {
     });
 
     it('deletes a clothing item', async () => {
-        const item = await ClothingItem.create({ name: 'DeleteMe', scannerId: 'abc789', category: 'top', color: 'black', size: 'L', inWardrobe: true, numWear: 1, fav: false, imagePath: 'uploads/z.jpg' });
+        const item = await ClothingItem.create({ name: 'DeleteMe', scannerId: '123467890124', category: 'top', color: 'black', size: 'L', inWardrobe: true, numWear: 1, fav: false, imagePath: 'uploads/z.jpg' });
 
         const res = await request(app).delete(`/api1/clothing-items/${item._id}`);
         expect(res.status).toBe(200);
