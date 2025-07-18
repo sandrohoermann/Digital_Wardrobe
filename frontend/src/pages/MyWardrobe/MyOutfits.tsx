@@ -1,14 +1,24 @@
-import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import React, {useEffect, useState} from "react";
+import {Link} from "react-router-dom";
 import "./MyOutfits.css";
 import OutfitSlider from "../../components/OutfitSlider/OutfitSlider.tsx";
 import BlackLine from "../../components/BlackLine/BlackLine.tsx";
-import { IOutfit} from "../../interfaces/OutfitInterface.tsx";
-import { IClothingItem } from "../../interfaces/ClothingItemInterface.tsx";
-import { IOutfitCategory } from "../../interfaces/OutfitCategoryInterface.tsx";
-import { getOutfits } from "../../api/OutfitApi.tsx";
-import { getOutfitCategories } from "../../api/OutfitCategoryApi.tsx";
-import { useWardrobeLiveUpdate } from "../../custom_hooks/wardrobeLiveUpdate.tsx";
+import {IOutfit} from "../../interfaces/OutfitInterface.tsx";
+import {IClothingItem} from "../../interfaces/ClothingItemInterface.tsx";
+import {IOutfitCategory} from "../../interfaces/OutfitCategoryInterface.tsx";
+import {getOutfits} from "../../api/OutfitApi.tsx";
+import {getOutfitCategories} from "../../api/OutfitCategoryApi.tsx";
+import {useWardrobeLiveUpdate} from "../../custom_hooks/wardrobeLiveUpdate.tsx";
+
+/**
+ * MyOutfits.tsx
+ *
+ * Displays all created outfits in card-style layout.
+ * - Fetches outfits, outfit categories, and clothing item data
+ * - Supports live updates via wardrobe hook
+ * - Filters outfits by selected category
+ * - Uses OutfitSlider to show each outfit's clothing items
+ */
 
 const BASE_URL = 'http://localhost:3000';
 
@@ -26,6 +36,7 @@ const MyOutfits: React.FC = () => {
   const [outfitCategories, setOutfitCategories] = useState<IOutfitCategory[]>([]);
   const [displayOutfits, setDisplayOutfits] = useState<IDisplayOutfit[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
+  // Update clothing items live (inWardrobe status, etc.)
   useWardrobeLiveUpdate(setAllClothingItems);
 
    // Fetch outfits and categories from the backend
@@ -149,6 +160,7 @@ const MyOutfits: React.FC = () => {
     <div className="my-outfits-page">
       <h1>My Outfits</h1>
       <div className="outline-box-my-outfits">
+        {/* Filter dropdown for outfit categories */}
         <div className="filter-outfits-by-category">
           <label htmlFor="category-filter"></label>
           <select
@@ -164,6 +176,7 @@ const MyOutfits: React.FC = () => {
             ))}
           </select>
         </div>
+        {/* Main content (outfit cards or message) */}
         <div className="">{renderContent()}</div>
         <br />
       </div>
